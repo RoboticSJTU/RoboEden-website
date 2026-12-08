@@ -615,11 +615,17 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    const parts = [];
-    if (snap.active_tasks.length) parts.push(`Developing: ${snap.active_tasks.map((s) => s.replace(/_/g, " ")).join(" · ")}`);
-    if (snap.l5_tasks.length) parts.push(`Full-task verification: ${snap.l5_tasks.map((s) => s.replace(/_/g, " ")).join(", ")}`);
-    if (!parts.length) parts.push(`All ${snap.accepted_count} scheduled tasks verified`);
-    if (tpsStatus) tpsStatus.textContent = parts.join("   |   ");
+    const activeEdges = snap.active_edges;
+    const practice = snap.active_tasks.map((name) => {
+      const sequence = tpsData.sequences.find((item) => item.name === name);
+      if (!sequence) return `Task to practice: ${name.replace(/_/g, " ")}`;
+      const plan = sequence.nodes.map((node) => node.node_id).join(" → ");
+      const skills = sequence.edges.flatMap((edge, index) => activeEdges.some(([from, to]) => from === edge.source && to === edge.target)
+        ? [edge.label || `step ${index + 1} (${edge.source} → ${edge.target})`] : []);
+      return `Task to practice: ${name.replace(/_/g, " ")}\nPlan: ${plan}\nCurrent skill to learn: ${skills.join(", ") || "waiting"}`;
+    });
+    if (snap.l5_tasks.length) practice.push(`Full-task verification: ${snap.l5_tasks.map((name) => name.replace(/_/g, " ")).join(", ")}`);
+    if (tpsStatus) tpsStatus.textContent = practice.join("\n\n") || `All ${snap.accepted_count} scheduled tasks verified`;
   }
 
   function scheduleLiveTick() {
@@ -659,7 +665,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (autoAdvance) tpsPhaseTimer = setTimeout(() => setTpsPhase(4, true), 2100);
     } else if (phase === 4) {
       if (tpsMainCap) tpsMainCap.textContent = "Initial minimized graph";
-      if (tpsLiveCap) tpsLiveCap.textContent = "Parallel development & full-task verification";
+      if (tpsLiveCap) tpsLiveCap.textContent = "Parallel practice & full-task verification";
       tpsLiveIdx = 0;
       scheduleLiveTick();
     }
@@ -839,12 +845,15 @@ document.addEventListener("DOMContentLoaded", () => {
     spStage.dataset.phase = String(phase);
     spBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.spPhase) === phase));
 
-    if (phase < 7 && spExecVideo) {
+    if (phase !== 7 && spExecVideo) {
       spExecVideo.pause();
       spExecVideo.currentTime = 0;
     }
 
-    if (phase <= 2) {
+    if (phase === 8) {
+      showCodeLines(spLines.length);
+      drawSpArrows(0);
+    } else if (phase <= 2) {
       showCodeLines(0);
       drawSpArrows(0);
       if (autoAdvance) {

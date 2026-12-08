@@ -708,7 +708,7 @@ body {
 
 .metrics {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   background: var(--accent-tint);
   border-radius: 16px;
   padding: 24px 20px;
@@ -1097,6 +1097,7 @@ body {
 }
 
 .tps-status-text {
+  white-space: pre-line;
   font-size: 13px;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -2163,6 +2164,7 @@ body {
 }
 
 .sp-step-btn:hover { color: var(--ink); }
+.sp-current-skill { margin-top: 8px; font-size: 13px; }
 .sp-step-btn.active { background: var(--accent); color: #ffffff; }
 
 /* Methodology 04: Skill & Experience Library */
@@ -3033,8 +3035,5 @@ body {
   .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 28px;
-  }
-  .metric-thinking {
-    grid-column: 1 / -1;
   }
 }

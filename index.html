@@ -16,7 +16,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#top">Overview</a>
         <div class="nav-dropdown">
-          <a href="#demos" class="nav-drop-trigger">Demos <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <a href="#demos" class="nav-drop-trigger">Long-horizon tasks <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-drop-panel">
             <div class="nav-drop-menu">
               <a href="#demos" data-nav-demo="ws001"><span class="nav-sub-num">01</span>Workstation Desk</a>
@@ -27,18 +27,18 @@
           </div>
         </div>
         <div class="nav-dropdown">
-          <a href="#method" class="nav-drop-trigger">Methodology <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <a href="#method" class="nav-drop-trigger">How does the system learn? <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-drop-panel">
             <div class="nav-drop-menu">
-              <a href="#method-recon"><span class="nav-sub-num">01</span>Scene Reconstruction</a>
-              <a href="#method-graph"><span class="nav-sub-num">02</span>Task Proposer &amp; Scheduler</a>
-              <a href="#method-policy"><span class="nav-sub-num">03</span>Closed-Loop Skill Learning</a>
-              <a href="#library"><span class="nav-sub-num">04</span>Skill &amp; Experience Library</a>
+              <a href="#method-recon"><span class="nav-sub-num">01</span>Reconstruct the scene from video</a>
+              <a href="#method-graph"><span class="nav-sub-num">02</span>Imagine tasks and schedule practice</a>
+              <a href="#method-policy"><span class="nav-sub-num">03</span>Learn reusable skills</a>
+              <a href="#library"><span class="nav-sub-num">04</span>Consolidate experience and commit skills</a>
             </div>
           </div>
         </div>
         <div class="nav-dropdown">
-          <a href="#baselines" id="nav-baselines" class="nav-drop-trigger">vs. Baselines <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <a href="#baselines" id="nav-baselines" class="nav-drop-trigger">Performance comparison <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-drop-panel">
             <div class="nav-drop-menu">
               <a href="#baselines" data-nav-baselines><span class="nav-sub-num">01</span>Quantitative Results</a>
@@ -46,7 +46,7 @@
             </div>
           </div>
         </div>
-        <a href="#real-world">Real-World</a>
+        <a href="#real-world">Real-world transfer</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
     </div>
@@ -88,46 +88,46 @@
       <!-- Editorial 4-Stage Hero Overview Graphic -->
       <div class="stage-wrap">
         <figure class="hero-graphic" aria-label="RoboEden four-stage overview">
-          <!-- Stage 1: Watch Once -->
+          <!-- Stage 1: Observe & Replicate -->
           <div class="hg-col hg-col-1">
             <div class="hg-head">
               <span class="hg-step">01</span>
-              <h2 class="hg-title">Watch Once</h2>
+              <h2 class="hg-title">Observe &amp; Replicate</h2>
             </div>
 
             <div class="hg-visual hg-v1">
               <div class="hg-img-card">
-                <video src="assets/hero/ws001-watch-once.mp4" poster="assets/hero/img_00.jpg" aria-label="Watch Once: the recorded wrist-camera tour of the workstation"
+                <video src="assets/hero/ws001-watch-once.mp4" poster="assets/hero/img_00.jpg" aria-label="Recorded wrist-camera tour of the workstation"
                        autoplay muted loop playsinline controls preload="metadata"
                        style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:contain;border-radius:11px;background:#272321">
                   <a href="assets/hero/ws001-watch-once.mp4">Play video</a>
                 </video>
-                <span class="hg-img-cap">Passive scene video</span>
+                <span class="hg-img-cap">Scene video</span>
               </div>
               <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
               <div class="hg-img-card hg-img-twin">
                 <img src="assets/hero/img_06.jpg" alt="Reconstructed interactive 3D digital twin" />
                 <img class="hg-inset-part" src="assets/hero/img_05.png" alt="Articulated drawer model" />
-                <span class="hg-img-cap">Interactive 3D twin</span>
+                <span class="hg-img-cap">Digital replica</span>
               </div>
             </div>
           </div>
 
           <div class="hg-connector" aria-hidden="true">&rarr;</div>
 
-          <!-- Stage 2: Task Graph (Before & After Minimization) -->
+          <!-- Stage 2: Task Proposals -->
           <div class="hg-col hg-col-2">
             <div class="hg-head">
               <span class="hg-step">02</span>
-              <h2 class="hg-title">Task Graph</h2>
+              <h2 class="hg-title">Task Proposals</h2>
             </div>
 
             <div class="hg-visual hg-graph-stack">
               <!-- Before Minimization -->
               <div class="hg-card hg-graph-card">
                 <div class="hg-card-head">
-                  <span class="hg-card-title">Before</span>
-                  <span class="hg-card-meta">Redundant paths</span>
+                  <span class="hg-card-title">Multi-task graph</span>
+                  <span class="hg-card-meta">(with redundant nodes/edges)</span>
                 </div>
                 <svg class="hg-graph-svg" viewBox="0 0 240 122" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <!-- Full 4-task multi-task graph -->
@@ -183,8 +183,8 @@
               <!-- After Minimization -->
               <div class="hg-card hg-graph-card">
                 <div class="hg-card-head">
-                  <span class="hg-card-title hg-title-geo">After</span>
-                  <span class="hg-card-meta">Minimized tree</span>
+                  <span class="hg-card-title hg-title-geo">Minimal graph</span>
+                  <span class="hg-card-meta">(maximum edge sharing)</span>
                 </div>
                 <svg class="hg-graph-svg" viewBox="0 0 240 122" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <!-- Pruned edges faintly visible -->
@@ -310,18 +310,18 @@
 
           <div class="hg-connector" aria-hidden="true">&rarr;</div>
 
-          <!-- Stage 4: Deploy Zero-Shot -->
+          <!-- Stage 4: Deployment -->
           <div class="hg-col hg-col-4">
             <div class="hg-head">
               <span class="hg-step">04</span>
-              <h2 class="hg-title">Deploy Zero-Shot</h2>
+              <h2 class="hg-title">Deployment</h2>
             </div>
 
             <div class="hg-visual hg-v4">
-              <div class="hg-prompt">&ldquo;Tidy the desk.&rdquo;</div>
+              <div class="hg-prompt">Unseed task: "Tidy up the desk"</div>
               <div class="hg-img-card">
                 <img src="assets/hero/img_12.jpg" alt="Unseen cluttered desk variant before execution" />
-                <span class="hg-img-cap">Before &middot; unseen variant</span>
+                <span class="hg-img-cap">Varied scene visual, layout, geometry</span>
               </div>
               <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
               <div class="hg-img-card">
@@ -330,7 +330,7 @@
                        style="display:block;width:100%;aspect-ratio:16 / 10.5;object-fit:contain;border-radius:11px;background:#272321">
                   <a href="assets/hero/ws001-after.mp4">Play video</a>
                 </video>
-                <span class="hg-img-cap hg-cap-done">After &middot; tidied in 18 steps</span>
+                <span class="hg-img-cap hg-cap-done">18-step plan + skill execution</span>
               </div>
             </div>
           </div>
@@ -342,21 +342,17 @@
         <div class="metrics">
           <div class="metric">
             <div class="metric-num">98.6%</div>
-            <div class="metric-name">Overall success&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
+            <div class="metric-name">Success on all unseen tasks&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
           </div>
           <div class="metric">
             <div class="metric-num">100%</div>
-            <div class="metric-name">Long-horizon success&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
+            <div class="metric-name">Success on long-horizon subset&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
           </div>
           <div class="metric">
             <div class="metric-num">96.6%</div>
-            <div class="metric-name">Direct skill reuse&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
+            <div class="metric-name">Skill reuse rate&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
           </div>
           <div class="metric">
-            <div class="metric-num">1.4%</div>
-            <div class="metric-name">Scene disruption&nbsp;<span class="metric-direction" role="img" aria-label="Lower is better" title="Lower is better">&darr;</span></div>
-          </div>
-          <div class="metric metric-thinking">
             <div class="metric-num">43.9%</div>
             <div class="metric-name">Thinking time saved&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
             <div class="metric-note">vs. <a href="https://arxiv.org/abs/2611.01560" title="uni-robot-agent — Yuan et al., 2026">uni-robot-agent</a></div>
@@ -369,7 +365,7 @@
     <section id="demos" class="section demos-section">
       <div class="stage-wrap">
         <div class="section-head">
-          <h2 class="section-title">Long-Horizon Demonstrations</h2>
+          <h2 class="section-title">Planning and execution on unseen long-horizon tasks</h2>
         </div>
 
         <!-- 4 Clean Scene Tabs -->
@@ -412,7 +408,7 @@
     <section id="method" class="section method-section">
       <div class="stage-wrap">
         <div class="section-head">
-          <h2 class="section-title">Methodology</h2>
+          <h2 class="section-title">How does the system learn?</h2>
         </div>
 
         <!-- Sub-module 1: Scene Reconstruction (4-Scene Switchable Animation) -->
@@ -420,7 +416,7 @@
           <div class="method-subhead-row">
             <div class="method-subhead">
               <span class="method-num">01</span>
-              <h3 class="method-subtitle">Scene Reconstruction</h3>
+              <h3 class="method-subtitle">Reconstruct the scene from video</h3>
             </div>
             <div class="scene-tabs recon-scene-tabs" role="tablist" aria-label="Reconstruction scene selector">
               <button type="button" class="scene-tab active" data-recon-scene="ws001" role="tab" aria-selected="true">Workstation Desk</button>
@@ -545,7 +541,7 @@
           <div class="method-subhead-row">
             <div class="method-subhead">
               <span class="method-num">02</span>
-              <h3 class="method-subtitle">Task Proposer &amp; Scheduler</h3>
+              <h3 class="method-subtitle">Imagine tasks and schedule practice</h3>
             </div>
             <div class="scene-tabs tps-scene-tabs" role="tablist" aria-label="Task graph scene selector">
               <button type="button" class="scene-tab active" data-tps-scene="ws001" role="tab" aria-selected="true">Workstation Desk</button>
@@ -577,17 +573,17 @@
               <!-- Phase 4 Duplicated Live Parallel Development Graph -->
               <div class="tps-pane tps-pane-live">
                 <svg id="tps-svg-live" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" aria-label="Live parallel development graph"></svg>
-                <div class="tps-pane-cap tps-cap-accent" id="tps-live-cap">Parallel development</div>
+                <div class="tps-pane-cap tps-cap-accent" id="tps-live-cap">Parallel practice</div>
               </div>
             </div>
           </div>
 
           <div class="recon-controls">
             <div class="recon-steps" role="tablist" aria-label="Task graph animation phase">
-              <button type="button" class="tps-step-btn active" data-tps-phase="1">01 Proposed Tasks</button>
-              <button type="button" class="tps-step-btn" data-tps-phase="2">02 Merge Full Graph</button>
-              <button type="button" class="tps-step-btn" data-tps-phase="3">03 Minimize Graph</button>
-              <button type="button" class="tps-step-btn" data-tps-phase="4">04 Parallel Development</button>
+              <button type="button" class="tps-step-btn active" data-tps-phase="1">1 Propose tasks</button>
+              <button type="button" class="tps-step-btn" data-tps-phase="2">2 Multi-task graph</button>
+              <button type="button" class="tps-step-btn" data-tps-phase="3">3 Minimal graph</button>
+              <button type="button" class="tps-step-btn" data-tps-phase="4">4 Parallel practice</button>
             </div>
             <div class="recon-right-controls">
               <div class="speed-group" aria-label="Development replay speed">
@@ -603,7 +599,7 @@
         <div class="method-block method-block-spaced" id="method-policy">
           <div class="method-subhead">
             <span class="method-num">03</span>
-            <h3 class="method-subtitle">Closed-Loop Skill Learning</h3>
+            <h3 class="method-subtitle">Learn reusable skills</h3>
           </div>
 
           <div class="sp-stage" id="sp-stage" data-phase="1">
@@ -614,14 +610,15 @@
               <!-- Col 1: Task -> Entity Labeling -> Planned Trajectory -> Execution -->
               <div class="sp-col sp-col-input">
                 <div class="sp-card sp-task-card">
-                  <div class="sp-col-head sp-head-ink">Practice Task</div>
-                  <div class="sp-task-quote">&ldquo;Tidy the desk.&rdquo;</div>
+                  <div class="sp-task-quote">Task to practice: &ldquo;Tidy the desk.&rdquo;</div>
+                  <div class="sp-col-head sp-head-ink">Plan</div>
                   <ol class="sp-seq-list">
                     <li class="active"><span>1</span>Open drawer</li>
                     <li><span>2</span>Pick up tape</li>
                     <li><span>3</span>Place tape inside</li>
                     <li><span>4</span>Close drawer</li>
                   </ol>
+                  <div class="sp-current-skill">Current skill to learn: Open drawer</div>
                 </div>
 
                 <div class="sp-v-arrow sp-v-arrow-1" aria-hidden="true">&darr;</div>
@@ -781,13 +778,14 @@
 
           <div class="recon-controls">
             <div class="recon-steps" role="tablist" aria-label="Closed-loop skill learning animation phase">
-              <button type="button" class="sp-step-btn active" data-sp-phase="1">01 Task</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="2">02 Labeling</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="3">03 API &amp; Code</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="4">04 Geometry</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="5">05 Logic</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="6">06 API Calls</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="7">07 Traj &amp; Execute</button>
+              <button type="button" class="sp-step-btn active" data-sp-phase="1">1 Task</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="2">2 Entities</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="3">3 Policy code</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="4">4 Geometric analysis</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="5">5 MP formulation</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="6">6 MP solvers</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="7">7 Execution &amp; verification</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="8">8 Feedback &amp; revision</button>
             </div>
             <button type="button" class="recon-replay-btn" id="sp-replay">Replay</button>
           </div>
@@ -798,7 +796,7 @@
           <div class="method-subhead-row">
             <div class="method-subhead">
               <span class="method-num">04</span>
-              <h3 class="method-subtitle">Skill &amp; Experience Library</h3>
+              <h3 class="method-subtitle">Consolidate experience and commit skills</h3>
             </div>
             <div class="scene-tabs lib-scene-tabs" role="tablist" aria-label="Library scene selector">
               <button type="button" class="scene-tab active" data-lib-scene="ws001" role="tab" aria-selected="true">Workstation Desk</button>
@@ -867,11 +865,11 @@
       </div>
     </section>
 
-    <!-- MODULE 4: COMPARISON WITH BASELINES -->
+    <!-- MODULE 4: PERFORMANCE COMPARISON -->
     <section id="baselines" class="section baselines-section">
       <div class="stage-wrap">
         <div class="section-head">
-          <h2 class="section-title">Comparison with Baselines</h2>
+          <h2 class="section-title">Performance Comparison</h2>
         </div>
 
         <div class="bl-stage" id="bl-stage">
@@ -913,9 +911,9 @@
           <div class="bl-tooltip" id="bl-tooltip" aria-hidden="true"></div>
         </div>
 
-        <div class="bl-example" id="baseline-example" aria-label="Matched long-horizon workstation trial">
+        <div class="bl-example" id="baseline-example" aria-labelledby="baseline-example-title">
           <div class="bl-example-heading">
-            <h3>Matched Long-Horizon Trial <span aria-hidden="true">&middot;</span> Workstation Desk</h3>
+            <h3 id="baseline-example-title">Qualitative comparison on the workstation desk scene.</h3>
             <div class="bl-controls" hidden>
               <button type="button" class="bl-group-play">Play together</button>
               <div class="bl-rates" role="group" aria-label="Comparison playback speed">
@@ -925,34 +923,33 @@
               </div>
             </div>
           </div>
-          <p class="demo-prompt bl-example-prompt">&ldquo;Set up the desk for right-handed use&mdash;put all the tape rolls and the eraser in the drawer and close it, hang the headphones on the stand, straighten the keyboard, and place the mouse to its right.&rdquo;</p>
           <div class="bl-film-grid">
             <figure class="bl-film-card">
               <video id="bl-uni-video" muted controls playsinline preload="metadata" poster="assets/baselines/workstation-start-blender.jpg" src="assets/baselines/uni-robot-agent-blender.mp4" aria-label="uni-robot-agent workstation trial"></video>
               <figcaption>
                 <div class="bl-cap-row">
-                  <strong><i class="bl-cap-dot" style="background:#c5bdd4"></i>uni-robot-agent</strong>
+                  <strong><i class="bl-cap-dot" style="background:#c5bdd4"></i>RUA</strong>
                   <button type="button" class="bl-flip-jump" data-time="9.55" aria-controls="bl-uni-video" hidden>Jump to flip &rarr;</button>
                 </div>
-                <small>Left the mouse upside down.</small>
+                <small>Wrong terminal state (mouse flipped).</small>
               </figcaption>
             </figure>
             <figure class="bl-film-card">
               <video muted controls playsinline preload="metadata" poster="assets/baselines/workstation-start-blender.jpg" src="assets/baselines/roboeden-online-blender.mp4" aria-label="RoboEden-online workstation trial"></video>
               <figcaption>
                 <div class="bl-cap-row">
-                  <strong><i class="bl-cap-dot" style="background:#88abc2"></i>RoboEden-online</strong>
+                  <strong><i class="bl-cap-dot" style="background:#88abc2"></i>RoboEden-online (no self-practice, learn from scratch in the target scene)</strong>
                 </div>
-                <small>Timed out with the drawer still open.</small>
+                <small>Exhausted the interaction budget during learning.</small>
               </figcaption>
             </figure>
             <figure class="bl-film-card bl-film-card-ours">
               <video muted controls playsinline preload="metadata" poster="assets/baselines/workstation-start-blender.jpg" src="assets/baselines/roboeden-blender.mp4" aria-label="RoboEden workstation trial"></video>
               <figcaption>
                 <div class="bl-cap-row">
-                  <strong><i class="bl-cap-dot" style="background:#0f766e"></i>RoboEden (Ours)</strong>
+                  <strong><i class="bl-cap-dot" style="background:#0f766e"></i>RoboEden-pretrain (full, with self-practice)</strong>
                 </div>
-                <small>Completed all 17 steps cleanly.</small>
+                <small>Accomplished the task goal with a 17-step plan.</small>
               </figcaption>
             </figure>
           </div>
@@ -964,7 +961,8 @@
     <section id="real-world" class="section" aria-labelledby="real-world-title">
       <div class="stage-wrap">
         <div class="section-head">
-          <h2 class="section-title" id="real-world-title">Zero-Shot Real-World Transfer</h2>
+          <h2 class="section-title" id="real-world-title">Zero-shot transfer to the real world</h2>
+          <p>Online planning + skill reuse, no learning</p>
         </div>
         <div class="rw-stage">
           <div class="real-world-grid">
@@ -984,7 +982,7 @@
             </figure>
           </div>
           <div class="rw-soon-wrap">
-            <span class="real-world-soon"><i class="rw-soon-dot" aria-hidden="true"></i>End-to-end real-world experiments coming soon.</span>
+            <span class="real-world-soon"><i class="rw-soon-dot" aria-hidden="true"></i>Full real-world experiments (with self-practice) coming soon</span>
           </div>
         </div>
       </div>
