@@ -66,15 +66,22 @@
 
         <div class="authors">
           <div class="author-list">
-            <a href="https://wenjingtang.net/" target="_blank" rel="noopener noreferrer">Wenjing Tang</a>,
-            <a href="https://cjt0313.github.io/" target="_blank" rel="noopener noreferrer">Jintian Cai</a>,
-            <span>Yuan Liu</span>,
-            <span>Jingwen Shang</span>,
-            <a href="https://www.mvig.org/" target="_blank" rel="noopener noreferrer">Cewu Lu</a>,
-            <a href="https://cindycia.github.io/" target="_blank" rel="noopener noreferrer">Panpan Cai</a>
+            <a href="https://wenjingtang.net/" target="_blank" rel="noopener noreferrer">Wenjing Tang</a><sup>1,2*§</sup>,
+            <a href="https://cjt0313.github.io/" target="_blank" rel="noopener noreferrer">Jintian Cai</a><sup>1,2*</sup>,
+            <span>Yuan Liu</span><sup>1,2</sup>,
+            <span>Jingwen Shang</span><sup>3</sup>,
+            <a href="https://www.mvig.org/" target="_blank" rel="noopener noreferrer">Cewu Lu</a><sup>1,2</sup>,
+            <a href="https://cindycia.github.io/" target="_blank" rel="noopener noreferrer">Panpan Cai</a><sup>1,2†</sup>
           </div>
           <div class="affiliations">
-            Shanghai Jiao Tong University &nbsp;&middot;&nbsp; Shanghai Innovation Institute &nbsp;&middot;&nbsp; East China Normal University
+            <span><sup>1</sup> Shanghai Jiao Tong University</span>
+            <span><sup>2</sup> Shanghai Innovation Institute</span>
+            <span><sup>3</sup> East China Normal University</span>
+          </div>
+          <div class="author-notes">
+            <span>* Equal contribution.</span>
+            <span>§ Wenjing Tang is a visiting student at Shanghai Innovation Institute.</span>
+            <span>† Corresponding author: <a href="mailto:cai_panpan@sjtu.edu.cn">cai_panpan@sjtu.edu.cn</a>.</span>
           </div>
         </div>
 
@@ -324,8 +331,8 @@
       <div class="stage-wrap metrics-wrap">
         <div class="metrics">
           <div class="metric">
-            <div class="metric-num">100%</div>
-            <div class="metric-name">Success on all long-horizon unseen tasks&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
+            <div class="metric-num">98.6%</div>
+            <div class="metric-name">Success on all unseen tasks&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
             <div class="metric-note">up to 24 actions</div>
           </div>
           <div class="metric">
@@ -910,9 +917,9 @@
 
         <div class="bl-example" id="baseline-example" aria-labelledby="baseline-example-title">
           <div class="bl-example-heading">
-            <h3 id="baseline-example-title">Qualitative comparison on the workstation desk scene.</h3>
+            <h3 id="baseline-example-title">Qualitative comparison on the <a class="scene-reference" href="#demo-scenes-label" data-nav-demo="ws001">“Workstation Desk”</a> scene.</h3>
             <div class="bl-controls" hidden>
-              <button type="button" class="bl-group-play">Play together</button>
+              <button type="button" class="bl-group-play">Play all</button>
               <div class="bl-rates" role="group" aria-label="Comparison playback speed">
                 <button type="button" data-bl-rate="1" aria-pressed="true">1&times;</button>
                 <button type="button" data-bl-rate="2" aria-pressed="false">2&times;</button>
@@ -926,7 +933,6 @@
               <figcaption>
                 <div class="bl-cap-row">
                   <strong><i class="bl-cap-dot" style="background:#c5bdd4"></i>uni-robot-agent</strong>
-                  <button type="button" class="bl-flip-jump" data-time="9.55" aria-controls="bl-uni-video" hidden>Jump to flip &rarr;</button>
                 </div>
                 <small>Wrong terminal state (mouse flipped).</small>
               </figcaption>
@@ -959,17 +965,10 @@
       <div class="stage-wrap">
         <div class="section-head">
           <h2 class="section-title" id="real-world-title">Zero-shot transfer to the real world</h2>
-          <p>We directly deploy the offline skill and experience libraries from the <code>Cabinet &amp; Drawers</code> scene to a workspace with similar furniture.</p>
+          <p>We directly deploy the offline skill and experience libraries from the <a class="scene-reference" href="#demo-scenes-label" data-nav-demo="cd001">“Cabinet &amp; Drawers”</a> scene to a workspace with similar furniture.</p>
         </div>
         <div class="rw-stage">
           <div class="real-world-grid">
-            <figure class="rw-card">
-              <video muted controls playsinline preload="metadata" poster="assets/real-world/cabinet.jpg" src="assets/real-world/cabinet-5x.mp4" aria-label="Real robot placing blocks in a sliding-door cabinet"></video>
-              <figcaption>
-                <span class="real-world-ref">Unseen Task</span>
-                <p class="demo-prompt">&ldquo;Place one block in each compartment of the cabinet.&rdquo;</p>
-              </figcaption>
-            </figure>
             <figure class="rw-card">
               <video muted controls playsinline preload="metadata" poster="assets/real-world/drawers.jpg" src="assets/real-world/drawers-5x.mp4?cut=motion" aria-label="Real robot placing blocks in separate drawers"></video>
               <figcaption>
@@ -1016,6 +1015,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=numbered-steps"></script>
+  <script src="app.js?v=experience-categories"></script>
 </body>
 </html>

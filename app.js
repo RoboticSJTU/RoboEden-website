@@ -831,10 +831,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const joinY = trajectory.middle - 22;
       const color = "#99534e";
       const line = svgEl("path", {d: `M ${execution.left} ${execution.middle} Q ${rail} ${execution.middle} ${rail} ${execution.middle - 34} V ${joinY} M ${trajectory.left} ${trajectory.middle} Q ${rail} ${trajectory.middle} ${rail} ${joinY} V ${task.middle + 23} Q ${rail} ${task.middle} ${task.left - 2} ${task.middle}`, fill: "none", stroke: color, "stroke-width": 2.5, "stroke-linecap": "round"});
-      const tip = svgEl("path", {d: `M ${task.left - 13} ${task.middle - 6} l 12 6 -12 6 Z`, fill: color});
-      const caption = svgEl("text", {x: task.left - 4, y: task.middle - 10, "text-anchor": "end", "font-size": 13, "font-weight": 600, "font-family": "var(--font-sans)", fill: color});
-      caption.textContent = "Replan";
-      spArrowsSvg.append(line, tip, caption);
+      const entity = anchor(".sp-label-card");
+      const branch = svgEl("path", {d: `M ${rail} ${entity.middle + 23} Q ${rail} ${entity.middle} ${entity.left - 2} ${entity.middle}`, fill: "none", stroke: color, "stroke-width": 2.5, "stroke-linecap": "round"});
+      spArrowsSvg.append(line, branch);
+      for (const [target, label] of [[task, "Replan"], [entity, "Relabel"]]) {
+        const tip = svgEl("path", {d: `M ${target.left - 13} ${target.middle - 6} l 12 6 -12 6 Z`, fill: color});
+        const caption = svgEl("text", {x: target.left - 4, y: target.middle - 10, "text-anchor": "end", "font-size": 13, "font-weight": 600, "font-family": "var(--font-sans)", fill: color, stroke: "#f8faf9", "stroke-width": 3, "paint-order": "stroke"});
+        caption.textContent = label;
+        spArrowsSvg.append(tip, caption);
+      }
       return;
     }
     const grp = SP_ARROW_GROUPS[phase];
@@ -1035,10 +1040,10 @@ document.addEventListener("DOMContentLoaded", () => {
           title: "Hanging Headphones on Rail",
           ready: true,
           slots: [
-            { k: "01 Context", v: "Hanging a held open arch (e.g., headphones) onto a horizontal stand rail." },
-            { k: "02 Perception & Hints", v: "Use <code>thin_band=True</code> at the crown center while boxing the full arch; box the straight, robot-nearest rail segment." },
-            { k: "03 Strategy & Recovery", v: "If the gripper occludes the rail segment, invoke <code>view_localized_target</code> to shift viewpoint while maintaining the grasp." },
-            { k: "04 Verification", v: "Inspect the entire arch and rail after release; capture a fresh view if contact is occluded before declaring success." },
+            { k: "1. When to use", v: "Hanging a held open arch (e.g., headphones) onto a horizontal stand rail." },
+            { k: "2. Perception cues", v: "Use <code>thin_band=True</code> at the crown center while boxing the full arch; box the straight, robot-nearest rail segment." },
+            { k: "3. Active perception", v: "If the gripper occludes the rail segment, invoke <code>view_localized_target</code> to shift viewpoint while maintaining the grasp." },
+            { k: "4. Verification", v: "Inspect the entire arch and rail after release; capture a fresh view if contact is occluded before declaring success." },
           ],
         },
         { id: "drawer_shallow", title: "Drawer Access & Shallow Items", ready: false },
@@ -1267,7 +1272,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
   if (libSkillPills) {
-    fetch("assets/method/library_data.json?v=numbered-steps")
+    fetch("assets/method/library_data.json?v=experience-categories")
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (json && typeof json === "object") {
@@ -1327,29 +1332,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const players = Array.from(example.querySelectorAll("video"));
     const control = example.querySelector(".bl-group-play");
     const rates = Array.from(example.querySelectorAll("[data-bl-rate]"));
-    const jump = example.querySelector(".bl-flip-jump");
-    const uni = example.querySelector("#bl-uni-video");
     let rate = 1;
     let started = false;
     const update = () => {
       const playing = players.some(v => !v.paused && !v.ended);
-      control.textContent = !started ? "Play together" : playing ? "Pause all" :
-        players.every(v => v.ended) ? "Replay together" : "Resume together";
+      control.textContent = !started ? "Play all" : playing ? "Pause all" :
+        players.every(v => v.ended) ? "Replay all" : "Resume all";
     };
     example.querySelector(".bl-controls").hidden = false;
-    jump.hidden = false;
     rates.forEach(button => button.addEventListener("click", () => {
       rate = Number(button.dataset.blRate);
       players.forEach(v => { v.defaultPlaybackRate = rate; v.playbackRate = rate; });
       rates.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
     }));
-    jump.addEventListener("click", () => {
-      started = false;
-      uni.currentTime = Number(jump.dataset.time);
-      uni.playbackRate = rate;
-      uni.play().catch(update);
-      update();
-    });
     control.addEventListener("click", () => {
       if (started && players.some(v => !v.paused && !v.ended)) {
         players.forEach(v => v.pause());
