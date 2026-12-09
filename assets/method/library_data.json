@@ -41,7 +41,46 @@
           }
         ],
         "execVideo": "assets/method/library/ws001/open_sliding_drawer.mp4",
-        "execCap": "Reconstructed workstation · Approach, pull & automatic return"
+        "execCap": "Reconstructed workstation · Approach, pull & automatic return",
+        "usage": {
+          "actionId": "0d589315af84436ea635ba58b22baa9f",
+          "startStep": 582,
+          "arguments": [
+            {
+              "name": "handle",
+              "camera": "wrist",
+              "box": [
+                0.489,
+                0.471,
+                0.516,
+                0.529
+              ],
+              "image": "assets/method/library/ws001/open_drawer_input_handle.png"
+            },
+            {
+              "name": "front",
+              "camera": "wrist",
+              "box": [
+                0.4,
+                0.439,
+                0.603,
+                0.54
+              ],
+              "image": "assets/method/library/ws001/open_drawer_input_front.png"
+            },
+            {
+              "name": "top",
+              "camera": "wrist",
+              "box": [
+                0.395,
+                0.238,
+                0.611,
+                0.419
+              ],
+              "image": "assets/method/library/ws001/open_drawer_input_top.png"
+            }
+          ]
+        }
       },
       {
         "id": "close_sliding_drawer",
@@ -83,7 +122,46 @@
           }
         ],
         "execVideo": "assets/method/library/ws001/close_sliding_drawer-cc1859c6.mp4",
-        "execCap": "Reconstructed workstation · Approach, closed-gripper push & automatic return"
+        "execCap": "Reconstructed workstation · Approach, closed-gripper push & automatic return",
+        "usage": {
+          "actionId": "cc1859c6fd12492fb25bda97b37bb072",
+          "startStep": 3608,
+          "arguments": [
+            {
+              "name": "handle",
+              "camera": "wrist",
+              "box": [
+                0.504,
+                0.545,
+                0.541,
+                0.611
+              ],
+              "image": "assets/method/library/ws001/inputs/close_sliding_drawer_handle.png"
+            },
+            {
+              "name": "front",
+              "camera": "external",
+              "box": [
+                0.84,
+                0.771,
+                0.885,
+                0.82
+              ],
+              "image": "assets/method/library/ws001/inputs/close_sliding_drawer_front.png"
+            },
+            {
+              "name": "top",
+              "camera": "external",
+              "box": [
+                0.853,
+                0.549,
+                0.999,
+                0.773
+              ],
+              "image": "assets/method/library/ws001/inputs/close_sliding_drawer_top.png"
+            }
+          ]
+        }
       },
       {
         "id": "grasp_with_vertical_lift",
@@ -125,7 +203,39 @@
           }
         ],
         "execVideo": "assets/method/library/ws001/grasp_with_vertical_lift.mp4",
-        "execCap": "Reconstructed workstation · Approach, grasp, vertical lift & automatic return"
+        "execCap": "Reconstructed workstation · Approach, grasp, vertical lift & automatic return",
+        "usage": {
+          "actionId": "ff04a5227b4c42fcb3cf3dfc7365260f",
+          "startStep": 0,
+          "arguments": [
+            {
+              "name": "target",
+              "camera": "wrist",
+              "box": [
+                0.227,
+                0.549,
+                0.349,
+                0.757
+              ],
+              "image": "assets/method/library/ws001/inputs/grasp_with_vertical_lift_target.png"
+            },
+            {
+              "name": "contact",
+              "camera": "wrist",
+              "box": [
+                0.251,
+                0.556,
+                0.274,
+                0.585
+              ],
+              "image": "assets/method/library/ws001/inputs/grasp_with_vertical_lift_contact.png"
+            },
+            {
+              "name": "support",
+              "value": "None"
+            }
+          ]
+        }
       },
       {
         "id": "place_on_horizontal_surface",
@@ -167,7 +277,35 @@
           }
         ],
         "execVideo": "assets/method/library/ws001/place_on_horizontal_surface.mp4",
-        "execCap": "Reconstructed workstation · Transit, vertical descent, release & automatic return"
+        "execCap": "Reconstructed workstation · Transit, vertical descent, release & automatic return",
+        "usage": {
+          "actionId": "229e57b3236642ce9055df82d9fe79c1",
+          "startStep": 4170,
+          "arguments": [
+            {
+              "name": "dest",
+              "camera": "external",
+              "box": [
+                0.614,
+                0.739,
+                0.79,
+                0.995
+              ],
+              "image": "assets/method/library/ws001/inputs/place_on_horizontal_surface_dest.png"
+            },
+            {
+              "name": "align",
+              "camera": "external",
+              "box": [
+                0.676,
+                0.255,
+                0.842,
+                0.402
+              ],
+              "image": "assets/method/library/ws001/inputs/place_on_horizontal_surface_align.png"
+            }
+          ]
+        }
       },
       {
         "id": "place_in_open_container",
@@ -209,7 +347,28 @@
           }
         ],
         "execVideo": "assets/method/library/ws001/place_in_open_container.mp4",
-        "execCap": "Reconstructed workstation · Rim-cleared entry, interior release & automatic return"
+        "execCap": "Reconstructed workstation · Rim-cleared entry, interior release & automatic return",
+        "usage": {
+          "actionId": "b1c1af6566224281b00bb1ec73674e25",
+          "startStep": 2622,
+          "arguments": [
+            {
+              "name": "floor",
+              "camera": "wrist",
+              "box": [
+                0.491,
+                0.48,
+                0.609,
+                0.674
+              ],
+              "image": "assets/method/library/ws001/inputs/place_in_open_container_floor.png"
+            },
+            {
+              "name": "occupied",
+              "value": "None"
+            }
+          ]
+        }
       },
       {
         "id": "hang_held_arch_on_rail",
@@ -251,7 +410,24 @@
           }
         ],
         "execVideo": "assets/method/library/ws001/hang_held_arch_on_rail.mp4",
-        "execCap": "Reconstructed workstation · Transit, crown seating on rail & automatic return"
+        "execCap": "Reconstructed workstation · Transit, crown seating on rail & automatic return",
+        "usage": {
+          "actionId": "30f5bb1edf754e2c986db25fb26131a9",
+          "startStep": 317,
+          "arguments": [
+            {
+              "name": "rail_hints",
+              "camera": "external",
+              "box": [
+                0.523,
+                0.229,
+                0.558,
+                0.258
+              ],
+              "image": "assets/method/library/ws001/inputs/hang_held_arch_on_rail_rail_hints.png"
+            }
+          ]
+        }
       },
       {
         "id": "push_to_align",
@@ -293,7 +469,35 @@
           }
         ],
         "execVideo": "assets/method/library/ws001/push_to_align.mp4",
-        "execCap": "Reconstructed workstation · Approach, bounded side push & automatic return"
+        "execCap": "Reconstructed workstation · Approach, bounded side push & automatic return",
+        "usage": {
+          "actionId": "45cddae8d78545f58ca4f761b26d3962",
+          "startStep": 3542,
+          "arguments": [
+            {
+              "name": "target",
+              "camera": "external",
+              "box": [
+                0.503,
+                0.548,
+                0.625,
+                0.812
+              ],
+              "image": "assets/method/library/ws001/inputs/push_to_align_target.png"
+            },
+            {
+              "name": "reference",
+              "camera": "external",
+              "box": [
+                0.676,
+                0.255,
+                0.842,
+                0.402
+              ],
+              "image": "assets/method/library/ws001/inputs/push_to_align_reference.png"
+            }
+          ]
+        }
       },
       {
         "id": "view_localized_target",
@@ -326,7 +530,32 @@
           }
         ],
         "execVideo": "assets/method/library/ws001/view_localized_target-cdc0b2f1.mp4",
-        "execCap": "Reconstructed workstation · Collision-free active wrist-camera viewpoint shift"
+        "execCap": "Reconstructed workstation · Collision-free active wrist-camera viewpoint shift",
+        "usage": {
+          "actionId": "cdc0b2f1af0643e3963128d5158fdd72",
+          "startStep": 532,
+          "arguments": [
+            {
+              "name": "target",
+              "camera": "external",
+              "box": [
+                0.889,
+                0.733,
+                0.912,
+                0.77
+              ],
+              "image": "assets/method/library/ws001/inputs/view_localized_target_target.png"
+            },
+            {
+              "name": "steep",
+              "value": "False"
+            },
+            {
+              "name": "low",
+              "value": "False"
+            }
+          ]
+        }
       }
     ],
     "experiences": [
@@ -466,7 +695,46 @@
           }
         ],
         "execVideo": "assets/method/library/cd001/grasp_with_vertical_lift.mp4",
-        "execCap": "Reconstructed cabinet & drawers · Approach, grasp, vertical lift & automatic return"
+        "execCap": "Reconstructed cabinet & drawers · Approach, grasp, vertical lift & automatic return",
+        "usage": {
+          "actionId": "c3a6a82b2e77487ba2024a9a75256b8d",
+          "startStep": 8600,
+          "arguments": [
+            {
+              "name": "target",
+              "camera": "external",
+              "box": [
+                0.383,
+                0.496,
+                0.483,
+                0.557
+              ],
+              "image": "assets/method/library/cd001/inputs/grasp_with_vertical_lift_target.png"
+            },
+            {
+              "name": "contact",
+              "camera": "external",
+              "box": [
+                0.427,
+                0.5,
+                0.465,
+                0.55
+              ],
+              "image": "assets/method/library/cd001/inputs/grasp_with_vertical_lift_contact.png"
+            },
+            {
+              "name": "support",
+              "camera": "external",
+              "box": [
+                0.43,
+                0.566,
+                0.482,
+                0.602
+              ],
+              "image": "assets/method/library/cd001/inputs/grasp_with_vertical_lift_support.png"
+            }
+          ]
+        }
       },
       {
         "id": "grasp_from_open_shelf",
@@ -508,7 +776,46 @@
           }
         ],
         "execVideo": "assets/method/library/cd001/grasp_from_open_shelf.mp4",
-        "execCap": "Reconstructed cabinet & drawers · Frontal shelf approach, grasp, extract & automatic return"
+        "execCap": "Reconstructed cabinet & drawers · Frontal shelf approach, grasp, extract & automatic return",
+        "usage": {
+          "actionId": "26a562ecc1b54cf3891c6b45af1ba6e6",
+          "startStep": 6936,
+          "arguments": [
+            {
+              "name": "target",
+              "camera": "wrist",
+              "box": [
+                0.478,
+                0.434,
+                0.529,
+                0.581
+              ],
+              "image": "assets/method/library/cd001/inputs/grasp_from_open_shelf_target.png"
+            },
+            {
+              "name": "support",
+              "camera": "wrist",
+              "box": [
+                0.535,
+                0.497,
+                0.57,
+                0.58
+              ],
+              "image": "assets/method/library/cd001/inputs/grasp_from_open_shelf_support.png"
+            },
+            {
+              "name": "shelf_front",
+              "camera": "wrist",
+              "box": [
+                0.265,
+                0.466,
+                0.319,
+                0.628
+              ],
+              "image": "assets/method/library/cd001/inputs/grasp_from_open_shelf_shelf_front.png"
+            }
+          ]
+        }
       },
       {
         "id": "place_on_horizontal_surface",
@@ -550,7 +857,28 @@
           }
         ],
         "execVideo": "assets/method/library/cd001/place_on_horizontal_surface-b05b3927.mp4",
-        "execCap": "Reconstructed cabinet & drawers · Transit, vertical descent, release & automatic return"
+        "execCap": "Reconstructed cabinet & drawers · Transit, vertical descent, release & automatic return",
+        "usage": {
+          "actionId": "b05b39276bf046c8971757943ba698ba",
+          "startStep": 7285,
+          "arguments": [
+            {
+              "name": "dest",
+              "camera": "external",
+              "box": [
+                0.46,
+                0.51,
+                0.62,
+                0.67
+              ],
+              "image": "assets/method/library/cd001/inputs/place_on_horizontal_surface_dest.png"
+            },
+            {
+              "name": "align",
+              "value": "None"
+            }
+          ]
+        }
       },
       {
         "id": "place_in_open_shelf",
@@ -592,7 +920,39 @@
           }
         ],
         "execVideo": "assets/method/library/cd001/place_in_open_shelf-3b7d6f74.mp4",
-        "execCap": "Reconstructed cabinet & drawers · Frontal bay insertion, release & automatic return"
+        "execCap": "Reconstructed cabinet & drawers · Frontal bay insertion, release & automatic return",
+        "usage": {
+          "actionId": "3b7d6f747261459b8aba38b6f1ebbc3b",
+          "startStep": 8972,
+          "arguments": [
+            {
+              "name": "floor",
+              "camera": "external",
+              "box": [
+                0.519,
+                0.332,
+                0.539,
+                0.408
+              ],
+              "image": "assets/method/library/cd001/inputs/place_in_open_shelf_floor.png"
+            },
+            {
+              "name": "shelf_front",
+              "camera": "external",
+              "box": [
+                0.551,
+                0.321,
+                0.598,
+                0.423
+              ],
+              "image": "assets/method/library/cd001/inputs/place_in_open_shelf_shelf_front.png"
+            },
+            {
+              "name": "held",
+              "value": "None"
+            }
+          ]
+        }
       },
       {
         "id": "hang_rigid_loop",
@@ -634,7 +994,46 @@
           }
         ],
         "execVideo": "assets/method/library/cd001/hang_rigid_loop.mp4",
-        "execCap": "Reconstructed cabinet & drawers · Hook-tip alignment, loop insertion & automatic return"
+        "execCap": "Reconstructed cabinet & drawers · Hook-tip alignment, loop insertion & automatic return",
+        "usage": {
+          "actionId": "4205c585d3d145f78678167d56e4ad21",
+          "startStep": 246,
+          "arguments": [
+            {
+              "name": "hook_tip",
+              "camera": "external",
+              "box": [
+                0.81,
+                0.258,
+                0.818,
+                0.275
+              ],
+              "image": "assets/method/library/cd001/inputs/hang_rigid_loop_hook_tip.png"
+            },
+            {
+              "name": "hook_bend",
+              "camera": "external",
+              "box": [
+                0.817,
+                0.292,
+                0.831,
+                0.305
+              ],
+              "image": "assets/method/library/cd001/inputs/hang_rigid_loop_hook_bend.png"
+            },
+            {
+              "name": "held",
+              "camera": "external",
+              "box": [
+                0.431,
+                0.184,
+                0.516,
+                0.285
+              ],
+              "image": "assets/method/library/cd001/inputs/hang_rigid_loop_held.png"
+            }
+          ]
+        }
       },
       {
         "id": "pull_drawer",
@@ -676,7 +1075,39 @@
           }
         ],
         "execVideo": "assets/method/library/cd001/pull_drawer.mp4",
-        "execCap": "Reconstructed cabinet & drawers · Knob grasp, linear rail pull & automatic return"
+        "execCap": "Reconstructed cabinet & drawers · Knob grasp, linear rail pull & automatic return",
+        "usage": {
+          "actionId": "9c638aa1356a447ebf105641e84ae475",
+          "startStep": 1283,
+          "arguments": [
+            {
+              "name": "knob",
+              "camera": "external",
+              "box": [
+                0.766,
+                0.653,
+                0.782,
+                0.677
+              ],
+              "image": "assets/method/library/cd001/inputs/pull_drawer_knob.png"
+            },
+            {
+              "name": "front",
+              "camera": "external",
+              "box": [
+                0.79,
+                0.655,
+                0.823,
+                0.689
+              ],
+              "image": "assets/method/library/cd001/inputs/pull_drawer_front.png"
+            },
+            {
+              "name": "distance_m",
+              "value": "0.12"
+            }
+          ]
+        }
       },
       {
         "id": "close_drawer",
@@ -718,7 +1149,57 @@
           }
         ],
         "execVideo": "assets/method/library/cd001/close_drawer.mp4",
-        "execCap": "Reconstructed cabinet & drawers · Closed-gripper push to flush & automatic return"
+        "execCap": "Reconstructed cabinet & drawers · Closed-gripper push to flush & automatic return",
+        "usage": {
+          "actionId": "1061e4a2717244c7bfca85cef2c80ba8",
+          "startStep": 4293,
+          "arguments": [
+            {
+              "name": "knob",
+              "camera": "external",
+              "box": [
+                0.756,
+                0.672,
+                0.775,
+                0.708
+              ],
+              "image": "assets/method/library/cd001/inputs/close_drawer_knob.png"
+            },
+            {
+              "name": "front",
+              "camera": "external",
+              "box": [
+                0.717,
+                0.632,
+                0.742,
+                0.669
+              ],
+              "image": "assets/method/library/cd001/inputs/close_drawer_front.png"
+            },
+            {
+              "name": "ref_front",
+              "camera": "external",
+              "box": [
+                0.735,
+                0.533,
+                0.764,
+                0.568
+              ],
+              "image": "assets/method/library/cd001/inputs/close_drawer_ref_front.png"
+            },
+            {
+              "name": "interior",
+              "camera": "external",
+              "box": [
+                0.714,
+                0.567,
+                0.859,
+                0.699
+              ],
+              "image": "assets/method/library/cd001/inputs/close_drawer_interior.png"
+            }
+          ]
+        }
       },
       {
         "id": "place_in_open_drawer",
@@ -760,7 +1241,46 @@
           }
         ],
         "execVideo": "assets/method/library/cd001/place_in_open_drawer-045c0a24.mp4",
-        "execCap": "Reconstructed cabinet & drawers · Rim-cleared descent into drawer & automatic return"
+        "execCap": "Reconstructed cabinet & drawers · Rim-cleared descent into drawer & automatic return",
+        "usage": {
+          "actionId": "045c0a243dd143b7aad9822ab31b4724",
+          "startStep": 5321,
+          "arguments": [
+            {
+              "name": "floor",
+              "camera": "wrist",
+              "box": [
+                0.431,
+                0.551,
+                0.614,
+                0.687
+              ],
+              "image": "assets/method/library/cd001/inputs/place_in_open_drawer_floor.png"
+            },
+            {
+              "name": "rim",
+              "camera": "wrist",
+              "box": [
+                0.474,
+                0.771,
+                0.5,
+                0.783
+              ],
+              "image": "assets/method/library/cd001/inputs/place_in_open_drawer_rim.png"
+            },
+            {
+              "name": "held",
+              "camera": "external",
+              "box": [
+                0.763,
+                0.248,
+                0.817,
+                0.344
+              ],
+              "image": "assets/method/library/cd001/inputs/place_in_open_drawer_held.png"
+            }
+          ]
+        }
       },
       {
         "id": "nudge_shelf_object",
@@ -802,7 +1322,46 @@
           }
         ],
         "execVideo": "assets/method/library/cd001/nudge_shelf_object.mp4",
-        "execCap": "Reconstructed cabinet & drawers · Frontal approach, inward shelf nudge & automatic return"
+        "execCap": "Reconstructed cabinet & drawers · Frontal approach, inward shelf nudge & automatic return",
+        "usage": {
+          "actionId": "17d404dc11724de09ba571cd6bd5545e",
+          "startStep": 9430,
+          "arguments": [
+            {
+              "name": "target",
+              "camera": "wrist",
+              "box": [
+                0.439,
+                0.425,
+                0.523,
+                0.606
+              ],
+              "image": "assets/method/library/cd001/inputs/nudge_shelf_object_target.png"
+            },
+            {
+              "name": "floor",
+              "camera": "wrist",
+              "box": [
+                0.405,
+                0.523,
+                0.437,
+                0.59
+              ],
+              "image": "assets/method/library/cd001/inputs/nudge_shelf_object_floor.png"
+            },
+            {
+              "name": "shelf_front",
+              "camera": "wrist",
+              "box": [
+                0.65,
+                0.16,
+                0.75,
+                0.36
+              ],
+              "image": "assets/method/library/cd001/inputs/nudge_shelf_object_shelf_front.png"
+            }
+          ]
+        }
       },
       {
         "id": "slide_cabinet_door",
@@ -844,7 +1403,46 @@
           }
         ],
         "execVideo": "assets/method/library/cd001/slide_cabinet_door.mp4",
-        "execCap": "Reconstructed cabinet & drawers · Handle contact, lateral door slide & automatic return"
+        "execCap": "Reconstructed cabinet & drawers · Handle contact, lateral door slide & automatic return",
+        "usage": {
+          "actionId": "588993cf9e2148568b21eaf70611b4df",
+          "startStep": 7669,
+          "arguments": [
+            {
+              "name": "handle",
+              "camera": "wrist",
+              "box": [
+                0.5,
+                0.402,
+                0.538,
+                0.557
+              ],
+              "image": "assets/method/library/cd001/inputs/slide_cabinet_door_handle.png"
+            },
+            {
+              "name": "panel",
+              "camera": "wrist",
+              "box": [
+                0.31,
+                0.415,
+                0.377,
+                0.51
+              ],
+              "image": "assets/method/library/cd001/inputs/slide_cabinet_door_panel.png"
+            },
+            {
+              "name": "jamb",
+              "camera": "wrist",
+              "box": [
+                0.74,
+                0.352,
+                0.77,
+                0.497
+              ],
+              "image": "assets/method/library/cd001/inputs/slide_cabinet_door_jamb.png"
+            }
+          ]
+        }
       },
       {
         "id": "view_localized_target",
@@ -877,7 +1475,32 @@
           }
         ],
         "execVideo": "assets/method/library/cd001/view_localized_target-7bd1b3a2.mp4",
-        "execCap": "Reconstructed cabinet & drawers · Collision-free active wrist-camera viewpoint shift"
+        "execCap": "Reconstructed cabinet & drawers · Collision-free active wrist-camera viewpoint shift",
+        "usage": {
+          "actionId": "7bd1b3a20fa646baa45e88a5c7c768a5",
+          "startStep": 6861,
+          "arguments": [
+            {
+              "name": "target",
+              "camera": "external",
+              "box": [
+                0.598,
+                0.299,
+                0.62,
+                0.376
+              ],
+              "image": "assets/method/library/cd001/inputs/view_localized_target_target.png"
+            },
+            {
+              "name": "steep",
+              "value": "False"
+            },
+            {
+              "name": "low",
+              "value": "True"
+            }
+          ]
+        }
       }
     ],
     "experiences": [
@@ -1454,7 +2077,32 @@
           }
         ],
         "execVideo": "assets/method/library/ts001/grasp_with_vertical_lift.mp4",
-        "execCap": "Reconstructed cluttered tabletop · Approach, grasp, vertical lift & automatic return"
+        "execCap": "Reconstructed cluttered tabletop · Approach, grasp, vertical lift & automatic return",
+        "usage": {
+          "actionId": "65a2bad168d44c8399f0fd1309de8f45",
+          "startStep": 887,
+          "arguments": [
+            {
+              "name": "target",
+              "camera": "external",
+              "box": [
+                0.596,
+                0.708,
+                0.638,
+                0.809
+              ],
+              "image": "assets/method/library/ts001/inputs/grasp_with_vertical_lift_target.png"
+            },
+            {
+              "name": "contact",
+              "value": "None"
+            },
+            {
+              "name": "support",
+              "value": "None"
+            }
+          ]
+        }
       },
       {
         "id": "place_on_horizontal_surface",
@@ -1496,7 +2144,28 @@
           }
         ],
         "execVideo": "assets/method/library/ts001/place_on_horizontal_surface-bc663646.mp4",
-        "execCap": "Reconstructed cluttered tabletop · Transit, vertical descent, release & automatic return"
+        "execCap": "Reconstructed cluttered tabletop · Transit, vertical descent, release & automatic return",
+        "usage": {
+          "actionId": "bc663646ce1143b18df7b8f1c07f7983",
+          "startStep": 541,
+          "arguments": [
+            {
+              "name": "dest",
+              "camera": "external",
+              "box": [
+                0.633,
+                0.762,
+                0.719,
+                0.885
+              ],
+              "image": "assets/method/library/ts001/inputs/place_on_horizontal_surface_dest.png"
+            },
+            {
+              "name": "align",
+              "value": "None"
+            }
+          ]
+        }
       },
       {
         "id": "release_into_open_container",
@@ -1538,7 +2207,24 @@
           }
         ],
         "execVideo": "assets/method/library/ts001/release_into_open_container.mp4",
-        "execCap": "Reconstructed cluttered tabletop · Opening alignment, drop release & automatic return"
+        "execCap": "Reconstructed cluttered tabletop · Opening alignment, drop release & automatic return",
+        "usage": {
+          "actionId": "10a76fef93574479ba780501ad346dd3",
+          "startStep": 1045,
+          "arguments": [
+            {
+              "name": "dest_rim",
+              "camera": "external",
+              "box": [
+                0.459,
+                0.305,
+                0.579,
+                0.409
+              ],
+              "image": "assets/method/library/ts001/inputs/release_into_open_container_dest_rim.png"
+            }
+          ]
+        }
       },
       {
         "id": "stack_matching_container",
@@ -1580,7 +2266,24 @@
           }
         ],
         "execVideo": "assets/method/library/ts001/stack_matching_container.mp4",
-        "execCap": "Reconstructed cluttered tabletop · Concentric upright nesting, release & automatic return"
+        "execCap": "Reconstructed cluttered tabletop · Concentric upright nesting, release & automatic return",
+        "usage": {
+          "actionId": "40d2faa3706b42f6a6b8293122735884",
+          "startStep": 198,
+          "arguments": [
+            {
+              "name": "lower_rim",
+              "camera": "external",
+              "box": [
+                0.762,
+                0.614,
+                0.805,
+                0.667
+              ],
+              "image": "assets/method/library/ts001/inputs/stack_matching_container_lower_rim.png"
+            }
+          ]
+        }
       },
       {
         "id": "place_upright_container_on_table",
@@ -1622,7 +2325,24 @@
           }
         ],
         "execVideo": "assets/method/library/ts001/place_upright_container_on_table.mp4",
-        "execCap": "Reconstructed cluttered tabletop · Upright alignment, tabletop placement & automatic return"
+        "execCap": "Reconstructed cluttered tabletop · Upright alignment, tabletop placement & automatic return",
+        "usage": {
+          "actionId": "51d07e8b812b4b85893aa870110bab13",
+          "startStep": 6714,
+          "arguments": [
+            {
+              "name": "dest",
+              "camera": "external",
+              "box": [
+                0.515,
+                0.565,
+                0.574,
+                0.635
+              ],
+              "image": "assets/method/library/ts001/inputs/place_upright_container_on_table_dest.png"
+            }
+          ]
+        }
       },
       {
         "id": "view_localized_target",
@@ -1655,7 +2375,32 @@
           }
         ],
         "execVideo": "assets/method/library/ts001/view_localized_target.mp4",
-        "execCap": "Reconstructed cluttered tabletop · Collision-free active wrist-camera viewpoint shift"
+        "execCap": "Reconstructed cluttered tabletop · Collision-free active wrist-camera viewpoint shift",
+        "usage": {
+          "actionId": "e0edfeb86b9541d4a4b17d7040be7f8c",
+          "startStep": 5412,
+          "arguments": [
+            {
+              "name": "target",
+              "camera": "external",
+              "box": [
+                0.458,
+                0.304,
+                0.581,
+                0.483
+              ],
+              "image": "assets/method/library/ts001/inputs/view_localized_target_target.png"
+            },
+            {
+              "name": "steep",
+              "value": "True"
+            },
+            {
+              "name": "low",
+              "value": "False"
+            }
+          ]
+        }
       }
     ],
     "experiences": [
@@ -1772,7 +2517,32 @@
           }
         ],
         "execVideo": "assets/method/library/dw001/grasp_with_vertical_lift.mp4",
-        "execCap": "Reconstructed kitchen counter · Approach, grasp, vertical lift & automatic return"
+        "execCap": "Reconstructed kitchen counter · Approach, grasp, vertical lift & automatic return",
+        "usage": {
+          "actionId": "1c7a0239ef394c08bc7667b326751643",
+          "startStep": 2065,
+          "arguments": [
+            {
+              "name": "target",
+              "camera": "wrist",
+              "box": [
+                0.349,
+                0.584,
+                0.406,
+                0.684
+              ],
+              "image": "assets/method/library/dw001/inputs/grasp_with_vertical_lift_target.png"
+            },
+            {
+              "name": "contact",
+              "value": "None"
+            },
+            {
+              "name": "support",
+              "value": "None"
+            }
+          ]
+        }
       },
       {
         "id": "place_on_horizontal_surface",
@@ -1814,7 +2584,28 @@
           }
         ],
         "execVideo": "assets/method/library/dw001/place_on_horizontal_surface.mp4",
-        "execCap": "Reconstructed kitchen counter · Transit, vertical descent, release & automatic return"
+        "execCap": "Reconstructed kitchen counter · Transit, vertical descent, release & automatic return",
+        "usage": {
+          "actionId": "40b7b3e3702b41af9c672b1acdf35d5e",
+          "startStep": 3980,
+          "arguments": [
+            {
+              "name": "dest",
+              "camera": "external",
+              "box": [
+                0.426,
+                0.518,
+                0.552,
+                0.69
+              ],
+              "image": "assets/method/library/dw001/inputs/place_on_horizontal_surface_dest.png"
+            },
+            {
+              "name": "align",
+              "value": "None"
+            }
+          ]
+        }
       },
       {
         "id": "insert_plate_into_slot",
@@ -1856,7 +2647,46 @@
           }
         ],
         "execVideo": "assets/method/library/dw001/insert_plate_into_slot-a227f010.mp4",
-        "execCap": "Reconstructed kitchen counter · Vertical divider alignment, slot insertion & automatic return"
+        "execCap": "Reconstructed kitchen counter · Vertical divider alignment, slot insertion & automatic return",
+        "usage": {
+          "actionId": "a227f0107c2c406886e07369e3808a35",
+          "startStep": 639,
+          "arguments": [
+            {
+              "name": "left_div",
+              "camera": "external",
+              "box": [
+                0.782,
+                0.434,
+                0.793,
+                0.452
+              ],
+              "image": "assets/method/library/dw001/inputs/insert_plate_into_slot_left_div.png"
+            },
+            {
+              "name": "right_div",
+              "camera": "external",
+              "box": [
+                0.843,
+                0.493,
+                0.855,
+                0.513
+              ],
+              "image": "assets/method/library/dw001/inputs/insert_plate_into_slot_right_div.png"
+            },
+            {
+              "name": "floor",
+              "camera": "external",
+              "box": [
+                0.79,
+                0.549,
+                0.804,
+                0.569
+              ],
+              "image": "assets/method/library/dw001/inputs/insert_plate_into_slot_floor.png"
+            }
+          ]
+        }
       },
       {
         "id": "slide_drawer",
@@ -1898,7 +2728,54 @@
           }
         ],
         "execVideo": "assets/method/library/dw001/slide_drawer.mp4",
-        "execCap": "Reconstructed kitchen counter · Handle grasp, linear drawer slide & automatic return"
+        "execCap": "Reconstructed kitchen counter · Handle grasp, linear drawer slide & automatic return",
+        "usage": {
+          "actionId": "9d9e81e7a8e5493bae0319b80791956e",
+          "startStep": 953,
+          "arguments": [
+            {
+              "name": "direction",
+              "value": "'open'"
+            },
+            {
+              "name": "dist_m",
+              "value": "0.11"
+            },
+            {
+              "name": "handle",
+              "camera": "external",
+              "box": [
+                0.554,
+                0.369,
+                0.569,
+                0.443
+              ],
+              "image": "assets/method/library/dw001/inputs/slide_drawer_handle.png"
+            },
+            {
+              "name": "panel",
+              "camera": "external",
+              "box": [
+                0.583,
+                0.391,
+                0.609,
+                0.433
+              ],
+              "image": "assets/method/library/dw001/inputs/slide_drawer_panel.png"
+            },
+            {
+              "name": "body",
+              "camera": "external",
+              "box": [
+                0.537,
+                0.322,
+                0.622,
+                0.479
+              ],
+              "image": "assets/method/library/dw001/inputs/slide_drawer_body.png"
+            }
+          ]
+        }
       },
       {
         "id": "place_in_open_container",
@@ -1940,7 +2817,28 @@
           }
         ],
         "execVideo": "assets/method/library/dw001/place_in_open_container.mp4",
-        "execCap": "Reconstructed kitchen counter · Rim-cleared entry, interior release & automatic return"
+        "execCap": "Reconstructed kitchen counter · Rim-cleared entry, interior release & automatic return",
+        "usage": {
+          "actionId": "a17d4a7b92bc4c66872d46a1486e7697",
+          "startStep": 1804,
+          "arguments": [
+            {
+              "name": "floor",
+              "camera": "wrist",
+              "box": [
+                0.435,
+                0.26,
+                0.578,
+                0.405
+              ],
+              "image": "assets/method/library/dw001/inputs/place_in_open_container_floor.png"
+            },
+            {
+              "name": "occupied",
+              "value": "None"
+            }
+          ]
+        }
       },
       {
         "id": "turn_dial",
@@ -1982,7 +2880,39 @@
           }
         ],
         "execVideo": "assets/method/library/dw001/turn_dial.mp4",
-        "execCap": "Reconstructed kitchen counter · Axial dial grasp, rotary turn & automatic return"
+        "execCap": "Reconstructed kitchen counter · Axial dial grasp, rotary turn & automatic return",
+        "usage": {
+          "actionId": "89fecc90fee1431c8f12f09dfd55f065",
+          "startStep": 2520,
+          "arguments": [
+            {
+              "name": "dial_hint",
+              "camera": "external",
+              "box": [
+                0.5625,
+                0.2824074074074074,
+                0.5885416666666666,
+                0.33425925925925926
+              ],
+              "image": "assets/method/library/dw001/inputs/turn_dial_dial_hint.png"
+            },
+            {
+              "name": "panel_hint",
+              "camera": "external",
+              "box": [
+                0.5989583333333334,
+                0.2972222222222222,
+                0.6260416666666667,
+                0.3527777777777778
+              ],
+              "image": "assets/method/library/dw001/inputs/turn_dial_panel_hint.png"
+            },
+            {
+              "name": "angle_deg",
+              "value": "-42.0"
+            }
+          ]
+        }
       },
       {
         "id": "view_localized_target",
@@ -2015,7 +2945,32 @@
           }
         ],
         "execVideo": "assets/method/library/dw001/view_localized_target-1566ea00.mp4",
-        "execCap": "Reconstructed kitchen counter · Collision-free active wrist-camera viewpoint shift"
+        "execCap": "Reconstructed kitchen counter · Collision-free active wrist-camera viewpoint shift",
+        "usage": {
+          "actionId": "1566ea00fdda4fa6ade97326803201f3",
+          "startStep": 4397,
+          "arguments": [
+            {
+              "name": "target",
+              "camera": "external",
+              "box": [
+                0.649,
+                0.881,
+                0.662,
+                0.899
+              ],
+              "image": "assets/method/library/dw001/inputs/view_localized_target_target.png"
+            },
+            {
+              "name": "steep",
+              "value": "True"
+            },
+            {
+              "name": "low",
+              "value": "False"
+            }
+          ]
+        }
       }
     ],
     "experiences": [

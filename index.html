@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=task-type" />
+  <link rel="stylesheet" href="styles.css?v=skill-usage-keywords" />
 </head>
 <body>
   <header class="nav">
@@ -823,8 +823,28 @@
                     <span class="lib-card-title">Policy Code</span>
                     <span class="sp-code-file" id="lib-skill-file">open_sliding_drawer.py</span>
                   </div>
-                  <pre class="lib-code-body" id="lib-skill-code"></pre>
+                  <pre class="lib-code-body" id="lib-skill-code"><span class="kw">def</span> open_sliding_drawer(handle, front, top):
+  view   = <span class="hl-logic">select_view</span>(handle, front)
+  panel  = <span class="hl-geo">fit_panel_normal</span>(front)
+  knob   = <span class="hl-geo">isolate_handle</span>(handle, panel)
+  travel = <span class="hl-geo">estimate_travel</span>(top)
+  <span class="hl-api">mp.collision_test</span>(start_q)
+  grasps = <span class="hl-geo">sample_grasp_poses</span>(knob, panel)
+  arms   = <span class="hl-api">mp.solve_ik</span>(<span class="hl-logic">contact_to_eef_pose</span>(grasps))
+  opened = <span class="hl-geo">predict_geometry</span>(travel)
+  <span class="kw">for</span> arm <span class="kw">in</span> <span class="hl-logic">rank_grasp_candidates</span>(arms):
+    app  = <span class="hl-api">mp.solve_unconstrained</span>(start_q, arm)
+    pull = <span class="hl-api">mp.solve_constrained</span>(<span class="hl-logic">contact_to_eef_motion</span>(travel))
+    traj = compile_primitives(app, pull, retract)
+    <span class="kw">return</span> robot.execute(traj)</pre>
                 </div>
+
+                <section class="lib-card lib-call-card" id="lib-skill-usage" aria-labelledby="lib-call-title">
+                  <div class="lib-card-head">
+                    <span class="lib-card-title" id="lib-call-title">Example Usage</span>
+                  </div>
+                  <code class="lib-call"><span>open_sliding_drawer(</span><span class="lib-call-args"><span class="lib-visual-arg" title="Pink drawer knob">handle = <img src="assets/method/library/ws001/open_drawer_input_handle.png" alt="Pink drawer knob">,</span><span class="lib-visual-arg" title="Front panel of the drawer">front = <img src="assets/method/library/ws001/open_drawer_input_front.png" alt="Front panel of the drawer">,</span><span class="lib-visual-arg" title="Cabinet top with a mouse resting on it">top = <img src="assets/method/library/ws001/open_drawer_input_top.png" alt="Cabinet top with a mouse resting on it">)</span></span></code>
+                </section>
 
                 <!-- Middle: Planned Trajectory -->
                 <div class="lib-card lib-media-card">
@@ -832,7 +852,7 @@
                     <span class="lib-card-title">Planned Trajectory</span>
                   </div>
                   <div class="lib-media-frame" id="lib-traj-frame">
-                    <img id="lib-traj-img" src="" alt="Planned end-effector trajectory" />
+                    <img id="lib-traj-img" src="assets/method/library/ws001/open_sliding_drawer_f0.png" alt="Planned end-effector trajectory" />
                     <svg class="sp-traj-svg" id="lib-traj-svg" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true"></svg>
                   </div>
                   <div class="lib-traj-legend" id="lib-traj-legend"></div>
@@ -844,7 +864,7 @@
                     <span class="lib-card-title lib-title-teal">Execution</span>
                   </div>
                   <div class="lib-media-frame">
-                    <video id="lib-exec-video" muted playsinline controls preload="metadata"></video>
+                    <video id="lib-exec-video" poster="assets/method/library/ws001/open_sliding_drawer_f0.png" src="assets/method/library/ws001/open_sliding_drawer.mp4" muted playsinline controls preload="metadata"></video>
                   </div>
                   <div class="lib-exec-cap" id="lib-exec-cap"></div>
                 </div>
@@ -1018,6 +1038,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=roboeden-online"></script>
+  <script src="app.js?v=skill-usage-keywords"></script>
 </body>
 </html>

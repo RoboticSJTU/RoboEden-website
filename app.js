@@ -1056,6 +1056,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const libSkillStub = document.getElementById("lib-skill-stub");
   const libSkillFile = document.getElementById("lib-skill-file");
   const libSkillCode = document.getElementById("lib-skill-code");
+  const libUsage = document.getElementById("lib-skill-usage");
+  const libCall = libUsage.querySelector(".lib-call");
   const libTrajImg = document.getElementById("lib-traj-img");
   const libTrajSvg = document.getElementById("lib-traj-svg");
   const libTrajLegend = document.getElementById("lib-traj-legend");
@@ -1070,6 +1072,36 @@ document.addEventListener("DOMContentLoaded", () => {
   let selectedLibSkill = null;
   let libraryPlaybackRequested = location.hash === "#library";
 
+  function renderLibUsage(skill) {
+    // The initial HTML includes the workstation drawer example for offline use.
+    if (!skill.usage) {
+      libUsage.hidden = curLibScene !== "ws001" || skill.id !== "open_sliding_drawer";
+      return;
+    }
+    libUsage.hidden = false;
+    const args = document.createElement("span");
+    args.className = "lib-call-args";
+    for (const [index, arg] of skill.usage.arguments.entries()) {
+      const item = document.createElement("span");
+      item.className = "lib-visual-arg";
+      item.append(arg.name + " = ");
+      if (arg.image) {
+        const image = document.createElement("img");
+        image.src = arg.image;
+        image.alt = arg.name + " input from the " + arg.camera + " camera";
+        item.append(image);
+      } else {
+        const value = document.createElement("span");
+        value.className = "lib-arg-value";
+        value.textContent = arg.value;
+        item.append(value);
+      }
+      item.append(index === skill.usage.arguments.length - 1 ? ")" : ",");
+      args.append(item);
+    }
+    libCall.replaceChildren(skill.id + "(", args);
+  }
+
   function renderLibSkill(skill, play = false) {
     selectedLibSkill = skill ? skill.id : null;
     if (!skill || !skill.ready) {
@@ -1083,6 +1115,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     libSkillStub.classList.add("hidden");
     libSkillContent.classList.remove("hidden");
+    renderLibUsage(skill);
     libSkillFile.textContent = skill.file;
     libSkillCode.innerHTML = skill.codeHtml;
     libTrajImg.src = skill.trajImg;
@@ -1123,6 +1156,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
       }
     });
+    libExecVideo.poster = skill.trajImg;
     if (libExecVideo.getAttribute("src") !== skill.execVideo) {
       libExecVideo.src = skill.execVideo;
       libExecVideo.load();
@@ -1232,7 +1266,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
   if (libSkillPills) {
-    fetch("assets/method/library_data.json")
+    fetch("assets/method/library_data.json?v=skill-usage-all-1")
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (json && typeof json === "object") {
