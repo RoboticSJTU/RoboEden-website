@@ -565,19 +565,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 When to use",
+            "k": "1. When to use",
             "v": "Hanging a held open arch (e.g., headphones) onto a horizontal stand rail."
           },
           {
-            "k": "02 Bounding-box selection",
+            "k": "2. Bounding-box selection",
             "v": "Use <code>thin_band=True</code> at the crown center while boxing the full arch; box the visible straight rail segment nearest the robot with room to hang."
           },
           {
-            "k": "03 Active perception",
+            "k": "3. Active perception",
             "v": "If the gripper occludes the rail segment, invoke <code>view_localized_target</code> to shift viewpoint while maintaining the grasp."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Inspect the whole arch and rail after release; capture a fresh view if contact is occluded before declaring success."
           }
         ]
@@ -588,19 +588,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Opening a sliding desk drawer, depositing items inside, and grasping shallow objects like tape rolls or erasers."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Pair a low/close view of the knob and front panel with a higher fixed view of the housing top; include a clean support patch to isolate shallow tabletop items."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Use a steeper view to distinguish usable open drawer floor from overhang-hidden regions, and select clear space for each deposit."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Check drawer extension after pulling, and verify deposited contents from above whenever the front rim obscures the interior."
           }
         ]
@@ -611,19 +611,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Straightening an elongated tabletop object (e.g., keyboard) parallel to an upright monitor."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Box the entire elongated target object and a clean, planar patch of the monitor's upright front face."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Apply bounded side pushes via <code>push_to_align</code> iteratively; re-box after each partial turn for smaller corrective nudges and stop once aligned."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Compare object and monitor directions on the desk plane rather than raw external-camera angles, which foreshorten orientation."
           }
         ]
@@ -634,19 +634,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Grasping a shallow mouse resting on a drawer housing and placing it oriented in the right-hand work area."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Provide a separate clean patch on the housing top to isolate the shallow mouse; box clear tabletop beside the keyboard, the monitor face for alignment, and the button/wheel end as <code>front_hints</code>."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Place relative to a user facing the monitor using <code>alignment_hints</code> so the front buttons face the display cleanly."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Verify both mouse posture (front facing monitor) and tabletop location in the returned views."
           }
         ]
@@ -1510,19 +1510,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Grasping a rigid closed loop (e.g., smartwatch or ring) by its solid face, housing, or rim."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Box the whole object; capture an overhead or oblique wrist view if the fixed camera or gripper occludes the opening."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Use <code>prefer_top_down</code> with a contact box on a low face-up housing; use ordinary approach ranking for upright or curved watch cases."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm the loop is securely gripped by its solid rim or housing without obstructing the hanging opening."
           }
         ]
@@ -1533,19 +1533,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Transitioning from grasp and automatic return into a downstream hook-insertion or placement skill."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Inspect the wrist and external images returned after automatic return to confirm the object sits between the fingers."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "If the gripper is empty, re-localize the dropped object in the current scene images before attempting any insertion."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Proceed to placement or hanging only once positive finger-object contact is confirmed."
           }
         ]
@@ -1556,19 +1556,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Hanging a held rigid loop onto a multi-hook rack via <code>hang_rigid_loop</code>."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Box an exposed upward hook tip and its adjacent seating bend clearly in the current observation."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Prefer lower hooks on the robot-facing side for reachability; a verified hook can hold an additional loop if entry space remains clear."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm the loop rests securely in the seating bend after release and withdrawal."
           }
         ]
@@ -1579,19 +1579,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Hanging a loop whose pose shifted or rotated in the gripper after automatic return."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Pass <code>held_hints</code> whenever the held opening is visible in current depth, and keep the view if it also shows the hook tip and bend."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Request a close hook view via <code>view_localized_target</code> when the seating bend is occluded, pairing it with any camera showing the held loop."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Verify the updated held opening aligns cleanly with the hook tip prior to insertion."
           }
         ]
@@ -1602,19 +1602,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Grasping a flat, shallow ring or small object resting on a raised support or tabletop."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Take a steep wrist view if depth blends into the support; box the complete ring plus a separate clean support patch rather than a tiny rim strip."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Enable <code>level_pinch</code> so both fingertips descend at equal height and avoid tipping the thin rim."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Check that the ring is cleanly lifted off the raised surface with both fingers engaged."
           }
         ]
@@ -1625,19 +1625,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Opening compact or roofed cabinet drawers with <code>pull_drawer</code> before loading items."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Box the exposed knob and a separate flat front panel patch to estimate the sliding rail axis."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Use default stroke on uncertain compact drawers; for long rigid items, open far enough (or extend with an empty gripper) to clear the fixed roof before picking."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm the exposed interior floor strip is wider than the target item before grasping it."
           }
         ]
@@ -1648,19 +1648,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Preparing observations and hints for <code>place_in_open_drawer</code>."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Box a broad visible free floor (splitting patches if partly occupied) and a shallow, wide band along the top rim lip in whichever camera sees it clearly."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "If the fixed view shows only a thin strip or a steep view is blocked by the payload, take an oblique wrist view aimed at the exposed front floor."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Check full item containment inside the open drawer before attempting to close it."
           }
         ]
@@ -1671,19 +1671,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Closing an open sliding drawer flush with its cabinet frame via <code>close_drawer</code>."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Provide a flat aligned closed reference face for stroke travel, a front box covering the full moving face and lip, and a broad box over the interior and contents."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Include interior contents in the moving body estimate so the planner maintains clearance while pushing."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Inspect that the drawer face sits flush with the cabinet and all contents remain inside."
           }
         ]
@@ -1694,19 +1694,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Placing a long or asymmetric held payload into a partially roofed drawer."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Supply a current box around the held object's visible surface to resolve gripper-frame ambiguity."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Aim over-drawer inspection views at the exposed front portion of the floor when the cabinet roof blocks the rear."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Verify the full length of the item sits cleanly inside the drawer bounds after release."
           }
         ]
@@ -1717,19 +1717,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Operating in cluttered tabletop or cabinet zones with unrelated items nearby."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Keep neighboring objects visible in the observation cloud so collision checking accounts for their full geometry."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Select an alternative collision-free approach angle rather than pushing through tight clearance near unrelated items."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm neighboring objects remain undisturbed in their original locations after execution."
           }
         ]
@@ -1740,19 +1740,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Verifying a drawer deposit when the drawer's front panel hides the placed object after withdrawal."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Capture an active wrist view over the drawer interior with the empty gripper."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Defer subsequent manipulations or closing until the interior state is directly observed."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm the placed item is settled inside the drawer floor before moving to the next step."
           }
         ]
@@ -1763,19 +1763,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Releasing a flat ring cleanly onto an open drawer floor."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Box the held ring in a current view whenever it has shifted in the jaws so release uses its observed plane."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Set <code>prefer_level_release</code> to keep the ring nearly horizontal with fingertips pointing downward."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm the ring lies flat on the drawer floor without catching on the rim."
           }
         ]
@@ -1786,19 +1786,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Picking up a compact toy with two exposed opposing sides from a tabletop or support."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Box the whole object plus a separate flat support patch; take an overhead view of the support if the arm hides the toy."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Enable <code>level_pinch</code> for balanced opposing-side contact without knocking the toy over."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Verify the compact toy is securely held between the fingertips after lift and return."
           }
         ]
@@ -1809,19 +1809,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Closing an open upper drawer that hides the aligned lower drawer face from the fixed camera."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Take a low front view aimed tightly at the visible knob; pair matching boxes across views to isolate the knob, plus planar patches on the moving front and beside the lower knob."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Use the revealed lower face as the aligned closing reference for <code>close_drawer</code>."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Check that the upper drawer closes flush with the lower reference face."
           }
         ]
@@ -1832,19 +1832,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Selecting a release zone in an upper drawer partially shadowed by a cabinet roof."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Use a broad fixed-camera patch covering the unshadowed front floor under the clear opening."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Target only the exposed front floor rather than deep floor beneath the roof overhang."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm vertical descent clears the roof edge and seats the item cleanly."
           }
         ]
@@ -1855,19 +1855,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Constructing front-plane hints in a low wrist view for <code>close_drawer</code>."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Place separate flat front patches beside the moving knob (at knob height) and beside the aligned closed reference knob."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Keeping both patches co-height and planar prevents tilted normal estimates from edges or handles."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Verify the drawer travels straight along the rail normal until flush."
           }
         ]
@@ -1878,19 +1878,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Retrieving an object from an open cabinet shelf with limited overhead clearance via <code>grasp_from_open_shelf</code>."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "From a low front wrist view, box the full object, an exposed patch of its shelf floor, and a flat front-facing patch (or aligned adjacent door if the lip is thin)."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Approach and extract frontally along the estimated shelf normal rather than attempting a vertical lift."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm the object clears the shelf opening cleanly without striking the upper roof."
           }
         ]
@@ -1901,19 +1901,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Setting down an upright container (e.g., spice jar) that automatic return rotated sideways."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Box a clear flat tabletop destination patch for <code>place_on_horizontal_surface</code>."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Pass <code>keep_upright=True</code> so the planner restores the container's original vertical orientation before release."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Check that the original bottom rests stably on the tabletop after withdrawal."
           }
         ]
@@ -1924,19 +1924,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Opening or closing a lateral sliding cabinet door with <code>slide_cabinet_door</code>."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "In a low frontal view, box the contrasting handle, a planar panel patch beside it, the moving panel extents, and the narrow stationary front jamb at the target end."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Watch for adjacent side walls projecting over the jamb in oblique views so the travel target stays accurate."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Verify the door reaches the jamb cleanly and exposes or encloses the cabinet bay."
           }
         ]
@@ -1947,19 +1947,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Placing a held object inside an open cabinet bay via <code>place_in_open_shelf</code>."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Aim a low wrist view at visible interior floor and box a broad floor patch plus an aligned cabinet front; a prior empty low view can supply remembered floor depth."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "For a tall bottle held by its neck, use side placement when the wrist lacks overhead clearance above the cap."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Inspect full containment inside the open bay before sliding the cabinet door shut."
           }
         ]
@@ -1970,19 +1970,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Initial grasp of an upright slender bottle standing on an open tabletop."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "From the fixed camera (when all three are visible), box the complete bottle silhouette, a nearby tabletop patch, and the exposed upper neck as contact hint."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Use a held box downstream only when the current camera captures the entire held silhouette."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm the bottle is lifted upright by its neck without slipping."
           }
         ]
@@ -1993,19 +1993,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Correcting a shelf-placed object whose end still protrudes past the cabinet opening."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "With an empty gripper, box the full object, exposed shelf floor, and flat cabinet front."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Invoke <code>nudge_shelf_object</code> to push the body inward whenever the shelf supports it and rear clearance is open."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Re-inspect the shelf front to confirm the object sits fully behind the door track before closing."
           }
         ]
@@ -2016,19 +2016,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Storing a tall upright wine bottle horizontally inside a low-height enclosed cabinet bay."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "After laying the bottle down, capture a low empty-gripper view of the shelf floor, then box the full horizontal bottle and tabletop from the fixed camera."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Use neck grip + <code>place_on_horizontal_surface(lay_on_side=True)</code> with <code>center_on_support=False</code> on a broad clear area, then re-grasp the body with <code>level_pinch</code> for side insertion."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Inspect the entire bottle behind the cabinet opening before sliding the door closed."
           }
         ]
@@ -2410,19 +2410,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Nesting one open round cup or bowl onto a matching lower container via <code>stack_matching_container</code>."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Cover the complete item in <code>target_hints</code> and select a visible thin rim segment in <code>contact_hints</code>; use a full rim box in a steep view if side depth fits poorly."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "When either matching item could go on top, pick the one that is easier to grasp with a clearer approach path first."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm the lower container remains upright and both containers stay stably nested after the gripper clears."
           }
         ]
@@ -2433,19 +2433,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Arranging stacked and single upright containers into a neat tabletop row."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Judge row alignment from one fixed camera by aligning intended tabletop contact centers with clear support around each base."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Move individual bases to their row slots first using <code>place_upright_container_on_table</code> before nesting mates; note that gripping a nested upper rim moves only that top item."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Verify every container base sits upright and aligned along a single unobstructed row in the fixed overview."
           }
         ]
@@ -2456,19 +2456,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Executing long-horizon multi-object cleanup tasks with several independent sub-goals."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Track completed versus remaining conditions explicitly across every observation and tool call."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "After each verified step, immediately advance to the next observable remaining item; never stop solely because work remains unfinished."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Only return stopped if a specific remaining condition and a concrete observed obstacle preventing action are identified."
           }
         ]
@@ -2980,19 +2980,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Picking an overlapping plate off a kitchen counter without disturbing the plate underneath."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Check which plates are already racked, then box the exposed upper plate with a broad <code>contact_hints</code> arc over its raised rim and adjacent face."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Add a small 4 mm <code>grasp_raise_m</code> offset so approaching fingers clear the raised rim instead of nudging it down."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm the upper plate is suspended between the fingers while the lower plate remains undisturbed after return."
           }
         ]
@@ -3003,19 +3003,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Specifying divider and saddle landmarks for <code>insert_plate_into_slot</code>."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Pick two adjacent divider loops around an empty slot, box small patches on matching raised bends (centered on solid wire), and box the solid saddle rail between them."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Never box image gaps between rails, as background depth from the lower tray or table corrupts the support plane."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Inspect all racked plates after the arm withdraws and returns to confirm upright seating."
           }
         ]
@@ -3026,19 +3026,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Selecting camera views and target slots when multiple upper rack slots are empty."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Prefer the view showing the plate rim and overlap most clearly—typically the fixed external overview when both views see the plate."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Choose empty slots nearer the robot and held plate first, as outer slots can exceed collision-free reachability."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Verify a complete collision-checked insertion path exists and seats the plate vertically."
           }
         ]
@@ -3049,19 +3049,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Inserting a plate into a rack slot with distinct front and rear saddle rails, even when a neighbor hides a front bend."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Match visible far-end top bar bends on adjacent dividers, box the solid front saddle midpoint as <code>slot_floor</code>, and box the rear saddle midpoint as <code>rear_slot_floor</code>."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Avoid boxing nearby plates, rail gaps, or divider feet so the plate settles evenly across both rails."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm the plate rim rests simultaneously on both front and rear saddle rails after release."
           }
         ]
@@ -3072,19 +3072,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Handling planning failures when an empty slot sits directly adjacent to an already-seated plate."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Compare current images to locate matching divider bends and front saddle on a more isolated empty slot."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Switch to the more isolated slot whenever neighbor plate lean blocks a complete insertion path."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm collision-free vertical insertion and stable upright seating in the alternate slot."
           }
         ]
@@ -3095,19 +3095,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Operating a short pull-out appliance basket with <code>slide_drawer</code>."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "To open, box the projecting handle, a separate flat front-panel patch, and the moving basket body; to close, box the open fascia and exposed body."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Use a ~0.11 m opening stroke for compact baskets, and match the observed opening distance when pushing closed with the gripper."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Check basket travel after opening to confirm loading space, and verify flush closure after pushing."
           }
         ]
@@ -3118,19 +3118,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Loading multiple items (e.g., egg tarts) into an open fryer basket whose fascia hides the near floor."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Take a steep wrist view aimed at a flat patch toward one side of the fascia; box the broad visible floor and list every placed item in <code>occupied_hints</code>."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Let <code>place_in_open_container</code> automatically avoid occupied footprints and pick release height rather than guessing narrow patches."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Inspect the before-return wrist view to confirm full containment inside the basket."
           }
         ]
@@ -3141,19 +3141,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Rotating a front-facing timer knob on a closed appliance via <code>turn_dial</code>."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Box the exposed dial separately from an adjacent flat front-panel patch to define the rotary axis."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Command a moderate turn and re-check for finger slip, as observed rotation can be smaller than commanded."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Compare the dial marking and contour against the fixed cabinet before and after turning, and verify the basket stays closed."
           }
         ]
@@ -3164,19 +3164,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Pulling out the sliding lower bowl tray of an open-frame dish rack with <code>slide_drawer</code>."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Keep tight boxes on solid lower-level material: the projecting wooden handle, a flat front-fascia patch, and the moving tray body (avoiding upper-frame gaps)."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Pull ~0.18 m on deep racks to expose loading floor while keeping the handle reachable for later closing."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Verify the tray floor extends clear of the upper rack before picking up bowls."
           }
         ]
@@ -3187,19 +3187,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Grasping counter bowls, packing them onto the open lower tray, and pushing the tray closed safely."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Use whole-bowl boxes with 4 mm <code>grasp_raise_m</code>; take a side steep wrist view for loading and pass existing bowls in <code>occupied_hints</code>."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "Before closing, re-observe the handle/fascia and include every contained bowl in <code>contents_hints</code> so the planner checks clearance against the fixed upper rack."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Compare fascia position and bowl locations in external images before and after the closing stroke."
           }
         ]
@@ -3210,19 +3210,19 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "1. Context",
             "v": "Extending a shallow wooden-crossbar sliding tray when the initial pull leaves cramped loading floor."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "2. Perception & Hints",
             "v": "Use the external view to box the broad vertical wooden strip below the sloping top edge (avoiding posts, corners, and handle brackets)."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "3. Strategy & Recovery",
             "v": "If slip yielded a shorter pull than requested, re-observe and extend by gripping an exposed handle segment clear of bowls before picking the next bowl."
           },
           {
-            "k": "04 Verification",
+            "k": "4. Verification",
             "v": "Confirm sufficient tray floor projects beyond the fixed upper rack to accommodate all remaining bowls."
           }
         ]

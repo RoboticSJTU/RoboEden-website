@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function loadScene(sceneKey) {
     const cfg = SCENES[sceneKey];
     if (!cfg) return;
-    promptEl.textContent = `${sceneKey === "ws001" ? "Task: " : ""}“${cfg.prompt}”`;
+    promptEl.textContent = `Task: “${cfg.prompt}”`;
     activeSteps = [];
     timelineEl.innerHTML = "";
 
@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "skill-node" + (idx === 0 ? " active" : "");
-        btn.innerHTML = `<span class="step-idx">${String(step.index).padStart(2, "0")}</span>${step.label}`;
+        btn.innerHTML = `<span class="step-idx">${Number(step.index)}.</span>${step.label}`;
         btn.title = `${step.skill} (${step.start.toFixed(1)}s)`;
         btn.addEventListener("click", () => {
           const targetTime = step.start + 0.02;
@@ -142,7 +142,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const obsOverview = document.getElementById("recon-obs-overview");
   const sceneOverview = document.getElementById("recon-scene-overview");
   const leftBoxesSvg = document.getElementById("recon-left-boxes");
-  const rightBoxesSvg = document.getElementById("recon-right-boxes");
   const rigidGrid = document.getElementById("recon-rigid-grid");
   const artGroup = document.getElementById("recon-group-art");
   const artWrap = document.getElementById("recon-art-wrap");
@@ -182,7 +181,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (obsOverview) obsOverview.src = `${sc.dir}/obs_overview.png`;
     if (sceneOverview) sceneOverview.src = `${sc.dir}/recon_overview.png`;
     renderBoxRects(leftBoxesSvg, sc.boxes);
-    renderBoxRects(rightBoxesSvg, sc.boxes);
 
     if (rigidGrid) {
       const isDense = sc.rigid.length > 12;
@@ -204,7 +202,10 @@ document.addEventListener("DOMContentLoaded", () => {
         artGroup.classList.add("hidden");
       } else {
         artGroup.classList.remove("hidden");
-        if (artLabel) artLabel.textContent = arts.length > 1 ? `${arts.length} articulated units` : "Articulated joint";
+        if (artLabel) {
+          artLabel.hidden = arts.length > 1;
+          artLabel.textContent = arts.length === 1 ? "Articulated joint" : "";
+        }
         artWrap.innerHTML = arts
           .map((a) => `<video muted playsinline preload="auto" src="${a.video}"></video>`)
           .join("");
@@ -391,7 +392,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const t = svgEl("text", {
           x: 52, y: seq.y - 16,
           fill: "#111111", "font-size": "15.5", "font-weight": "500",
-          "font-family": "Newsreader, Georgia, serif",
+          "font-family": "var(--font-sans)",
         });
         t.textContent = shortIns;
         seqLabelGroup.appendChild(t);
@@ -1266,7 +1267,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
   if (libSkillPills) {
-    fetch("assets/method/library_data.json?v=skill-usage-all-1")
+    fetch("assets/method/library_data.json?v=numbered-steps")
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (json && typeof json === "object") {

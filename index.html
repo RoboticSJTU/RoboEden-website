@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=skill-usage-keywords" />
+  <link rel="stylesheet" href="styles.css?v=policy-highlights" />
 </head>
 <body>
   <header class="nav">
@@ -19,10 +19,10 @@
           <a href="#demos" class="nav-drop-trigger">Long-horizon tasks <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-drop-panel">
             <div class="nav-drop-menu">
-              <a href="#demos" data-nav-demo="ws001"><span class="nav-sub-num">01</span>Workstation Desk</a>
-              <a href="#demos" data-nav-demo="cd001"><span class="nav-sub-num">02</span>Cabinet &amp; Drawers</a>
-              <a href="#demos" data-nav-demo="ts001"><span class="nav-sub-num">03</span>Cluttered Tabletop</a>
-              <a href="#demos" data-nav-demo="dw001"><span class="nav-sub-num">04</span>Kitchen Counter</a>
+              <a href="#demos" data-nav-demo="ws001"><span class="nav-sub-num">1.</span>Workstation Desk</a>
+              <a href="#demos" data-nav-demo="cd001"><span class="nav-sub-num">2.</span>Cabinet &amp; Drawers</a>
+              <a href="#demos" data-nav-demo="ts001"><span class="nav-sub-num">3.</span>Cluttered Tabletop</a>
+              <a href="#demos" data-nav-demo="dw001"><span class="nav-sub-num">4.</span>Kitchen Counter</a>
             </div>
           </div>
         </div>
@@ -30,10 +30,10 @@
           <a href="#method" class="nav-drop-trigger">How does the system learn? <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-drop-panel">
             <div class="nav-drop-menu">
-              <a href="#method-recon"><span class="nav-sub-num">01</span>Reconstruct the scene from video</a>
-              <a href="#method-graph"><span class="nav-sub-num">02</span>Imagine tasks and schedule practice</a>
-              <a href="#method-policy"><span class="nav-sub-num">03</span>Learn reusable skills</a>
-              <a href="#library"><span class="nav-sub-num">04</span>Consolidate experience and commit skills</a>
+              <a href="#method-recon"><span class="nav-sub-num">1.</span>Reconstruct the scene from video</a>
+              <a href="#method-graph"><span class="nav-sub-num">2.</span>Imagine tasks and schedule practice</a>
+              <a href="#method-policy"><span class="nav-sub-num">3.</span>Learn reusable skills</a>
+              <a href="#library"><span class="nav-sub-num">4.</span>Consolidate experience and commit skills</a>
             </div>
           </div>
         </div>
@@ -41,8 +41,8 @@
           <a href="#baselines" id="nav-baselines" class="nav-drop-trigger">Performance comparison <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-drop-panel">
             <div class="nav-drop-menu">
-              <a href="#baselines" data-nav-baselines><span class="nav-sub-num">01</span>Quantitative Results</a>
-              <a href="#baseline-example"><span class="nav-sub-num">02</span>Side-by-Side Trial</a>
+              <a href="#baselines" data-nav-baselines><span class="nav-sub-num">1.</span>Quantitative Results</a>
+              <a href="#baseline-example"><span class="nav-sub-num">2.</span>Side-by-Side Trial</a>
             </div>
           </div>
         </div>
@@ -79,7 +79,7 @@
         </div>
 
         <div class="actions">
-          <a href="https://arxiv.org/pdf/2612.08837" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Paper</a>
+          <a href="https://arxiv.org/abs/2612.08837" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Paper</a>
           <a href="https://github.com/RoboticSJTU/RoboEden" target="_blank" rel="noopener noreferrer" class="btn">Code</a>
           <a href="#demos" class="btn">Video</a>
         </div>
@@ -91,7 +91,7 @@
           <!-- Stage 1: Observe & Replicate -->
           <div class="hg-col hg-col-1">
             <div class="hg-head">
-              <span class="hg-step">01</span>
+              <span class="hg-step">1.</span>
               <h2 class="hg-title">Observe &amp; Replicate</h2>
             </div>
 
@@ -118,7 +118,7 @@
           <!-- Stage 2: Task Imagination -->
           <div class="hg-col hg-col-2">
             <div class="hg-head">
-              <span class="hg-step">02</span>
+              <span class="hg-step">2.</span>
               <h2 class="hg-title">Task Imagination</h2>
             </div>
 
@@ -234,7 +234,7 @@
           <!-- Stage 3: Self Practice (Decoupled VLM & Geometry) -->
           <div class="hg-col hg-col-3">
             <div class="hg-head">
-              <span class="hg-step">03</span>
+              <span class="hg-step">3.</span>
               <h2 class="hg-title">Self Practice</h2>
             </div>
 
@@ -250,34 +250,24 @@
                   <pre class="hg-code hg-policy-code" tabindex="0" role="region" aria-labelledby="overview-skill-policy"><code><span class="kw">def</span> open_sliding_drawer(
     handle, front, top
 ):
-    view = <span class="hl-logic">select_view</span>(
-        handle, front
-    )
+    view = <span class="hl-logic">select_view</span>(handle, front)
     panel = <span class="hl-geo">fit_panel_normal</span>(front)
-    knob = <span class="hl-geo">isolate_handle</span>(
-        handle, panel
-    )
+    knob = <span class="hl-geo">isolate_handle</span>(handle, panel)
     travel = <span class="hl-geo">estimate_travel</span>(top)
     <span class="hl-api">mp.collision_test</span>(start_q)
 
-    grasps = <span class="hl-geo">sample_grasp_poses</span>(
-        knob, panel
-    )
+    grasps = <span class="hl-geo">sample_grasp_poses</span>(knob, panel)
     arms = <span class="hl-api">mp.solve_ik</span>(
         <span class="hl-logic">contact_to_eef_pose</span>(grasps)
     )
     opened = <span class="hl-geo">predict_geometry</span>(travel)
-    ranked = <span class="hl-logic">rank_grasp_candidates</span>(
-        arms
-    )
+    ranked = <span class="hl-logic">rank_grasp_candidates</span>(arms)
     <span class="kw">for</span> arm <span class="kw">in</span> ranked:
         app = <span class="hl-api">mp.solve_unconstrained</span>(
             start_q, arm
         )
         pull = <span class="hl-api">mp.solve_constrained</span>(
-            <span class="hl-logic">contact_to_eef_motion</span>(
-                travel
-            )
+            <span class="hl-logic">contact_to_eef_motion</span>(travel)
         )
         traj = compile_primitives(
             app, pull, retract
@@ -306,7 +296,7 @@
           <!-- Stage 4: Deployment -->
           <div class="hg-col hg-col-4">
             <div class="hg-head">
-              <span class="hg-step">04</span>
+              <span class="hg-step">4.</span>
               <h2 class="hg-title">Deployment</h2>
             </div>
 
@@ -334,12 +324,9 @@
       <div class="stage-wrap metrics-wrap">
         <div class="metrics">
           <div class="metric">
-            <div class="metric-num">98.6%</div>
-            <div class="metric-name">Success on all unseen tasks&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
-          </div>
-          <div class="metric">
             <div class="metric-num">100%</div>
-            <div class="metric-name">Success on long-horizon subset&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
+            <div class="metric-name">Success on all long-horizon unseen tasks&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
+            <div class="metric-note">up to 24 actions</div>
           </div>
           <div class="metric">
             <div class="metric-num">96.6%</div>
@@ -362,8 +349,8 @@
         </div>
 
         <!-- 4 Clean Scene Tabs -->
-        <p class="demo-scenes-label" id="demo-scenes-label">Scenes</p>
         <div class="demo-controls">
+          <p class="demo-scenes-label" id="demo-scenes-label">Scenes</p>
           <div class="scene-tabs" role="tablist" aria-labelledby="demo-scenes-label">
             <button type="button" class="scene-tab active" data-scene="ws001" role="tab" aria-selected="true">Workstation Desk</button>
             <button type="button" class="scene-tab" data-scene="cd001" role="tab" aria-selected="false">Cabinet &amp; Drawers</button>
@@ -409,7 +396,7 @@
         <div class="method-block" id="method-recon">
           <div class="method-subhead-row">
             <div class="method-subhead">
-              <span class="method-num">01</span>
+              <span class="method-num">1.</span>
               <h3 class="method-subtitle">Reconstruct the scene from video</h3>
             </div>
             <div class="scene-tabs recon-scene-tabs" role="tablist" aria-label="Reconstruction scene selector">
@@ -434,7 +421,6 @@
                   <rect x="63" y="20" width="15" height="19" rx="1.5" class="rbox rbox-art" />
                 </svg>
               </div>
-              <div class="recon-col-cap">Passive observation</div>
             </div>
 
             <div class="recon-arrow recon-arrow-1" aria-hidden="true">&rarr;</div>
@@ -443,8 +429,8 @@
             <div class="recon-col recon-mid">
               <div class="recon-group recon-group-static" id="recon-group-static">
                 <div class="recon-group-label">
-                  <span>Static Objects</span>
-                  <span class="recon-tag-col">Visual + Collision</span>
+                  <span>Single Rigid Objects</span>
+                  <span class="recon-tag-col">Texture + Collider</span>
                 </div>
                 <div class="rigid-grid" id="recon-rigid-grid">
                   <div class="rigid-item">
@@ -503,28 +489,20 @@
 
             <div class="recon-arrow recon-arrow-2" aria-hidden="true">&rarr;</div>
 
-            <!-- Right Panel: Assembled Interactive 3D Scene (Same Viewpoint & Matching Boxes as Left) -->
             <div class="recon-col recon-right">
               <div class="recon-media-box">
                 <img id="recon-scene-overview" src="assets/method/recon_ws001/recon_overview.png" alt="Reconstructed interactive 3D scene" />
-                <svg class="recon-overlay-svg recon-overlay-right" id="recon-right-boxes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <rect x="22" y="54" width="14" height="22" rx="1.5" class="rbox rbox-rigid" />
-                  <rect x="40" y="49" width="20" height="27" rx="1.5" class="rbox rbox-rigid" />
-                  <rect x="35" y="34" width="6.8" height="13" rx="1.5" class="rbox rbox-rigid" />
-                  <rect x="63" y="20" width="15" height="19" rx="1.5" class="rbox rbox-art" />
-                </svg>
               </div>
-              <div class="recon-col-cap recon-cap-accent">Interactive 3D scene</div>
             </div>
           </div>
 
           <!-- Clean 4-Beat Interactive Controls -->
           <div class="recon-controls">
             <div class="recon-steps" role="tablist" aria-label="Reconstruction animation phase">
-              <button type="button" class="recon-step-btn active" data-phase="1">01 Observe</button>
-              <button type="button" class="recon-step-btn" data-phase="2">02 Visual Models</button>
-              <button type="button" class="recon-step-btn" data-phase="3">03 Collision &amp; Articulation</button>
-              <button type="button" class="recon-step-btn" data-phase="4">04 Assemble Scene</button>
+              <button type="button" class="recon-step-btn active" data-phase="1">1. Observe</button>
+              <button type="button" class="recon-step-btn" data-phase="2">2. Visual meshes</button>
+              <button type="button" class="recon-step-btn" data-phase="3">3. Collider &amp; Articulation</button>
+              <button type="button" class="recon-step-btn" data-phase="4">4. Assemble Scene</button>
             </div>
             <button type="button" class="recon-replay-btn" id="recon-replay">Replay</button>
           </div>
@@ -534,7 +512,7 @@
         <div class="method-block method-block-spaced" id="method-graph">
           <div class="method-subhead-row">
             <div class="method-subhead">
-              <span class="method-num">02</span>
+              <span class="method-num">2.</span>
               <h3 class="method-subtitle">Imagine tasks and schedule practice</h3>
             </div>
             <div class="scene-tabs tps-scene-tabs" role="tablist" aria-label="Task graph scene selector">
@@ -572,10 +550,10 @@
 
           <div class="recon-controls">
             <div class="recon-steps" role="tablist" aria-label="Task graph animation phase">
-              <button type="button" class="tps-step-btn active" data-tps-phase="1">1 Propose tasks</button>
-              <button type="button" class="tps-step-btn" data-tps-phase="2">2 Multi-task graph</button>
-              <button type="button" class="tps-step-btn" data-tps-phase="3">3 Minimal graph</button>
-              <button type="button" class="tps-step-btn" data-tps-phase="4">4 Self practice in parallel</button>
+              <button type="button" class="tps-step-btn active" data-tps-phase="1">1. Propose tasks</button>
+              <button type="button" class="tps-step-btn" data-tps-phase="2">2. Multi-task graph</button>
+              <button type="button" class="tps-step-btn" data-tps-phase="3">3. Minimal graph</button>
+              <button type="button" class="tps-step-btn" data-tps-phase="4">4. Self practice in parallel</button>
             </div>
             <div class="recon-right-controls">
               <div class="speed-group" aria-label="Development replay speed">
@@ -591,7 +569,7 @@
         <!-- Sub-module 3: Closed-Loop Skill Learning (7-Beat Unified Single-Canvas Stage) -->
         <div class="method-block method-block-spaced" id="method-policy">
           <div class="method-subhead">
-            <span class="method-num">03</span>
+            <span class="method-num">3.</span>
             <h3 class="method-subtitle">Learn reusable skills</h3>
           </div>
 
@@ -607,10 +585,10 @@
                   <div class="sp-task-quote">&ldquo;Tidy the desk.&rdquo;</div>
                   <div class="sp-task-label">Plan</div>
                   <ol class="sp-seq-list">
-                    <li class="active"><span>1</span>Open drawer</li>
-                    <li><span>2</span>Pick up tape</li>
-                    <li><span>3</span>Place tape inside</li>
-                    <li><span>4</span>Close drawer</li>
+                    <li class="active"><span>1.</span>Open drawer</li>
+                    <li><span>2.</span>Pick up tape</li>
+                    <li><span>3.</span>Place tape inside</li>
+                    <li><span>4.</span>Close drawer</li>
                   </ol>
                   <div class="sp-current-skill"><span class="sp-task-label">Current skill to learn:</span> <strong>Open drawer</strong></div>
                 </div>
@@ -783,14 +761,14 @@
 
           <div class="recon-controls">
             <div class="recon-steps" role="tablist" aria-label="Closed-loop skill learning animation phase">
-              <button type="button" class="sp-step-btn active" data-sp-phase="1">1 Task</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="2">2 Entities</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="3">3 Policy code</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="4">4 Geometric analysis</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="5">5 MP formulation</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="6">6 MP solvers</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="7">7 Execution &amp; verification</button>
-              <button type="button" class="sp-step-btn" data-sp-phase="8">8 Feedback &amp; revision</button>
+              <button type="button" class="sp-step-btn active" data-sp-phase="1">1. Task</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="2">2. Entities</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="3">3. Policy code</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="4">4. Geometric analysis</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="5">5. MP formulation</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="6">6. MP solvers</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="7">7. Execution &amp; verification</button>
+              <button type="button" class="sp-step-btn" data-sp-phase="8">8. Feedback &amp; revision</button>
             </div>
             <button type="button" class="recon-replay-btn" id="sp-replay">Replay</button>
           </div>
@@ -800,7 +778,7 @@
         <div class="method-block method-block-spaced" id="library">
           <div class="method-subhead-row">
             <div class="method-subhead">
-              <span class="method-num">04</span>
+              <span class="method-num">4.</span>
               <h3 class="method-subtitle">Consolidate experience and commit skills</h3>
             </div>
             <div class="scene-tabs lib-scene-tabs" role="tablist" aria-label="Library scene selector">
@@ -1038,6 +1016,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=skill-usage-keywords"></script>
+  <script src="app.js?v=numbered-steps"></script>
 </body>
 </html>

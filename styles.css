@@ -155,7 +155,7 @@ body {
 }
 
 .nav-sub-num {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 500;
   color: var(--accent);
@@ -209,6 +209,7 @@ body {
 }
 
 .hero-lead {
+  font-family: var(--font-serif);
   max-width: 780px;
   margin: 0 auto 38px;
   font-size: clamp(1.12rem, 1.8vw, 1.38rem);
@@ -344,6 +345,7 @@ body {
 
 .hg-code.hg-policy-code {
   container-type: inline-size;
+  padding-inline: 4px;
   max-height: 7.5rem;
   white-space: pre;
   overflow: hidden auto;
@@ -352,7 +354,7 @@ body {
 
 .hg-policy-code code {
   font-family: inherit;
-  font-size: min(10.5px, 3.95cqi);
+  font-size: min(9.5px, 3.3cqi);
 }
 
 .hg-col-4 {
@@ -366,7 +368,7 @@ body {
 }
 
 .hg-step {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 500;
   color: var(--ink-muted);
@@ -378,7 +380,7 @@ body {
 .hg-col-4 .hg-step { color: #3b6796; }
 
 .hg-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 19px;
   font-weight: 500;
   line-height: 1.15;
@@ -705,7 +707,7 @@ body {
   background: #ffffff;
   border-radius: 10px;
   padding: 10px 12px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 500;
   color: var(--ink);
@@ -736,7 +738,7 @@ body {
 
 .metrics {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   background: var(--accent-tint);
   border-radius: 16px;
   padding: 24px 20px;
@@ -744,7 +746,7 @@ body {
 }
 
 .metric-num {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(2.15rem, 3.4vw, 2.9rem);
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -819,7 +821,7 @@ body {
 }
 
 .section-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(2rem, 3.4vw, 2.75rem);
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -835,7 +837,7 @@ body {
 
 /* Module 2: Flagship Demos */
 .demo-scenes-label {
-  margin: 0 0 8px;
+  margin: 0;
   text-align: left;
   font-weight: 600;
 }
@@ -843,11 +845,16 @@ body {
 .demo-controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
-  flex-wrap: wrap;
   border-bottom: 1px solid var(--line);
   margin-bottom: 28px;
+}
+
+.demo-controls .scene-tabs {
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
 }
 
 .scene-tabs {
@@ -991,7 +998,7 @@ body {
 }
 
 .demo-prompt {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 19.5px;
   font-weight: 400;
   color: var(--ink);
@@ -1283,14 +1290,14 @@ body {
 }
 
 .method-num {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 22px;
   font-weight: 500;
   color: var(--accent);
 }
 
 .method-subtitle {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 24px;
   font-weight: 400;
   color: var(--ink);
@@ -1517,6 +1524,10 @@ body {
   min-height: 180px;
 }
 
+.recon-stage[data-phase="2"] :is(.recon-group-label, .recon-col-cap) {
+  display: none;
+}
+
 .recon-group-label {
   display: flex;
   justify-content: space-between;
@@ -1735,7 +1746,7 @@ body {
 }
 
 .sp-group-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 500;
   color: var(--ink);
@@ -1799,7 +1810,7 @@ body {
 
 /* Larger, Clean Editorial Module Titles */
 .sp-col-head {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.15;
@@ -1833,7 +1844,7 @@ body {
 }
 
 .sp-task-quote {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   line-height: 1.2;
   color: var(--ink);
@@ -2300,7 +2311,7 @@ body {
 }
 
 .lib-panel-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 500;
   color: var(--ink);
@@ -2392,7 +2403,7 @@ body {
 }
 
 .lib-card-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 15.5px;
   font-weight: 500;
   color: var(--ink);
@@ -2461,26 +2472,26 @@ body {
   border-radius: 5px;
 }
 
-.lib-code-body .kw {
+:is(.lib-code-body, .hg-policy-code) .kw {
   color: #0f766e;
   font-weight: 600;
 }
 
-.lib-code-body .hl-geo {
+:is(.lib-code-body, .hg-policy-code) .hl-geo {
   background: #f5f3fa;
   color: #5b4886;
   border: 1px solid #d5c8e8;
   font-weight: 600;
 }
 
-.lib-code-body .hl-logic {
+:is(.lib-code-body, .hg-policy-code) .hl-logic {
   background: #f1f6fb;
   color: #365778;
   border: 1px solid #bfd3e6;
   font-weight: 600;
 }
 
-.lib-code-body .hl-api {
+:is(.lib-code-body, .hg-policy-code) .hl-api {
   background: #f4f4f5;
   color: #334155;
   border: 1px solid #cbd5e1;
@@ -2615,7 +2626,7 @@ body {
 }
 
 .bl-example-heading h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 19px;
   font-weight: 500;
   color: var(--ink);
@@ -2886,7 +2897,7 @@ body {
 }
 
 .bib-label {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 500;
   color: var(--ink);
@@ -2939,7 +2950,7 @@ body {
 }
 
 .footer-brand {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 500;
   color: var(--ink);
@@ -3111,7 +3122,7 @@ body {
 
 .bl-chart-title {
   margin-top: 6px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 500;
   color: var(--ink);
