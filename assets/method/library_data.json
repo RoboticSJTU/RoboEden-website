@@ -336,15 +336,15 @@
         "ready": true,
         "slots": [
           {
-            "k": "01 Context",
+            "k": "01 When to use",
             "v": "Hanging a held open arch (e.g., headphones) onto a horizontal stand rail."
           },
           {
-            "k": "02 Perception & Hints",
+            "k": "02 Bounding-box selection",
             "v": "Use <code>thin_band=True</code> at the crown center while boxing the full arch; box the visible straight rail segment nearest the robot with room to hang."
           },
           {
-            "k": "03 Strategy & Recovery",
+            "k": "03 Active perception",
             "v": "If the gripper occludes the rail segment, invoke <code>view_localized_target</code> to shift viewpoint while maintaining the grasp."
           },
           {

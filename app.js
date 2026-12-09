@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function loadScene(sceneKey) {
     const cfg = SCENES[sceneKey];
     if (!cfg) return;
-    promptEl.innerHTML = `&ldquo;${cfg.prompt}&rdquo;`;
+    promptEl.textContent = `${sceneKey === "ws001" ? "Task: " : ""}“${cfg.prompt}”`;
     activeSteps = [];
     timelineEl.innerHTML = "";
 
@@ -315,10 +315,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const tpsSvgMain = document.getElementById("tps-svg-main");
   const tpsSvgLive = document.getElementById("tps-svg-live");
   const tpsStatus = document.getElementById("tps-status");
-  const tpsMainCap = document.getElementById("tps-main-cap");
-  const tpsLiveCap = document.getElementById("tps-live-cap");
   const tpsBtns = document.querySelectorAll("[data-tps-phase]");
   const tpsReplay = document.getElementById("tps-replay");
+  const tpsPause = document.getElementById("tps-pause");
 
   const SVG_NS = "http://www.w3.org/2000/svg";
   const TASK_COLORS = [
@@ -340,6 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let implEdgeEls = [];
   let liveEdgeEls = new Map(); // "u-v" -> lineEl
   let liveNodeEls = new Map(); // nid -> circleEl
+  let taskHighlights, taskLabels;
 
   function svgEl(tag, attrs = {}) {
     const el = document.createElementNS(SVG_NS, tag);
@@ -464,7 +464,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const lgHalo = svgEl("g");
     const lgEdges = svgEl("g");
     const lgNodes = svgEl("g");
-    tpsSvgLive.append(lgHalo, lgEdges, lgNodes);
+    taskHighlights = svgEl("g");
+    taskLabels = svgEl("g");
+    tpsSvgLive.append(taskHighlights, lgHalo, lgEdges, lgNodes, taskLabels);
 
     data.full_edges
       .filter((e) => e.in_min)
@@ -615,24 +617,49 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    const activeEdges = snap.active_edges;
-    const practice = snap.active_tasks.map((name) => {
-      const sequence = tpsData.sequences.find((item) => item.name === name);
-      if (!sequence) return `Task to practice: ${name.replace(/_/g, " ")}`;
-      const plan = sequence.nodes.map((node) => node.node_id).join(" → ");
-      const skills = sequence.edges.flatMap((edge, index) => activeEdges.some(([from, to]) => from === edge.source && to === edge.target)
-        ? [edge.label || `step ${index + 1} (${edge.source} → ${edge.target})`] : []);
-      return `Task to practice: ${name.replace(/_/g, " ")}\nPlan: ${plan}\nCurrent skill to learn: ${skills.join(", ") || "waiting"}`;
+    taskHighlights.replaceChildren();
+    taskLabels.replaceChildren();
+    const annotations = [];
+    tpsData.sequences.forEach((sequence, index) => {
+      if (!snap.active_tasks.includes(sequence.name)) return;
+      const color = TASK_COLORS[index % TASK_COLORS.length];
+      let endpoint;
+      for (const edge of sequence.edges) {
+        const segment = liveEdgeEls.get(`${edge.source}-${edge.target}`);
+        if (!segment) continue;
+        const highlight = segment.line.cloneNode(false);
+        highlight.setAttribute("stroke", color);
+        highlight.setAttribute("stroke-width", "10");
+        highlight.setAttribute("opacity", "0.36");
+        taskHighlights.appendChild(highlight);
+        endpoint = liveNodeEls.get(edge.target);
+      }
+      if (endpoint) annotations.push({ name: sequence.name.replace(/_/g, " "), color,
+        anchorX: Number(endpoint.getAttribute("cx")), anchorY: Number(endpoint.getAttribute("cy")) });
     });
-    if (snap.l5_tasks.length) practice.push(`Full-task verification: ${snap.l5_tasks.map((name) => name.replace(/_/g, " ")).join(", ")}`);
-    if (tpsStatus) tpsStatus.textContent = practice.join("\n\n") || `All ${snap.accepted_count} scheduled tasks verified`;
+    annotations.sort((first, second) => first.anchorY - second.anchorY);
+    let previousY = -20;
+    annotations.forEach(({name, color, anchorX, anchorY}, index) => {
+      const labelY = Math.min(450 - (annotations.length - 1 - index) * 32, Math.max(24, anchorY - 10, previousY + 32));
+      previousY = labelY;
+      const onLeft = anchorX > 500;
+      const labelX = anchorX + (onLeft ? -16 : 16);
+      const label = svgEl("text", {x: labelX, y: labelY, "text-anchor": onLeft ? "end" : "start",
+        fill: color, stroke: "white", "stroke-width": 5, "paint-order": "stroke", "font-size": 23, "font-weight": 600});
+      label.textContent = name;
+      taskLabels.append(svgEl("line", {x1: anchorX, y1: anchorY, x2: labelX, y2: labelY - 6, stroke: color, "stroke-width": 2}), label);
+    });
   }
 
   function scheduleLiveTick() {
     if (!tpsData) return;
     const snap = tpsData.timeline[tpsLiveIdx];
     applyLiveSnapshot(snap);
-    if (tpsLiveIdx >= tpsData.timeline.length - 1) return; // Stop cleanly at final verified state (no loop until Replay)
+    if (tpsLiveIdx >= tpsData.timeline.length - 1) {
+      tpsLiveTimer = null;
+      tpsPause.hidden = true;
+      return;
+    }
     const baseDelay = snap && snap.l5_tasks && snap.l5_tasks.length ? 420 : 200;
     const delay = Math.max(80, Math.round(baseDelay / tpsSpeed));
     tpsLiveTimer = setTimeout(() => {
@@ -647,25 +674,23 @@ document.addEventListener("DOMContentLoaded", () => {
     if (tpsLiveTimer) { clearTimeout(tpsLiveTimer); tpsLiveTimer = null; }
 
     tpsStage.dataset.phase = String(phase);
+    tpsPause.hidden = phase !== 4;
+    tpsPause.textContent = "Pause";
     tpsBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.tpsPhase) === phase));
     animateMorphTo(phase);
 
     const st = tpsData.stats;
     if (phase === 1) {
       if (tpsStatus) tpsStatus.textContent = `${st.tasks} proposed tasks · ${st.raw_edges} action edges`;
-      if (tpsMainCap) tpsMainCap.textContent = "Proposed task sequences";
       if (autoAdvance) tpsPhaseTimer = setTimeout(() => setTpsPhase(2, true), 2200);
     } else if (phase === 2) {
-      if (tpsStatus) tpsStatus.textContent = `Merged full graph · ${st.full_nodes} states, ${st.full_edges} merged edges + ${st.implication_edges} implication edges`;
-      if (tpsMainCap) tpsMainCap.textContent = "Full multi-task graph";
+      if (tpsStatus) tpsStatus.textContent = `Multi-task graph · ${st.full_nodes} states, ${st.full_edges + st.implication_edges} edges`;
       if (autoAdvance) tpsPhaseTimer = setTimeout(() => setTpsPhase(3, true), 2300);
     } else if (phase === 3) {
-      if (tpsStatus) tpsStatus.textContent = `Minimized development graph · ${st.min_nodes} states, ${st.min_edges} edges (${st.scheduled_tasks} scheduled tasks)`;
-      if (tpsMainCap) tpsMainCap.textContent = "Initial minimized graph";
+      if (tpsStatus) tpsStatus.textContent = `Minimal graph · ${st.min_nodes} states, ${st.min_edges} edges (${st.scheduled_tasks} scheduled tasks)`;
       if (autoAdvance) tpsPhaseTimer = setTimeout(() => setTpsPhase(4, true), 2100);
     } else if (phase === 4) {
-      if (tpsMainCap) tpsMainCap.textContent = "Initial minimized graph";
-      if (tpsLiveCap) tpsLiveCap.textContent = "Parallel practice & full-task verification";
+      tpsStatus.textContent = "";
       tpsLiveIdx = 0;
       scheduleLiveTick();
     }
@@ -673,6 +698,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   tpsBtns.forEach((b) => {
     b.addEventListener("click", () => setTpsPhase(Number(b.dataset.tpsPhase), false));
+  });
+  tpsPause.addEventListener("click", () => {
+    if (tpsLiveTimer !== null) {
+      clearTimeout(tpsLiveTimer);
+      tpsLiveTimer = null;
+      tpsPause.textContent = "Resume";
+    } else {
+      tpsPause.textContent = "Pause";
+      scheduleLiveTick();
+    }
   });
   document.querySelectorAll("[data-tps-speed]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -782,6 +817,25 @@ document.addEventListener("DOMContentLoaded", () => {
   function drawSpArrows(phase) {
     if (!spArrowsSvg || !spStage) return;
     spArrowsSvg.innerHTML = "";
+    if (phase === 8) {
+      const bounds = spArrowsSvg.getBoundingClientRect();
+      const anchor = (selector) => {
+        const rect = spStage.querySelector(selector).getBoundingClientRect();
+        return {left: rect.left - bounds.left, middle: rect.top - bounds.top + rect.height / 2};
+      };
+      const task = anchor(".sp-task-card");
+      const trajectory = anchor(".sp-repeat-crop");
+      const execution = anchor(".sp-exec-still");
+      const rail = task.left - 23;
+      const joinY = trajectory.middle - 22;
+      const color = "#99534e";
+      const line = svgEl("path", {d: `M ${execution.left} ${execution.middle} Q ${rail} ${execution.middle} ${rail} ${execution.middle - 34} V ${joinY} M ${trajectory.left} ${trajectory.middle} Q ${rail} ${trajectory.middle} ${rail} ${joinY} V ${task.middle + 23} Q ${rail} ${task.middle} ${task.left - 2} ${task.middle}`, fill: "none", stroke: color, "stroke-width": 2.5, "stroke-linecap": "round"});
+      const tip = svgEl("path", {d: `M ${task.left - 13} ${task.middle - 6} l 12 6 -12 6 Z`, fill: color});
+      const caption = svgEl("text", {x: task.left - 4, y: task.middle - 10, "text-anchor": "end", "font-size": 13, "font-weight": 600, "font-family": "var(--font-sans)", fill: color});
+      caption.textContent = "Replan";
+      spArrowsSvg.append(line, tip, caption);
+      return;
+    }
     const grp = SP_ARROW_GROUPS[phase];
     if (!grp) return;
 
@@ -845,15 +899,12 @@ document.addEventListener("DOMContentLoaded", () => {
     spStage.dataset.phase = String(phase);
     spBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.spPhase) === phase));
 
-    if (phase !== 7 && spExecVideo) {
+    if (phase < 7 && spExecVideo) {
       spExecVideo.pause();
       spExecVideo.currentTime = 0;
     }
 
-    if (phase === 8) {
-      showCodeLines(spLines.length);
-      drawSpArrows(0);
-    } else if (phase <= 2) {
+    if (phase <= 2) {
       showCodeLines(0);
       drawSpArrows(0);
       if (autoAdvance) {
@@ -875,7 +926,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (autoAdvance) {
         spTimers.push(setTimeout(() => setSpPhase(phase + 1, true), 2000));
       }
-    } else if (phase === 7) {
+    } else if (phase === 7 || phase === 8) {
       showCodeLines(spLines.length);
       drawSpArrows(0);
       resetTrajOverlay();
@@ -885,6 +936,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       // Draw real EEF trajectory phases (Approach -> Pull -> Retract) in Planned Trajectory, then play Execution
       const stepMs = 520;
+      if (phase === 8) {
+        drawSpArrows(8);
+        return;
+      }
       spTrajPaths.forEach((p, idx) => {
         spTimers.push(
           setTimeout(() => {
@@ -996,7 +1051,6 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const libSceneTabs = document.querySelectorAll("[data-lib-scene]");
-  const libSkillCount = document.getElementById("lib-skill-count");
   const libSkillPills = document.getElementById("lib-skill-pills");
   const libSkillContent = document.getElementById("lib-skill-content");
   const libSkillStub = document.getElementById("lib-skill-stub");
@@ -1008,7 +1062,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const libExecVideo = document.getElementById("lib-exec-video");
   const libExecCap = document.getElementById("lib-exec-cap");
 
-  const libExpCount = document.getElementById("lib-exp-count");
   const libExpPills = document.getElementById("lib-exp-pills");
   const libExpContent = document.getElementById("lib-exp-content");
   const libExpStub = document.getElementById("lib-exp-stub");
@@ -1115,7 +1168,6 @@ document.addEventListener("DOMContentLoaded", () => {
       t.setAttribute("aria-selected", on ? "true" : "false");
     });
 
-    libSkillCount.textContent = data.skills.length ? `${data.skills.length} skills` : "Pending";
     libSkillPills.innerHTML = "";
     const selected = data.skills.find(sk => sk.id === preferredSkill) || data.skills[0];
     data.skills.forEach((sk) => {
@@ -1133,7 +1185,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     renderLibSkill(selected || null, play);
 
-    libExpCount.textContent = data.experiences.length ? `${data.experiences.length} entries · click to expand` : "Pending";
     libExpPills.innerHTML = "";
     let activeExpId = null;
     data.experiences.forEach((ex) => {
@@ -1284,7 +1335,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const BL_METHODS = [
     { key: "unirua", label: "uni-robot-agent", fill: "#c5bdd4", err: "#6d5b97" },
     { key: "online", label: "RoboEden-online", fill: "#88abc2", err: "#3d627a" },
-    { key: "ours", label: "RoboEden", fill: "#0f766e", err: "#084c47" },
+    { key: "ours", label: "RoboEden-full (w/ self-practice in the digital replica)", fill: "#0f766e", err: "#084c47" },
   ];
   const BL_HORIZONS = ["Short", "Medium", "Long"];
   const BL_CHARTS = [

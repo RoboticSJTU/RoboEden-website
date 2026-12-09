@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=task-type" />
 </head>
 <body>
   <header class="nav">
@@ -115,11 +115,11 @@
 
           <div class="hg-connector" aria-hidden="true">&rarr;</div>
 
-          <!-- Stage 2: Task Proposals -->
+          <!-- Stage 2: Task Imagination -->
           <div class="hg-col hg-col-2">
             <div class="hg-head">
               <span class="hg-step">02</span>
-              <h2 class="hg-title">Task Proposals</h2>
+              <h2 class="hg-title">Task Imagination</h2>
             </div>
 
             <div class="hg-visual hg-graph-stack">
@@ -231,11 +231,11 @@
 
           <div class="hg-connector" aria-hidden="true">&rarr;</div>
 
-          <!-- Stage 3: Practice Offline (Decoupled VLM & Geometry) -->
+          <!-- Stage 3: Self Practice (Decoupled VLM & Geometry) -->
           <div class="hg-col hg-col-3">
             <div class="hg-head">
               <span class="hg-step">03</span>
-              <h2 class="hg-title">Practice Offline</h2>
+              <h2 class="hg-title">Self Practice</h2>
             </div>
 
             <div class="hg-visual hg-v3">
@@ -318,7 +318,7 @@
             </div>
 
             <div class="hg-visual hg-v4">
-              <div class="hg-prompt">Unseen task: "Tidy up the desk"</div>
+              <div class="hg-prompt"><strong>Unseen tasks</strong><br>Example: “Tidy up the desk”</div>
               <div class="hg-img-card">
                 <img src="assets/hero/img_12.jpg" alt="Unseen cluttered desk variant before execution" />
                 <span class="hg-img-cap">Varied scene visual, layout, geometry</span>
@@ -369,8 +369,9 @@
         </div>
 
         <!-- 4 Clean Scene Tabs -->
+        <p class="demo-scenes-label" id="demo-scenes-label">Scenes</p>
         <div class="demo-controls">
-          <div class="scene-tabs" role="tablist" aria-label="Scene selector">
+          <div class="scene-tabs" role="tablist" aria-labelledby="demo-scenes-label">
             <button type="button" class="scene-tab active" data-scene="ws001" role="tab" aria-selected="true">Workstation Desk</button>
             <button type="button" class="scene-tab" data-scene="cd001" role="tab" aria-selected="false">Cabinet &amp; Drawers</button>
             <button type="button" class="scene-tab" data-scene="ts001" role="tab" aria-selected="false">Cluttered Tabletop</button>
@@ -390,7 +391,7 @@
 
           <div class="demo-meta-bar">
             <div class="demo-prompt" id="featured-prompt">
-              &ldquo;Clear the front of the desk&mdash;hang the headphones on the stand, drop the tape rolls and eraser into the mug, tuck the mouse inside the drawer, and straighten the keyboard by the monitor.&rdquo;
+              Task: &ldquo;Clear the front of the desk&mdash;hang the headphones on the stand, drop the tape rolls and eraser into the mug, tuck the mouse inside the drawer, and straighten the keyboard by the monitor.&rdquo;
             </div>
             <div class="speed-group" aria-label="Playback speed">
               <button type="button" class="speed-btn active" data-speed="1">1&times;</button>
@@ -555,9 +556,9 @@
             <div class="tps-stage-top">
               <div class="tps-status-text" id="tps-status">16 proposed tasks &middot; 84 action edges</div>
               <div class="tps-legend" id="tps-legend">
-                <span class="leg-item"><i class="leg-dot leg-done"></i>Verified</span>
-                <span class="leg-item"><i class="leg-dot leg-active"></i>Developing edge</span>
-                <span class="leg-item"><i class="leg-dot leg-l5"></i>Full-task verification</span>
+                <span class="leg-item"><i class="leg-dot leg-done"></i>Verified task</span>
+                <span class="leg-item"><i class="leg-dot leg-active"></i>Skill learning on selected edge</span>
+                <span class="leg-item"><i class="leg-dot leg-l5"></i>Verifying task</span>
               </div>
             </div>
 
@@ -565,7 +566,6 @@
               <!-- Primary Morphing Graph SVG (Phases 1 -> 2 -> 3, and becomes compact reference in Phase 4) -->
               <div class="tps-pane tps-pane-main">
                 <svg id="tps-svg-main" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" aria-label="Task graph morphing animation"></svg>
-                <div class="tps-pane-cap" id="tps-main-cap">Proposed task sequences</div>
               </div>
 
               <div class="tps-copy-arrow" aria-hidden="true">&rarr;</div>
@@ -573,7 +573,6 @@
               <!-- Phase 4 Duplicated Live Parallel Development Graph -->
               <div class="tps-pane tps-pane-live">
                 <svg id="tps-svg-live" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" aria-label="Live parallel development graph"></svg>
-                <div class="tps-pane-cap tps-cap-accent" id="tps-live-cap">Parallel practice</div>
               </div>
             </div>
           </div>
@@ -583,13 +582,14 @@
               <button type="button" class="tps-step-btn active" data-tps-phase="1">1 Propose tasks</button>
               <button type="button" class="tps-step-btn" data-tps-phase="2">2 Multi-task graph</button>
               <button type="button" class="tps-step-btn" data-tps-phase="3">3 Minimal graph</button>
-              <button type="button" class="tps-step-btn" data-tps-phase="4">4 Parallel practice</button>
+              <button type="button" class="tps-step-btn" data-tps-phase="4">4 Self practice in parallel</button>
             </div>
             <div class="recon-right-controls">
               <div class="speed-group" aria-label="Development replay speed">
                 <button type="button" class="speed-btn active" data-tps-speed="1">1&times;</button>
                 <button type="button" class="speed-btn" data-tps-speed="2">2&times;</button>
               </div>
+              <button type="button" class="recon-replay-btn" id="tps-pause" aria-controls="tps-stage" hidden>Pause</button>
               <button type="button" class="recon-replay-btn" id="tps-replay">Replay</button>
             </div>
           </div>
@@ -610,15 +610,16 @@
               <!-- Col 1: Task -> Entity Labeling -> Planned Trajectory -> Execution -->
               <div class="sp-col sp-col-input">
                 <div class="sp-card sp-task-card">
-                  <div class="sp-task-quote">Task to practice: &ldquo;Tidy the desk.&rdquo;</div>
-                  <div class="sp-col-head sp-head-ink">Plan</div>
+                  <div class="sp-task-label">Task to practice:</div>
+                  <div class="sp-task-quote">&ldquo;Tidy the desk.&rdquo;</div>
+                  <div class="sp-task-label">Plan</div>
                   <ol class="sp-seq-list">
                     <li class="active"><span>1</span>Open drawer</li>
                     <li><span>2</span>Pick up tape</li>
                     <li><span>3</span>Place tape inside</li>
                     <li><span>4</span>Close drawer</li>
                   </ol>
-                  <div class="sp-current-skill">Current skill to learn: Open drawer</div>
+                  <div class="sp-current-skill"><span class="sp-task-label">Current skill to learn:</span> <strong>Open drawer</strong></div>
                 </div>
 
                 <div class="sp-v-arrow sp-v-arrow-1" aria-hidden="true">&darr;</div>
@@ -646,6 +647,7 @@
                   <div class="sp-exec-frame">
                     <img src="assets/method/skill_policy/open_drawer_cam1_f0.png" alt="Planned end-effector trajectory in reconstructed scene" />
                     <svg class="sp-traj-svg" id="sp-traj-svg" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
+                      <g id="drawer-trajectory">
                       <!-- Real EEF trajectory traced from camera_1 (approach -> pull -> retract) -->
                       <path class="traj-casing traj-c1" d="M 96 49.5 C 96 46, 94 43.5, 91 42.2" />
                       <path class="traj-casing traj-c2" d="M 91 42.2 L 78 50.6" />
@@ -657,7 +659,13 @@
                       <circle cx="91" cy="42.2" r="1.8" class="traj-dot traj-dot-2" />
                       <circle cx="78" cy="50.6" r="1.8" class="traj-dot traj-dot-3" />
                       <circle cx="52" cy="8.0" r="1.7" class="traj-dot traj-dot-3" />
+                      </g>
                     </svg>
+                    <div class="sp-repeat-crop">
+                      <img src="assets/method/skill_policy/open_drawer_exec_5s.jpg" alt="Drawer execution at five seconds, without a trajectory overlay" />
+                      <span class="sp-failure-mark" aria-hidden="true">×</span>
+                    </div>
+                    <span class="sp-success-mark" role="img" aria-label="Correct trajectory">✓</span>
                   </div>
                   <div class="sp-exec-legend">
                     <span class="sp-phase-pill" data-traj-step="1"><i style="background:#4a6b8a"></i>Approach</span>
@@ -673,6 +681,10 @@
                   <div class="sp-col-head sp-head-teal">Execution</div>
                   <div class="sp-exec-frame">
                     <video id="sp-exec-video" muted playsinline preload="auto" src="assets/method/skill_policy/open_drawer_exec_cam1.mp4"></video>
+                    <div class="sp-exec-still">
+                      <img src="assets/method/skill_policy/open_drawer_exec_mid.jpg" alt="Execution midpoint, marked as a failure" />
+                      <span class="sp-failure-mark" aria-hidden="true">×</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -686,7 +698,7 @@
                 <div class="sp-agent-cols">
                   <!-- Col 2: Geometric Processing (Beat 4 pop-out, static tightly-cropped Fig. 2 SVGs) -->
                   <div class="sp-col sp-col-geo sp-col-tinted-geo">
-                    <div class="sp-col-head sp-head-geo">Geometric Processing</div>
+                    <div class="sp-col-head sp-head-geo">Geometric Analysis</div>
                     <div class="sp-tool-tile" data-tile="fit_panel_normal">
                       <img src="assets/method/skill_policy/01_panel_plane.svg" alt="fit_panel_normal" />
                       <code>fit_panel_normal</code>
@@ -732,7 +744,7 @@
 
                   <!-- Col 4: Motion Planning Logic (Beat 5 pop-out, static tightly-cropped Fig. 2 SVGs) -->
                   <div class="sp-col sp-col-logic sp-col-tinted-logic">
-                    <div class="sp-col-head sp-head-logic">Motion Planning Logic</div>
+                    <div class="sp-col-head sp-head-logic">Motion Planning Formulation</div>
                     <div class="sp-tool-tile" data-tile="select_view">
                       <img src="assets/method/skill_policy/15_select_view.svg" alt="select_view" />
                       <code>select_view</code>
@@ -755,7 +767,7 @@
 
               <!-- Col 5: Provided Motion Planning API (Appears Beat 3, highlights Beat 6) -->
               <div class="sp-col sp-col-api sp-col-tinted-api">
-                <div class="sp-col-head sp-head-api">Motion Planning API</div>
+                <div class="sp-col-head sp-head-api">Motion Planning Solvers</div>
                 <div class="sp-tool-tile sp-api-tile" data-tile="mp.collision_test">
                   <img src="assets/method/skill_policy/11_collision_checking.svg" alt="mp.collision_test" />
                   <code>mp.collision_test</code>
@@ -809,10 +821,7 @@
           <div class="lib-stage" id="lib-stage">
             <!-- Part A: Skill Library -->
             <div class="lib-panel">
-              <div class="lib-panel-head">
-                <span class="lib-panel-title">Skill Library</span>
-                <span class="lib-count" id="lib-skill-count">8 skills</span>
-              </div>
+              <p class="lib-description"><span class="lib-panel-title">Skill Library:</span> Stores verified skill policies.</p>
               <div class="lib-pills" id="lib-skill-pills" role="tablist" aria-label="Skill selector"></div>
               <div class="lib-skill-grid" id="lib-skill-content">
                 <!-- Left: Simplified Policy Code -->
@@ -852,10 +861,7 @@
 
             <!-- Part B: Experience Library -->
             <div class="lib-panel lib-panel-exp">
-              <div class="lib-panel-head">
-                <span class="lib-panel-title">Experience Library</span>
-                <span class="lib-count" id="lib-exp-count">4 entries</span>
-              </div>
+              <p class="lib-description"><span class="lib-panel-title">Experience Library:</span> Records lessons from practice to guide future skill learning and online planning.</p>
               <div class="lib-pills" id="lib-exp-pills" role="tablist" aria-label="Experience selector"></div>
               <div class="lib-exp-grid" id="lib-exp-content"></div>
               <div class="lib-stub hidden" id="lib-exp-stub"></div>
@@ -882,13 +888,13 @@
               <span class="bl-leg-item bl-leg-info-wrap">
                 <i style="background:#88abc2"></i>
                 <button type="button" class="bl-leg-info-btn" id="bl-online-info-btn" aria-expanded="false" aria-controls="bl-online-popover">
-                  RoboEden-online<span class="bl-info-badge" aria-hidden="true">?</span>
+                  RoboEden-online (w/o self-practice in the digital replica)<span class="bl-info-badge" aria-hidden="true">?</span>
                 </button>
                 <span class="bl-online-popover hidden" id="bl-online-popover" role="tooltip">
-                  <strong>RoboEden-online (ablation):</strong> Uses the same VLM planner and motion planning suite as RoboEden, but without offline practice in the reconstructed digital twin&mdash;writing and adapting skills purely online at test time.
+                  <strong>RoboEden-online:</strong> Uses the same VLM planner and motion planning suite as RoboEden, but without offline practice in the reconstructed digital twin&mdash;writing and adapting skills purely online at test time.
                 </span>
               </span>
-              <span class="bl-leg-item bl-leg-ours"><i style="background:#0f766e"></i>RoboEden (Ours)</span>
+              <span class="bl-leg-item bl-leg-ours"><i style="background:#0f766e"></i>RoboEden-full (w/ self-practice in the digital replica)</span>
             </div>
             <div class="bl-note">Mean &plusmn; SE across 4 scenes &middot; Thinking time &amp; tokens on successful trials</div>
           </div>
@@ -928,7 +934,7 @@
               <video id="bl-uni-video" muted controls playsinline preload="metadata" poster="assets/baselines/workstation-start-blender.jpg" src="assets/baselines/uni-robot-agent-blender.mp4" aria-label="uni-robot-agent workstation trial"></video>
               <figcaption>
                 <div class="bl-cap-row">
-                  <strong><i class="bl-cap-dot" style="background:#c5bdd4"></i>RUA</strong>
+                  <strong><i class="bl-cap-dot" style="background:#c5bdd4"></i>uni-robot-agent</strong>
                   <button type="button" class="bl-flip-jump" data-time="9.55" aria-controls="bl-uni-video" hidden>Jump to flip &rarr;</button>
                 </div>
                 <small>Wrong terminal state (mouse flipped).</small>
@@ -938,16 +944,16 @@
               <video muted controls playsinline preload="metadata" poster="assets/baselines/workstation-start-blender.jpg" src="assets/baselines/roboeden-online-blender.mp4" aria-label="RoboEden-online workstation trial"></video>
               <figcaption>
                 <div class="bl-cap-row">
-                  <strong><i class="bl-cap-dot" style="background:#88abc2"></i>RoboEden-online (no self-practice, learn from scratch in the target scene)</strong>
+                  <strong><i class="bl-cap-dot" style="background:#88abc2"></i>RoboEden-online</strong>
                 </div>
                 <small>Exhausted the interaction budget during learning.</small>
               </figcaption>
             </figure>
             <figure class="bl-film-card bl-film-card-ours">
-              <video muted controls playsinline preload="metadata" poster="assets/baselines/workstation-start-blender.jpg" src="assets/baselines/roboeden-blender.mp4" aria-label="RoboEden workstation trial"></video>
+              <video muted controls playsinline preload="metadata" poster="assets/baselines/workstation-start-blender.jpg" src="assets/baselines/roboeden-blender.mp4" aria-label="RoboEden-full workstation trial"></video>
               <figcaption>
                 <div class="bl-cap-row">
-                  <strong><i class="bl-cap-dot" style="background:#0f766e"></i>RoboEden-pretrain (full, with self-practice)</strong>
+                  <strong><i class="bl-cap-dot" style="background:#0f766e"></i>RoboEden-full</strong>
                 </div>
                 <small>Accomplished the task goal with a 17-step plan.</small>
               </figcaption>
@@ -962,21 +968,21 @@
       <div class="stage-wrap">
         <div class="section-head">
           <h2 class="section-title" id="real-world-title">Zero-shot transfer to the real world</h2>
-          <p>Online planning + skill reuse, no learning</p>
+          <p>We directly deploy the offline skill and experience libraries from the <code>Cabinet &amp; Drawers</code> scene to a workspace with similar furniture.</p>
         </div>
         <div class="rw-stage">
           <div class="real-world-grid">
             <figure class="rw-card">
               <video muted controls playsinline preload="metadata" poster="assets/real-world/cabinet.jpg" src="assets/real-world/cabinet-5x.mp4" aria-label="Real robot placing blocks in a sliding-door cabinet"></video>
               <figcaption>
-                <span class="real-world-ref">Fig. 4b &middot; Sliding-door cabinet</span>
+                <span class="real-world-ref">Unseen Task</span>
                 <p class="demo-prompt">&ldquo;Place one block in each compartment of the cabinet.&rdquo;</p>
               </figcaption>
             </figure>
             <figure class="rw-card">
               <video muted controls playsinline preload="metadata" poster="assets/real-world/drawers.jpg" src="assets/real-world/drawers-5x.mp4?cut=motion" aria-label="Real robot placing blocks in separate drawers"></video>
               <figcaption>
-                <span class="real-world-ref">Fig. 4c &middot; Drawers</span>
+                <span class="real-world-ref">Unseen Task</span>
                 <p class="demo-prompt">&ldquo;Put one block in each drawer and close both drawers.&rdquo;</p>
               </figcaption>
             </figure>
@@ -1019,6 +1025,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=roboeden-online"></script>
 </body>
 </html>
