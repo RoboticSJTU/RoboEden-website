@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 72 320 175" font-family="Arial,sans-serif">
+  <title>Multi-agent coding team</title>
+  <g id="coding-agent-team" text-anchor="middle" font-size="13">
+    <rect x="2" y="72" width="316" height="175" rx="10" fill="#e3efed"/>
+    <path d="M160 104V208 M160 143H151 M160 143H169 M160 208H151 M160 208H169" fill="none" stroke="#739794" stroke-width="1.6"/>
+    <rect x="107" y="78" width="106" height="28" rx="6" fill="#376460"/>
+    <text x="160" y="96" font-weight="600" fill="white">Team Lead</text>
+    <g fill="white" stroke="#c6dbd8">
+      <rect x="9" y="116" width="142" height="54" rx="6"/><rect x="169" y="116" width="142" height="54" rx="6"/>
+      <rect x="9" y="181" width="142" height="54" rx="6"/><rect x="169" y="181" width="142" height="54" rx="6"/>
+    </g>
+    <g fill="#293e40" font-weight="600">
+      <text x="80" y="147">System Developer</text><text x="240" y="140">Task Planner <tspan x="240" dy="15">Developer</tspan></text>
+      <text x="80" y="205">Skill Development <tspan x="80" dy="15">Team</tspan></text><text x="240" y="212">Evidence Reviewer</text>
+    </g>
+  </g>
+</svg>

@@ -238,61 +238,54 @@
               <h2 class="hg-title">Self Practice</h2>
             </div>
 
-            <div class="hg-visual hg-v3">
-              <!-- Group 1: Decoupled Practice Loop -->
+            <div class="hg-visual hg-v3" id="overview-self-practice">
               <div class="hg-group-box">
-                <!-- Upper Layer: VLM Reasoning -->
                 <div class="hg-card">
-                  <div class="hg-card-head">
-                    <span class="hg-card-title hg-title-vlm">VLM Reasoning</span>
-                    <span class="hg-card-meta">Semantics &amp; code</span>
-                  </div>
-                  <div class="hg-vlm-grid">
-                    <div class="hg-bbox-wrap">
-                      <img src="assets/hero/img_13.jpg" alt="VLM 2D entity labeling on drawer" />
-                      <span class="hg-box hg-box-panel" aria-hidden="true"></span>
-                      <span class="hg-box hg-box-handle" aria-hidden="true"></span>
-                    </div>
-                    <div class="hg-vlm-info">
-                      <div class="hg-vlm-task">Open drawer</div>
-                      <pre class="hg-code"><code><span class="kw">def</span> policy():
-  grasp &rarr; pull</code></pre>
-                    </div>
-                  </div>
+                  <div class="hg-card-head"><span class="hg-card-title hg-title-vlm">Multi-agent coding team</span></div>
+                  <img class="hg-practice-figure" src="assets/hero/self-practice.svg?v=team-only" width="320" height="175" alt="Team Lead coordinates the System Developer, Task Planner Developer, Skill Development Team, and Evidence Reviewer." />
                 </div>
-
-                <div class="hg-split-bar">
-                  <span class="hg-split-line"></span>
-                  <span class="hg-split-label">Decoupled</span>
-                  <span class="hg-split-line"></span>
-                </div>
-
-                <!-- Lower Layer: Geometric Motion (Real Fig. 2 designer SVGs) -->
+                <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
                 <div class="hg-card">
-                  <div class="hg-card-head">
-                    <span class="hg-card-title hg-title-geo">Geometric Motion</span>
-                    <span class="hg-card-meta">3D &amp; planning</span>
-                  </div>
-                  <div class="hg-geo-grid">
-                    <div class="hg-geo-tile">
-                      <img src="assets/hero/02_knob_isolation.svg" alt="3D handle geometry isolation" />
-                      <span>3D geometry</span>
-                    </div>
-                    <div class="hg-geo-tile">
-                      <img src="assets/hero/13_solve_ik.svg" alt="Inverse kinematics and collision checking" />
-                      <span>IK &amp; collision</span>
-                    </div>
-                    <div class="hg-geo-tile">
-                      <img src="assets/hero/06_constrained_robot_motion.svg" alt="Constrained robot motion trajectory" />
-                      <span>Constrained</span>
-                    </div>
-                  </div>
+                  <div class="hg-card-head"><span class="hg-card-title hg-title-geo" id="overview-skill-policy">Skill policy</span></div>
+                  <pre class="hg-code hg-policy-code" tabindex="0" role="region" aria-labelledby="overview-skill-policy"><code><span class="kw">def</span> open_sliding_drawer(
+    handle, front, top
+):
+    view = <span class="hl-logic">select_view</span>(
+        handle, front
+    )
+    panel = <span class="hl-geo">fit_panel_normal</span>(front)
+    knob = <span class="hl-geo">isolate_handle</span>(
+        handle, panel
+    )
+    travel = <span class="hl-geo">estimate_travel</span>(top)
+    <span class="hl-api">mp.collision_test</span>(start_q)
+
+    grasps = <span class="hl-geo">sample_grasp_poses</span>(
+        knob, panel
+    )
+    arms = <span class="hl-api">mp.solve_ik</span>(
+        <span class="hl-logic">contact_to_eef_pose</span>(grasps)
+    )
+    opened = <span class="hl-geo">predict_geometry</span>(travel)
+    ranked = <span class="hl-logic">rank_grasp_candidates</span>(
+        arms
+    )
+    <span class="kw">for</span> arm <span class="kw">in</span> ranked:
+        app = <span class="hl-api">mp.solve_unconstrained</span>(
+            start_q, arm
+        )
+        pull = <span class="hl-api">mp.solve_constrained</span>(
+            <span class="hl-logic">contact_to_eef_motion</span>(
+                travel
+            )
+        )
+        traj = compile_primitives(
+            app, pull, retract
+        )
+        <span class="kw">return</span> robot.execute(traj)</code></pre>
                 </div>
               </div>
-
               <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
-
-              <!-- Group 2: Verified Libraries -->
               <div class="hg-group-box hg-group-libs">
                 <div class="hg-outputs">
                   <div class="hg-out-item">
@@ -318,7 +311,7 @@
             </div>
 
             <div class="hg-visual hg-v4">
-              <div class="hg-prompt"><strong>Unseen tasks</strong><br>Example: “Tidy up the desk”</div>
+              <div class="hg-prompt"><strong>Unseen tasks</strong><br><span style="white-space: nowrap">e.g., “Tidy up the desk”</span></div>
               <div class="hg-img-card">
                 <img src="assets/hero/img_12.jpg" alt="Unseen cluttered desk variant before execution" />
                 <span class="hg-img-cap">Varied scene visual, layout, geometry</span>

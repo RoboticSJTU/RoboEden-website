@@ -329,8 +329,30 @@ body {
   background: #f5f3fa;
 }
 
+.hg-practice-figure {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin-inline: auto;
+}
+
 .hg-col-3 {
+  min-width: 0;
   background: #eff7f5;
+}
+
+.hg-code.hg-policy-code {
+  container-type: inline-size;
+  max-height: 7.5rem;
+  white-space: pre;
+  overflow: hidden auto;
+  margin: 5px 0 0;
+}
+
+.hg-policy-code code {
+  font-family: inherit;
+  font-size: min(10.5px, 3.95cqi);
 }
 
 .hg-col-4 {
