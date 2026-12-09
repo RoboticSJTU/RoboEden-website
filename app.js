@@ -126,6 +126,60 @@ document.addEventListener("DOMContentLoaded", () => {
     }, true);
   }
 
+  // Each visible visit gets one autoplay attempt. Native controls can still pause
+  // or play immediately without a pending timer overriding the user's choice.
+  const viewportTimers = new Map();
+  function cancelVideoStart(video) {
+    clearTimeout(viewportTimers.get(video));
+    viewportTimers.delete(video);
+  }
+
+  const watchedVideos = new Set();
+  const videoObserver = new IntersectionObserver(entries => {
+    for (const {target: video, isIntersecting, intersectionRatio} of entries) {
+      if (!watchedVideos.has(video)) continue;
+      cancelVideoStart(video);
+      if (document.hidden || !isIntersecting || intersectionRatio < 0.01) {
+        video.pause();
+      } else if (video.paused) {
+        viewportTimers.set(video, setTimeout(() => {
+          viewportTimers.delete(video);
+          if (!document.hidden && video.isConnected) video.play().catch(() => {});
+        }, 1000));
+      }
+    }
+  }, {threshold: 0.01});
+
+  function watchVideo(video) {
+    video.pause();
+    cancelVideoStart(video);
+    watchedVideos.add(video);
+    videoObserver.unobserve(video);
+    videoObserver.observe(video);
+  }
+
+  function unwatchVideo(video) {
+    cancelVideoStart(video);
+    watchedVideos.delete(video);
+    videoObserver.unobserve(video);
+    video.pause();
+  }
+
+  document.addEventListener("play", e => cancelVideoStart(e.target), true);
+  document.addEventListener("visibilitychange", () => {
+    for (const video of watchedVideos) {
+      if (document.hidden) {
+        cancelVideoStart(video);
+        video.pause();
+      } else {
+        watchVideo(video);
+      }
+    }
+  });
+  document.querySelectorAll("video").forEach(video => {
+    if (!video.closest("#recon-stage, #sp-stage")) watchVideo(video);
+  });
+
   const videoEl = document.getElementById("demo-video");
   const taskPicker = document.getElementById("demo-task-picker");
   let demoRequest = 0;
@@ -175,6 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (videoEl.getAttribute("src") !== cfg.video) {
       videoEl.setAttribute("src", cfg.video);
       videoEl.load();
+      watchVideo(videoEl);
     }
     if (preload) videoEl.preload = "metadata";
     videoEl.playbackRate = playbackRate;
@@ -259,7 +314,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const reconSceneTabs = document.querySelectorAll("[data-recon-scene]");
 
   let reconTimer = null;
-  let reconHasStarted = false;
   let reconManifest = null;
 
   function getArtVideos() {
@@ -305,9 +359,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (artGroup && artWrap) {
+      getArtVideos().forEach(unwatchVideo);
       const arts = sc.articulated || [];
       if (arts.length === 0) {
         artGroup.classList.add("hidden");
+        artWrap.replaceChildren();
       } else {
         artGroup.classList.remove("hidden");
         if (artLabel) {
@@ -332,12 +388,14 @@ document.addEventListener("DOMContentLoaded", () => {
     reconStage.dataset.phase = String(phase);
     stepBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.phase) === phase));
     const artVids = getArtVideos();
+    if (phase !== 1) unwatchVideo(obsVideo);
+    artVids.forEach(v => {
+      v.onplaying = null;
+      if (phase !== 3) unwatchVideo(v);
+    });
 
     if (phase === 1) {
-      artVids.forEach((v) => {
-        v.pause();
-        v.currentTime = 0;
-      });
+      artVids.forEach(v => { v.currentTime = 0; });
       if (obsVideo) {
         obsVideo.onended = null;
         obsVideo.currentTime = 0;
@@ -348,33 +406,28 @@ document.addEventListener("DOMContentLoaded", () => {
             setReconPhase(2, true);
           };
         }
-        obsVideo.play().catch(() => {});
+        watchVideo(obsVideo);
       }
     } else if (phase === 2) {
-      if (obsVideo) obsVideo.pause();
-      artVids.forEach((v) => {
-        v.pause();
-        v.currentTime = 0;
-      });
+      artVids.forEach(v => { v.currentTime = 0; });
       if (autoAdvance) {
         reconTimer = setTimeout(() => setReconPhase(3, true), 1800);
       }
     } else if (phase === 3) {
-      if (obsVideo) obsVideo.pause();
       artVids.forEach((v) => {
         v.currentTime = 0;
-        v.play().catch(() => {});
+        if (autoAdvance) v.onplaying = finishArticulation;
+        watchVideo(v);
       });
-      if (autoAdvance) {
-        reconTimer = setTimeout(() => setReconPhase(4, true), 2600);
-      }
-    } else if (phase === 4) {
-      if (obsVideo) obsVideo.pause();
-      artVids.forEach((v) => {
-        if (v.readyState >= 1) {
-          v.pause();
-          v.currentTime = v.duration || 1.2;
+      function finishArticulation() {
+        if (reconTimer === null) {
+          reconTimer = setTimeout(() => setReconPhase(4, true), 2600);
         }
+      }
+      if (autoAdvance && !artVids.length) finishArticulation();
+    } else if (phase === 4) {
+      artVids.forEach((v) => {
+        if (v.readyState >= 1) v.currentTime = v.duration || 1.2;
       });
     }
   }
@@ -404,20 +457,7 @@ document.addEventListener("DOMContentLoaded", () => {
     })
     .catch(() => {});
 
-  if (reconStage && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting && !reconHasStarted) {
-            reconHasStarted = true;
-            setReconPhase(1, true);
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
-    io.observe(reconStage);
-  }
+  if (reconStage) setReconPhase(1, true);
 
   // Methodology 02: Task Proposer & Scheduler (Real ws001 4-phase morph + parallel dev)
   const tpsStage = document.getElementById("tps-stage");
@@ -1042,6 +1082,7 @@ document.addEventListener("DOMContentLoaded", () => {
     spStage.dataset.phase = String(phase);
     spBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.spPhase) === phase));
 
+    if (phase !== 7 && spExecVideo) unwatchVideo(spExecVideo);
     if (phase < 7 && spExecVideo) {
       spExecVideo.pause();
       spExecVideo.currentTime = 0;
@@ -1095,14 +1136,10 @@ document.addEventListener("DOMContentLoaded", () => {
           }, 220 + idx * stepMs)
         );
       });
-      spTimers.push(
-        setTimeout(() => {
-          if (spExecVideo) {
-            spExecVideo.playbackRate = 1.5;
-            spExecVideo.play().catch(() => {});
-          }
-        }, 220 + 3 * stepMs + 280)
-      );
+      if (spExecVideo) {
+        spExecVideo.playbackRate = 1.5;
+        watchVideo(spExecVideo);
+      }
     }
   }
 
@@ -1300,13 +1337,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
     libExecVideo.poster = skill.trajImg;
-    if (libExecVideo.getAttribute("src") !== skill.execVideo) {
+    const videoChanged = libExecVideo.getAttribute("src") !== skill.execVideo;
+    if (videoChanged) {
       libExecVideo.src = skill.execVideo;
       libExecVideo.load();
     }
-    if (play) {
+    if (play || videoChanged) {
       libExecVideo.currentTime = 0;
-      libExecVideo.play().catch(() => {}); // A newer selection may interrupt this request.
+      watchVideo(libExecVideo);
     }
     libExecCap.textContent = skill.execCap || "";
   }
@@ -1422,21 +1460,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Module 4: Comparison with Baselines (Fig. 5 Editorial SVG Bar Charts + Synchronized Rise)
   const blStage = document.getElementById("bl-stage");
-  const realWorldVideos = document.querySelectorAll("#real-world video");
-  const playRealWorld = () => {
-    realWorldVideos.forEach(video => {
-      video.currentTime = 0;
-      // The source files are already encoded at 5×.
-      video.play().catch(() => {});
-    });
-  };
-  document.querySelector('nav a[href="#real-world"]')?.addEventListener("click", event => {
-    if (!event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-      playRealWorld();
-    }
-  });
-  if (location.hash === "#real-world") playRealWorld();
-
   // Keep native scrubbing available without covering the footage when idle.
   const hoverPlayers = [...document.querySelectorAll("#lib-exec-video, #baseline-example video, #real-world video")];
   hoverPlayers.forEach(video => {
@@ -1473,6 +1496,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let started = false;
     const update = () => {
       const playing = players.some(v => !v.paused && !v.ended);
+      if (playing) started = true;
       control.textContent = !started ? "Play all" : playing ? "Pause all" :
         players.every(v => v.ended) ? "Replay all" : "Resume all";
     };
@@ -1484,7 +1508,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }));
     control.addEventListener("click", () => {
       if (started && players.some(v => !v.paused && !v.ended)) {
-        players.forEach(v => v.pause());
+        players.forEach(v => {
+          cancelVideoStart(v);
+          v.pause();
+        });
       } else {
         const restart = !started || players.every(v => v.ended);
         started = true;
