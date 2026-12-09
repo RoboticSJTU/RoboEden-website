@@ -1,0 +1,245 @@
+{
+  "run_id": "web-c4cb7d6c6880b185",
+  "total_steps": 34,
+  "total_duration": 398.6,
+  "steps": [
+    {
+      "index": 1,
+      "skill": "pull_horizontal_handle",
+      "label": "Pull horizontal handle",
+      "start": 0,
+      "end": 22.1
+    },
+    {
+      "index": 2,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 22.1,
+      "end": 32.5
+    },
+    {
+      "index": 3,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place on horizontal surface",
+      "start": 32.5,
+      "end": 39.7
+    },
+    {
+      "index": 4,
+      "skill": "push_horizontal_handle",
+      "label": "Push horizontal handle",
+      "start": 39.7,
+      "end": 52.9
+    },
+    {
+      "index": 5,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 52.9,
+      "end": 72.4
+    },
+    {
+      "index": 6,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 72.4,
+      "end": 82.6
+    },
+    {
+      "index": 7,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 82.6,
+      "end": 94.5
+    },
+    {
+      "index": 8,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 94.5,
+      "end": 102.5
+    },
+    {
+      "index": 9,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 102.5,
+      "end": 112.0
+    },
+    {
+      "index": 10,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 112.0,
+      "end": 113.1
+    },
+    {
+      "index": 11,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place on horizontal surface",
+      "start": 113.1,
+      "end": 124.4
+    },
+    {
+      "index": 12,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 124.4,
+      "end": 135.1
+    },
+    {
+      "index": 13,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place on horizontal surface",
+      "start": 135.1,
+      "end": 148.1
+    },
+    {
+      "index": 14,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 148.1,
+      "end": 164.1
+    },
+    {
+      "index": 15,
+      "skill": "stack_held_dish",
+      "label": "Stack held dish",
+      "start": 164.1,
+      "end": 174.3
+    },
+    {
+      "index": 16,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 174.3,
+      "end": 190.5
+    },
+    {
+      "index": 17,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 190.5,
+      "end": 201.6
+    },
+    {
+      "index": 18,
+      "skill": "stack_held_dish",
+      "label": "Stack held dish",
+      "start": 201.6,
+      "end": 211.6
+    },
+    {
+      "index": 19,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 211.6,
+      "end": 228.6
+    },
+    {
+      "index": 20,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 228.6,
+      "end": 236.8
+    },
+    {
+      "index": 21,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 236.8,
+      "end": 256.1
+    },
+    {
+      "index": 22,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 256.1,
+      "end": 263.5
+    },
+    {
+      "index": 23,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 263.5,
+      "end": 274.3
+    },
+    {
+      "index": 24,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place on horizontal surface",
+      "start": 274.3,
+      "end": 284.9
+    },
+    {
+      "index": 25,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 284.9,
+      "end": 297.1
+    },
+    {
+      "index": 26,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 297.1,
+      "end": 304.8
+    },
+    {
+      "index": 27,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 304.8,
+      "end": 316.6
+    },
+    {
+      "index": 28,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 316.6,
+      "end": 325.5
+    },
+    {
+      "index": 29,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 325.5,
+      "end": 345.0
+    },
+    {
+      "index": 30,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 345.0,
+      "end": 352.9
+    },
+    {
+      "index": 31,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 352.9,
+      "end": 361.5
+    },
+    {
+      "index": 32,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 361.5,
+      "end": 369.5
+    },
+    {
+      "index": 33,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 369.5,
+      "end": 389.0
+    },
+    {
+      "index": 34,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 389.0,
+      "end": 398.6
+    }
+  ]
+}

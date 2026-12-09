@@ -1,0 +1,154 @@
+{
+  "run_id": "web-dd537edaabd7d184",
+  "total_steps": 21,
+  "total_duration": 258.8,
+  "steps": [
+    {
+      "index": 1,
+      "skill": "pull_drawer_open",
+      "label": "Pull drawer open",
+      "start": 0,
+      "end": 16.5
+    },
+    {
+      "index": 2,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 16.5,
+      "end": 30.4
+    },
+    {
+      "index": 3,
+      "skill": "place_in_open_drawer",
+      "label": "Place in open drawer",
+      "start": 30.4,
+      "end": 39.6
+    },
+    {
+      "index": 4,
+      "skill": "push_drawer_closed",
+      "label": "Push drawer closed",
+      "start": 39.6,
+      "end": 60.2
+    },
+    {
+      "index": 5,
+      "skill": "pull_drawer_open",
+      "label": "Pull drawer open",
+      "start": 60.2,
+      "end": 74.2
+    },
+    {
+      "index": 6,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 74.2,
+      "end": 88.2
+    },
+    {
+      "index": 7,
+      "skill": "place_in_open_drawer",
+      "label": "Place in open drawer",
+      "start": 88.2,
+      "end": 95.8
+    },
+    {
+      "index": 8,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 95.8,
+      "end": 98.5
+    },
+    {
+      "index": 9,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 98.5,
+      "end": 113.2
+    },
+    {
+      "index": 10,
+      "skill": "place_in_open_drawer",
+      "label": "Place in open drawer",
+      "start": 113.2,
+      "end": 123.6
+    },
+    {
+      "index": 11,
+      "skill": "push_drawer_closed",
+      "label": "Push drawer closed",
+      "start": 123.6,
+      "end": 137.8
+    },
+    {
+      "index": 12,
+      "skill": "grasp_loop_rim",
+      "label": "Grasp loop rim",
+      "start": 137.8,
+      "end": 156.4
+    },
+    {
+      "index": 13,
+      "skill": "stack_round_object",
+      "label": "Stack round object",
+      "start": 156.4,
+      "end": 169.4
+    },
+    {
+      "index": 14,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 169.4,
+      "end": 174.6
+    },
+    {
+      "index": 15,
+      "skill": "grasp_loop_rim",
+      "label": "Grasp loop rim",
+      "start": 174.6,
+      "end": 202.1
+    },
+    {
+      "index": 16,
+      "skill": "stack_round_object",
+      "label": "Stack round object",
+      "start": 202.1,
+      "end": 210.7
+    },
+    {
+      "index": 17,
+      "skill": "grasp_loop_by_band",
+      "label": "Grasp loop by band",
+      "start": 210.7,
+      "end": 225.6
+    },
+    {
+      "index": 18,
+      "skill": "hang_loop_on_hook",
+      "label": "Hang loop on hook",
+      "start": 225.6,
+      "end": 235.3
+    },
+    {
+      "index": 19,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 235.3,
+      "end": 238.7
+    },
+    {
+      "index": 20,
+      "skill": "grasp_loop_by_band",
+      "label": "Grasp loop by band",
+      "start": 238.7,
+      "end": 248.4
+    },
+    {
+      "index": 21,
+      "skill": "hang_loop_on_hook",
+      "label": "Hang loop on hook",
+      "start": 248.4,
+      "end": 258.8
+    }
+  ]
+}

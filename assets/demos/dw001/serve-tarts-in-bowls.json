@@ -1,0 +1,182 @@
+{
+  "run_id": "web-9af1b980fa986693",
+  "total_steps": 25,
+  "total_duration": 287.3,
+  "steps": [
+    {
+      "index": 1,
+      "skill": "pull_horizontal_handle",
+      "label": "Pull horizontal handle",
+      "start": 0,
+      "end": 24.9
+    },
+    {
+      "index": 2,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 24.9,
+      "end": 35.4
+    },
+    {
+      "index": 3,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 35.4,
+      "end": 51.9
+    },
+    {
+      "index": 4,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place on horizontal surface",
+      "start": 51.9,
+      "end": 58.4
+    },
+    {
+      "index": 5,
+      "skill": "push_horizontal_handle",
+      "label": "Push horizontal handle",
+      "start": 58.4,
+      "end": 68.6
+    },
+    {
+      "index": 6,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 68.6,
+      "end": 81.3
+    },
+    {
+      "index": 7,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place on horizontal surface",
+      "start": 81.3,
+      "end": 88.6
+    },
+    {
+      "index": 8,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 88.6,
+      "end": 102.8
+    },
+    {
+      "index": 9,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 102.8,
+      "end": 106.0
+    },
+    {
+      "index": 10,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 106.0,
+      "end": 121.9
+    },
+    {
+      "index": 11,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place on horizontal surface",
+      "start": 121.9,
+      "end": 126.7
+    },
+    {
+      "index": 12,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 126.7,
+      "end": 140.6
+    },
+    {
+      "index": 13,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 140.6,
+      "end": 145.8
+    },
+    {
+      "index": 14,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 145.8,
+      "end": 158.6
+    },
+    {
+      "index": 15,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 158.6,
+      "end": 177.6
+    },
+    {
+      "index": 16,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 177.6,
+      "end": 194.3
+    },
+    {
+      "index": 17,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 194.3,
+      "end": 203.0
+    },
+    {
+      "index": 18,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 203.0,
+      "end": 216.4
+    },
+    {
+      "index": 19,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 216.4,
+      "end": 222.9
+    },
+    {
+      "index": 20,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 222.9,
+      "end": 234.7
+    },
+    {
+      "index": 21,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 234.7,
+      "end": 244.1
+    },
+    {
+      "index": 22,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 244.1,
+      "end": 252.4
+    },
+    {
+      "index": 23,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 252.4,
+      "end": 261.9
+    },
+    {
+      "index": 24,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 261.9,
+      "end": 271.1
+    },
+    {
+      "index": 25,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 271.1,
+      "end": 287.3
+    }
+  ]
+}

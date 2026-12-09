@@ -1,38 +1,134 @@
 document.addEventListener("DOMContentLoaded", () => {
   const SCENES = {
-    ws001: {
-      name: "Workstation Desk",
-      video: "assets/demos/ws001_demo.mp4?take=a1f6e82c",
-      timeline: "assets/demos/ws001_timeline.json?take=a1f6e82c",
-      prompt:
-        "Clear the front of the desk—hang the headphones on the stand, drop the tape rolls and eraser into the mug, tuck the mouse inside the drawer, and straighten the keyboard by the monitor.",
-    },
-    cd001: {
-      name: "Cabinet & Drawers",
-      video: "assets/demos/cd001_demo.mp4",
-      timeline: "assets/demos/cd001_timeline.json",
-      prompt:
-        "Tidy up the tabletop—store the wine bottle inside the cabinet, move the spice jar onto the top, hang the smartwatch on the rack, and put the remaining small items away in the drawers.",
-    },
-    ts001: {
-      name: "Cluttered Tabletop",
-      video: "assets/demos/ts001_demo.mp4",
-      timeline: "assets/demos/ts001_timeline.json",
-      prompt:
-        "Tidy up the dishes by stacking containers of the same type together and lining the stacks up in a single neat row.",
-    },
-    dw001: {
-      name: "Kitchen Counter",
-      video: "assets/demos/dw001_demo.mp4",
-      timeline: "assets/demos/dw001_timeline.json",
-      prompt:
-        "Bake the egg tarts and clear the counter—load both tarts into the air fryer and turn the timer knob, stand the plates upright on the upper dish rack, and tuck all the bowls into the lower tray.",
-    },
+    "ws001": [
+      {
+        "title": "Clear the writing area",
+        "video": "assets/demos/ws001_demo.mp4?take=a1f6e82c",
+        "timeline": "assets/demos/ws001_timeline.json?take=a1f6e82c",
+        "prompt": "Clear the front of the desk—hang the headphones on the stand, drop the tape rolls and eraser into the mug, tuck the mouse inside the drawer, and straighten the keyboard by the monitor."
+      },
+      {
+        "title": "Set up a left-handed workspace",
+        "video": "assets/demos/ws001/set-up-left-hand-workspace.mp4",
+        "timeline": "assets/demos/ws001/set-up-left-hand-workspace.json",
+        "prompt": "Place the mouse on the desk to the left of the keyboard for left-handed use. Put the eraser in the drawer and leave it closed. Stack all three tape rolls together on the desk in front of the drawer, put the mug on top of the drawer unit, hang the headphones on the stand, and straighten the keyboard.",
+        "recording": true
+      },
+      {
+        "title": "Set up a right-handed workspace",
+        "video": "assets/demos/ws001/set-up-right-hand-workspace.mp4",
+        "timeline": "assets/demos/ws001/set-up-right-hand-workspace.json",
+        "prompt": "Put all the tape rolls and the eraser in the drawer and leave it closed. Hang the headphones on the stand, straighten the keyboard, and place the mouse on the desk to the right of the keyboard for right-handed use.",
+        "recording": true
+      }
+    ],
+    "cd001": [
+      {
+        "title": "Clear the tabletop",
+        "video": "assets/demos/cd001_demo.mp4",
+        "timeline": "assets/demos/cd001_timeline.json",
+        "prompt": "Tidy up the tabletop—store the wine bottle inside the cabinet, move the spice jar onto the top, hang the smartwatch on the rack, and put the remaining small items away in the drawers."
+      },
+      {
+        "title": "Hang and sort items",
+        "video": "assets/demos/cd001/hang-and-sort.mp4",
+        "timeline": "assets/demos/cd001/hang-and-sort.json",
+        "prompt": "Hang both watches on the rack. Put the eraser in the lower magenta drawer and close it. Put all the toys in the upper purple drawer and close it. Stack all three tape rolls together on the tabletop in front of the drawer unit.",
+        "recording": true
+      },
+      {
+        "title": "Sort items into drawers",
+        "video": "assets/demos/cd001/sort-into-drawers.mp4",
+        "timeline": "assets/demos/cd001/sort-into-drawers.json",
+        "prompt": "Put all the tape rolls and the eraser in the lower magenta drawer and all the toys in the upper purple drawer. Leave both drawers closed.",
+        "recording": true
+      }
+    ],
+    "ts001": [
+      {
+        "title": "Arrange a row of stacks",
+        "video": "assets/demos/ts001_demo.mp4",
+        "timeline": "assets/demos/ts001_timeline.json",
+        "prompt": "Tidy up the dishes by stacking containers of the same type together and lining the stacks up in a single neat row."
+      },
+      {
+        "title": "Put toys in the basket",
+        "video": "assets/demos/ts001/basket-toys.mp4",
+        "timeline": "assets/demos/ts001/basket-toys.json",
+        "prompt": "Put all the toys in the basket.",
+        "recording": true
+      },
+      {
+        "title": "Sort toys by type",
+        "video": "assets/demos/ts001/sort-toy-types.mp4",
+        "timeline": "assets/demos/ts001/sort-toy-types.json",
+        "prompt": "Sort all the toys into containers by toy type, using the same style of container for toys of the same type. Count the basket as a container style.",
+        "recording": true
+      }
+    ],
+    "dw001": [
+      {
+        "title": "Start the fryer and store dishes",
+        "video": "assets/demos/dw001_demo.mp4",
+        "timeline": "assets/demos/dw001_timeline.json",
+        "prompt": "Bake the egg tarts and clear the counter—load both tarts into the air fryer and turn the timer knob, stand the plates upright on the upper dish rack, and tuck all the bowls into the lower tray."
+      },
+      {
+        "title": "Serve tarts in bowls",
+        "video": "assets/demos/dw001/serve-tarts-in-bowls.mp4",
+        "timeline": "assets/demos/dw001/serve-tarts-in-bowls.json",
+        "prompt": "Pull out the lower tray of the dish rack, move the bowl from the tray to the countertop in front of the air fryer, and slide the tray back in. Arrange all three plates on the countertop without overlapping, place one bowl on each plate, and put the two egg tarts in different bowls.",
+        "recording": true
+      },
+      {
+        "title": "Stack dishes and serve tarts",
+        "video": "assets/demos/dw001/stack-dishes-and-serve-tarts.mp4",
+        "timeline": "assets/demos/dw001/stack-dishes-and-serve-tarts.json",
+        "prompt": "Stack all three bowls in front of the air fryer, and slide the lower tray of the dish rack back in after taking out its bowl. Stack all three plates in front of the dish rack. Put one egg tart in a bowl and the other on a plate.",
+        "recording": true
+      }
+    ]
   };
 
+  // Nearby clips get metadata immediately, even if another clip is preloading.
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        if (target.preload === "none") target.preload = "metadata";
+        observer.unobserve(target);
+      }
+    }, {rootMargin: "240px 0px"});
+    document.querySelectorAll('video[preload="none"]').forEach(video => observer.observe(video));
+  }
+
+  // After the page loads, give each idle interval to the next video in page order.
+  // Native media buffering lets a click play immediately and reuses downloaded data.
+  let idlePreloadTimer;
+  function scheduleIdlePreload() {
+    clearTimeout(idlePreloadTimer);
+    if (document.hidden || document.readyState !== "complete") return;
+    idlePreloadTimer = setTimeout(() => {
+      const videos = Array.from(document.querySelectorAll("video"));
+      if (videos.some(v => v.networkState === HTMLMediaElement.NETWORK_LOADING)) return;
+      const next = videos.find(v => !v.closest(".hero") && v.preload !== "auto");
+      if (next) {
+        next.preload = "auto";
+        scheduleIdlePreload();
+      }
+    }, 1200);
+  }
+  window.addEventListener("load", scheduleIdlePreload, {once: true});
+  document.addEventListener("visibilitychange", scheduleIdlePreload);
+  for (const event of ["loadstart", "progress", "suspend", "stalled", "abort", "emptied", "error"]) {
+    document.addEventListener(event, e => {
+      if (e.target instanceof HTMLMediaElement) scheduleIdlePreload();
+    }, true);
+  }
+
   const videoEl = document.getElementById("demo-video");
-  const placeholderEl = document.getElementById("demo-placeholder");
-  const placeholderLabelEl = document.getElementById("featured-placeholder-label");
+  const taskPicker = document.getElementById("demo-task-picker");
+  let demoRequest = 0;
   const promptEl = document.getElementById("featured-prompt");
   const timelineEl = document.getElementById("demo-timeline");
 
@@ -50,32 +146,43 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  async function loadScene(sceneKey) {
-    const cfg = SCENES[sceneKey];
-    if (!cfg) return;
-    promptEl.textContent = `Task: “${cfg.prompt}”`;
-    activeSteps = [];
-    timelineEl.innerHTML = "";
-
-    if (!cfg.video || !cfg.timeline) {
-      videoEl.pause();
-      videoEl.classList.add("hidden");
-      placeholderEl.classList.remove("hidden");
-      placeholderLabelEl.textContent = `${cfg.name} · Video pending confirmation`;
-      return;
+  function loadScene(sceneKey, preload = true) {
+    const tasks = SCENES[sceneKey];
+    if (!tasks) return;
+    taskPicker.replaceChildren();
+    for (const task of tasks) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "demo-task";
+      button.textContent = task.title;
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => loadDemo(task, button));
+      taskPicker.append(button);
     }
+    loadDemo(tasks[0], taskPicker.firstElementChild, preload);
+  }
 
-    placeholderEl.classList.add("hidden");
-    videoEl.classList.remove("hidden");
+  async function loadDemo(cfg, selectedButton, preload = true) {
+    for (const button of taskPicker.children) {
+      button.setAttribute("aria-pressed", String(button === selectedButton));
+    }
+    const request = ++demoRequest;
+    promptEl.textContent = `Task: “${cfg.prompt}”`;
+    videoEl.setAttribute("aria-label", cfg.title);
+    videoEl.parentElement.classList.toggle("video-frame-recording", Boolean(cfg.recording));
+    activeSteps = [];
+    timelineEl.replaceChildren();
     if (videoEl.getAttribute("src") !== cfg.video) {
       videoEl.setAttribute("src", cfg.video);
       videoEl.load();
     }
+    if (preload) videoEl.preload = "metadata";
     videoEl.playbackRate = playbackRate;
 
     try {
       const res = await fetch(cfg.timeline);
       const data = await res.json();
+      if (request !== demoRequest) return;
       activeSteps = data.steps || [];
 
       activeSteps.forEach((step, idx) => {
@@ -94,6 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.addEventListener("click", () => {
           const targetTime = step.start + 0.02;
           const doSeek = () => {
+            if (request !== demoRequest) return;
             videoEl.currentTime = targetTime;
             videoEl.playbackRate = playbackRate;
             videoEl.play().catch(() => {});
@@ -103,29 +211,29 @@ document.addEventListener("DOMContentLoaded", () => {
             doSeek();
           } else {
             videoEl.addEventListener("loadedmetadata", doSeek, { once: true });
-            videoEl.load();
+            videoEl.preload = "metadata";
           }
         });
         timelineEl.appendChild(btn);
       });
     } catch (err) {
-      // ignore
+      if (request === demoRequest) timelineEl.textContent = "Action timeline unavailable.";
     }
   }
 
   videoEl.addEventListener("timeupdate", () => highlightStep(videoEl.currentTime));
 
-  document.querySelectorAll(".speed-btn").forEach((btn) => {
+  document.querySelectorAll("#demos [data-speed]").forEach((btn) => {
     btn.addEventListener("click", () => {
       playbackRate = Number(btn.dataset.speed) || 1;
       videoEl.playbackRate = playbackRate;
-      document.querySelectorAll(".speed-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll("#demos [data-speed]").forEach((b) => b.classList.toggle("active", b === btn));
     });
   });
 
-  document.querySelectorAll(".scene-tab").forEach((tab) => {
+  document.querySelectorAll("#demos [data-scene]").forEach((tab) => {
     tab.addEventListener("click", () => {
-      document.querySelectorAll(".scene-tab").forEach((t) => {
+      document.querySelectorAll("#demos [data-scene]").forEach((t) => {
         const active = t === tab;
         t.classList.toggle("active", active);
         t.setAttribute("aria-selected", String(active));
@@ -134,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  loadScene("ws001");
+  loadScene("ws001", false);
 
   // Module 3: Methodology -> Scene Reconstruction 4-scene + 4-beat choreographer
   const reconStage = document.getElementById("recon-stage");
@@ -175,7 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const sc = reconManifest[sceneKey];
     if (obsVideo) {
       obsVideo.pause();
-      obsVideo.setAttribute("src", `${sc.dir}/obs_video.mp4`);
+      obsVideo.setAttribute("src", `${sc.dir}/obs_video.mp4?v=continuous-camera`);
       obsVideo.load();
     }
     if (obsOverview) obsOverview.src = `${sc.dir}/obs_overview.png`;
@@ -207,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
           artLabel.textContent = arts.length === 1 ? "Articulated joint" : "";
         }
         artWrap.innerHTML = arts
-          .map((a) => `<video muted playsinline preload="auto" src="${a.video}"></video>`)
+          .map((a) => `<video muted playsinline preload="none" src="${a.video}"></video>`)
           .join("");
       }
     }
@@ -233,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (obsVideo) {
         obsVideo.onended = null;
         obsVideo.currentTime = 0;
-        obsVideo.playbackRate = 2.0;
+        obsVideo.playbackRate = 1.8;
         if (autoAdvance) {
           obsVideo.onended = () => {
             obsVideo.onended = null;
@@ -340,7 +448,11 @@ document.addEventListener("DOMContentLoaded", () => {
   let implEdgeEls = [];
   let liveEdgeEls = new Map(); // "u-v" -> lineEl
   let liveNodeEls = new Map(); // nid -> circleEl
-  let taskHighlights, taskLabels;
+  const graphLabelSize = 18;
+  const idlePathColor = "#e2e8f0";
+  const terminalLabels = new Map();
+  let pathLabelBounds = [];
+  let taskLabels;
 
   function svgEl(tag, attrs = {}) {
     const el = document.createElementNS(SVG_NS, tag);
@@ -459,32 +571,26 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // Build Live Parallel Development SVG (Right pane in Phase 4, clean minimized tree + glow halo layer!)
+    // Live parallel practice uses one line per edge.
     liveEdgeEls.clear();
     liveNodeEls.clear();
-    const lgHalo = svgEl("g");
     const lgEdges = svgEl("g");
     const lgNodes = svgEl("g");
-    taskHighlights = svgEl("g");
     taskLabels = svgEl("g");
-    tpsSvgLive.append(taskHighlights, lgHalo, lgEdges, lgNodes, taskLabels);
+    const pathNames = svgEl("g");
+    tpsSvgLive.append(lgEdges, lgNodes, pathNames, taskLabels);
 
     data.full_edges
       .filter((e) => e.in_min)
       .forEach((e) => {
         const a = fullNodeMap.get(e.source);
         const b = fullNodeMap.get(e.target);
-        const halo = svgEl("line", {
-          x1: a.mx, y1: a.my, x2: b.mx, y2: b.my,
-          stroke: "#c4b5fd", "stroke-width": "12", "stroke-linecap": "round", opacity: "0",
-        });
         const line = svgEl("line", {
           x1: a.mx, y1: a.my, x2: b.mx, y2: b.my,
-          stroke: "#d4d4d8", "stroke-width": "2.2", "stroke-linecap": "round",
+          stroke: idlePathColor, "stroke-width": "1.8", "stroke-linecap": "round",
         });
-        lgHalo.appendChild(halo);
         lgEdges.appendChild(line);
-        liveEdgeEls.set(`${e.source}-${e.target}`, { line, halo });
+        liveEdgeEls.set(`${e.source}-${e.target}`, line);
       });
 
     data.full_nodes
@@ -498,6 +604,30 @@ document.addEventListener("DOMContentLoaded", () => {
         lgNodes.appendChild(c);
         liveNodeEls.set(n.id, c);
       });
+    terminalLabels.clear();
+    pathLabelBounds = [];
+    const intermediateNodes = new Set(data.full_edges.filter(e => e.in_min).map(e => e.source));
+    for (const sequence of data.sequences) {
+      const name = sequence.name.replace(/_/g, " ");
+      const endpoint = fullNodeMap.get(sequence.nodes.at(-1).node_id);
+      if (!endpoint.in_min || intermediateNodes.has(endpoint.id)) continue;
+      const group = svgEl("g", {class: "tps-task-label"});
+      const label = svgEl("text", {fill: idlePathColor, stroke: "white", "stroke-width": 3,
+        "paint-order": "stroke", "font-size": graphLabelSize, "font-weight": 600});
+      label.textContent = name;
+      group.append(label);
+      pathNames.append(group);
+      terminalLabels.set(sequence.name, label);
+      const bounds = label.getBBox();
+      const box = placeGraphLabel(endpoint.mx, endpoint.my, bounds.width, bounds.height, pathLabelBounds);
+      label.setAttribute("x", box.x);
+      label.setAttribute("y", box.y - bounds.y);
+      group.prepend(svgEl("line", {x1: endpoint.mx, y1: endpoint.my,
+        x2: Math.max(box.x, Math.min(box.x + box.width, endpoint.mx)),
+        y2: box.y + box.height / 2, stroke: "#94a3b8", "stroke-width": 1.4}));
+      pathLabelBounds.push(box);
+    }
+
   }
 
   let currentMorphPhase = 1;
@@ -566,6 +696,22 @@ document.addEventListener("DOMContentLoaded", () => {
     tpsAnimRaf = requestAnimationFrame(tick);
   }
 
+  // Pick the nearest free box on either side of the anchor in the 1000 × 460 viewBox.
+  function placeGraphLabel(ax, ay, width, height, occupied) {
+    const clamp = (n, max) => Math.max(4, Math.min(max - 4, n));
+    const xs = [ax + 10, ax - width - 10].map(x => clamp(x, 1000 - width));
+    for (let offset = 0; offset < 460; offset += 6) {
+      for (const dy of offset ? [-offset, offset] : [0]) {
+        const y = clamp(ay - height / 2 + dy, 460 - height);
+        for (const x of xs) {
+          if (occupied.every(b => x + width + 4 <= b.x || b.x + b.width + 4 <= x ||
+              y + height + 3 <= b.y || b.y + b.height + 3 <= y)) return {x, y, width, height};
+        }
+      }
+    }
+    return {x: xs[0], y: clamp(ay, 460 - height), width, height};
+  }
+
   function applyLiveSnapshot(snap) {
     if (!snap) return;
     const doneSet = new Set(snap.completed_edges.map(([u, v]) => `${u}-${v}`));
@@ -575,29 +721,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const actNodes = new Set();
     const l5Nodes = new Set();
 
-    liveEdgeEls.forEach(({ line, halo }, key) => {
+    liveEdgeEls.forEach((line, key) => {
       const [u, v] = key.split("-").map(Number);
       if (l5Set.has(key)) {
-        halo.setAttribute("stroke", "#c4b5fd");
-        halo.setAttribute("opacity", "0.55");
         line.setAttribute("stroke", "#7c3aed");
-        line.setAttribute("stroke-width", "5.4");
         l5Nodes.add(u); l5Nodes.add(v);
       } else if (actSet.has(key)) {
-        halo.setAttribute("stroke", "#fde68a");
-        halo.setAttribute("opacity", "0.6");
         line.setAttribute("stroke", "#d97706");
-        line.setAttribute("stroke-width", "4.4");
         actNodes.add(u); actNodes.add(v);
       } else if (doneSet.has(key)) {
-        halo.setAttribute("opacity", "0");
         line.setAttribute("stroke", "#0f766e");
-        line.setAttribute("stroke-width", "2.6");
         doneNodes.add(u); doneNodes.add(v);
       } else {
-        halo.setAttribute("opacity", "0");
-        line.setAttribute("stroke", "#e2e8f0");
-        line.setAttribute("stroke-width", "1.8");
+        line.setAttribute("stroke", idlePathColor);
       }
     });
 
@@ -618,38 +754,63 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    taskHighlights.replaceChildren();
+    const verifiedTasks = new Set(tpsData.accepted_task_order.slice(0, snap.accepted_count));
+    for (const [name, label] of terminalLabels) {
+      const active = snap.active_tasks.includes(name) || snap.l5_tasks.includes(name);
+      label.setAttribute("fill", active || verifiedTasks.has(name) ? "black" : idlePathColor);
+    }
+
     taskLabels.replaceChildren();
     const annotations = [];
-    tpsData.sequences.forEach((sequence, index) => {
-      if (!snap.active_tasks.includes(sequence.name)) return;
-      const color = TASK_COLORS[index % TASK_COLORS.length];
-      let endpoint;
-      for (const edge of sequence.edges) {
-        const segment = liveEdgeEls.get(`${edge.source}-${edge.target}`);
-        if (!segment) continue;
-        const highlight = segment.line.cloneNode(false);
-        highlight.setAttribute("stroke", color);
-        highlight.setAttribute("stroke-width", "10");
-        highlight.setAttribute("opacity", "0.36");
-        taskHighlights.appendChild(highlight);
-        endpoint = liveNodeEls.get(edge.target);
+    const mobileActions = document.getElementById("tps-action-list");
+    mobileActions.replaceChildren();
+    snap.active_edges.forEach(([source, target, instruction], index) => {
+      const line = liveEdgeEls.get(`${source}-${target}`);
+      if (!line || !instruction) return;
+      const center = (a, b) => (Number(line.getAttribute(a)) + Number(line.getAttribute(b))) / 2;
+      annotations.push({ name: instruction, color: "#92400e",
+        number: index + 1, anchorX: center("x1", "x2"), anchorY: center("y1", "y2") });
+      const entry = document.createElement("li");
+      entry.textContent = instruction;
+      mobileActions.append(entry);
+    });
+    annotations.sort((a, b) => a.anchorY - b.anchorY);
+    // Wrap action descriptions before fitting them around the persistent path names.
+    for (const note of annotations) {
+      const lines = [""];
+      for (const word of note.name.split(" ")) {
+        const last = lines.length - 1;
+        if (lines[last] && lines[last].length + word.length > 40) lines.push(word);
+        else lines[last] += (lines[last] ? " " : "") + word;
       }
-      if (endpoint) annotations.push({ name: sequence.name.replace(/_/g, " "), color,
-        anchorX: Number(endpoint.getAttribute("cx")), anchorY: Number(endpoint.getAttribute("cy")) });
-    });
-    annotations.sort((first, second) => first.anchorY - second.anchorY);
-    let previousY = -20;
-    annotations.forEach(({name, color, anchorX, anchorY}, index) => {
-      const labelY = Math.min(450 - (annotations.length - 1 - index) * 32, Math.max(24, anchorY - 10, previousY + 32));
-      previousY = labelY;
-      const onLeft = anchorX > 500;
-      const labelX = anchorX + (onLeft ? -16 : 16);
-      const label = svgEl("text", {x: labelX, y: labelY, "text-anchor": onLeft ? "end" : "start",
-        fill: color, stroke: "white", "stroke-width": 5, "paint-order": "stroke", "font-size": 23, "font-weight": 600});
-      label.textContent = name;
-      taskLabels.append(svgEl("line", {x1: anchorX, y1: anchorY, x2: labelX, y2: labelY - 6, stroke: color, "stroke-width": 2}), label);
-    });
+      note.lines = lines;
+    }
+    const occupied = pathLabelBounds.slice();
+    for (const note of annotations) {
+      const { anchorX, anchorY, color } = note;
+      const label = svgEl("text", { fill: "black", stroke: "white", "stroke-width": 3,
+        "paint-order": "stroke", "font-size": graphLabelSize, "font-weight": 600 });
+      for (const [i, text] of note.lines.entries()) {
+        const row = svgEl("tspan", { x: 0, y: i * (graphLabelSize + 3) });
+        row.textContent = text;
+        label.append(row);
+      }
+      const group = svgEl("g", {class: "tps-action-label"});
+      group.append(label);
+      taskLabels.append(group);
+      const bounds = label.getBBox();
+      const box = placeGraphLabel(anchorX, anchorY, bounds.width, bounds.height, occupied);
+      occupied.push(box);
+      label.setAttribute("transform", `translate(${box.x} ${box.y - bounds.y})`);
+      group.prepend(svgEl("line", {x1: anchorX, y1: anchorY,
+        x2: Math.max(box.x, Math.min(box.x + box.width, anchorX)), y2: box.y + box.height / 2,
+        stroke: color, "stroke-width": 2}));
+      const pin = svgEl("g", {class: "tps-action-pin", transform: `translate(${anchorX} ${anchorY})`});
+      const number = svgEl("text", {y: 7, fill: "white", "text-anchor": "middle", "font-size": 21});
+      number.textContent = note.number;
+      pin.append(svgEl("circle", {r: 15, fill: color}), number);
+      taskLabels.append(pin);
+    }
   }
 
   function scheduleLiveTick() {
@@ -726,7 +887,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (tpsPhaseTimer) { clearTimeout(tpsPhaseTimer); tpsPhaseTimer = null; }
     if (tpsLiveTimer) { clearTimeout(tpsLiveTimer); tpsLiveTimer = null; }
     if (tpsAnimRaf) { cancelAnimationFrame(tpsAnimRaf); tpsAnimRaf = null; }
-    fetch(`assets/method/${sceneKey}_task_graph.json`)
+    fetch(`assets/method/${sceneKey}_task_graph.json?v=verified-paths`)
       .then((r) => r.json())
       .then((data) => {
         tpsData = data;
@@ -772,6 +933,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Methodology 03: Skill Policy (7-beat unified single-canvas choreographer + dynamic arrows)
   const spStage = document.getElementById("sp-stage");
   const spArrowsSvg = document.getElementById("sp-arrows-svg");
+  const spConnectors = document.getElementById("sp-connectors");
   const spLines = Array.from(document.querySelectorAll("#sp-code-body .cl"));
   const spBtns = document.querySelectorAll("[data-sp-phase]");
   const spReplay = document.getElementById("sp-replay");
@@ -799,25 +961,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const SP_ARROW_GROUPS = {
     4: {
-      color: "#6d5b97",
       side: "left",
       tokens: ["fit_panel_normal", "isolate_handle", "sample_grasp_poses", "predict_geometry"],
     },
     5: {
-      color: "#4a6b8a",
       side: "right",
       tokens: ["select_view", "contact_to_eef_pose", "rank_grasp_candidates", "contact_to_eef_motion"],
     },
     6: {
-      color: "#475569",
       side: "right",
       tokens: ["mp.collision_test", "mp.solve_ik", "mp.solve_unconstrained", "mp.solve_constrained"],
     },
   };
 
   function drawSpArrows(phase) {
-    if (!spArrowsSvg || !spStage) return;
-    spArrowsSvg.innerHTML = "";
+    if (!spConnectors || !spStage) return;
+    spConnectors.replaceChildren();
     if (phase === 8) {
       const bounds = spArrowsSvg.getBoundingClientRect();
       const anchor = (selector) => {
@@ -825,20 +984,17 @@ document.addEventListener("DOMContentLoaded", () => {
         return {left: rect.left - bounds.left, middle: rect.top - bounds.top + rect.height / 2};
       };
       const task = anchor(".sp-task-card");
-      const trajectory = anchor(".sp-repeat-crop");
       const execution = anchor(".sp-exec-still");
       const rail = task.left - 23;
-      const joinY = trajectory.middle - 22;
       const color = "#99534e";
-      const line = svgEl("path", {d: `M ${execution.left} ${execution.middle} Q ${rail} ${execution.middle} ${rail} ${execution.middle - 34} V ${joinY} M ${trajectory.left} ${trajectory.middle} Q ${rail} ${trajectory.middle} ${rail} ${joinY} V ${task.middle + 23} Q ${rail} ${task.middle} ${task.left - 2} ${task.middle}`, fill: "none", stroke: color, "stroke-width": 2.5, "stroke-linecap": "round"});
+      const line = svgEl("path", {d: `M ${execution.left} ${execution.middle} Q ${rail} ${execution.middle} ${rail} ${execution.middle - 34} V ${task.middle + 23} Q ${rail} ${task.middle} ${task.left - 2} ${task.middle}`});
       const entity = anchor(".sp-label-card");
-      const branch = svgEl("path", {d: `M ${rail} ${entity.middle + 23} Q ${rail} ${entity.middle} ${entity.left - 2} ${entity.middle}`, fill: "none", stroke: color, "stroke-width": 2.5, "stroke-linecap": "round"});
-      spArrowsSvg.append(line, branch);
+      const branch = svgEl("path", {d: `M ${rail} ${entity.middle + 23} Q ${rail} ${entity.middle} ${entity.left - 2} ${entity.middle}`});
+      spConnectors.append(line, branch);
       for (const [target, label] of [[task, "Replan"], [entity, "Relabel"]]) {
-        const tip = svgEl("path", {d: `M ${target.left - 13} ${target.middle - 6} l 12 6 -12 6 Z`, fill: color});
         const caption = svgEl("text", {x: target.left - 4, y: target.middle - 10, "text-anchor": "end", "font-size": 13, "font-weight": 600, "font-family": "var(--font-sans)", fill: color, stroke: "#f8faf9", "stroke-width": 3, "paint-order": "stroke"});
         caption.textContent = label;
-        spArrowsSvg.append(tip, caption);
+        spConnectors.appendChild(caption);
       }
       return;
     }
@@ -846,19 +1002,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!grp) return;
 
     const stageRect = spStage.getBoundingClientRect();
-    const defs = svgEl("defs");
-    const marker = svgEl("marker", {
-      id: `sp-ah-${phase}`,
-      markerWidth: "7",
-      markerHeight: "7",
-      refX: "6",
-      refY: "3.5",
-      orient: "auto",
-    });
-    marker.appendChild(svgEl("path", { d: "M 0 0.5 L 6.5 3.5 L 0 6.5 Z", fill: grp.color }));
-    defs.appendChild(marker);
-    spArrowsSvg.appendChild(defs);
-
     grp.tokens.forEach((tok) => {
       const srcEl = spStage.querySelector(`[data-token="${tok}"]`);
       const dstEl = spStage.querySelector(`[data-tile="${tok}"]`);
@@ -872,14 +1015,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const dx = (x2 - x1) * 0.45;
       const path = svgEl("path", {
         d: `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`,
-        fill: "none",
-        stroke: grp.color,
-        "stroke-width": "1.35",
-        "stroke-dasharray": "3.5 2.5",
-        opacity: "0.78",
-        "marker-end": `url(#sp-ah-${phase})`,
       });
-      spArrowsSvg.appendChild(path);
+      spConnectors.appendChild(path);
     });
   }
 

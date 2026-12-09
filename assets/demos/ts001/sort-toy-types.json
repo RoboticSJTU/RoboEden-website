@@ -1,0 +1,224 @@
+{
+  "run_id": "web-655c70af4d4d390b",
+  "total_steps": 31,
+  "total_duration": 310.0,
+  "steps": [
+    {
+      "index": 1,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 0,
+      "end": 12.8
+    },
+    {
+      "index": 2,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 12.8,
+      "end": 15.8
+    },
+    {
+      "index": 3,
+      "skill": "place_held_object_in_open_bin",
+      "label": "Place held object in open bin",
+      "start": 15.8,
+      "end": 24.7
+    },
+    {
+      "index": 4,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 24.7,
+      "end": 32.6
+    },
+    {
+      "index": 5,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 32.6,
+      "end": 44.8
+    },
+    {
+      "index": 6,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 44.8,
+      "end": 46.6
+    },
+    {
+      "index": 7,
+      "skill": "place_held_object_in_open_bin",
+      "label": "Place held object in open bin",
+      "start": 46.6,
+      "end": 54.5
+    },
+    {
+      "index": 8,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 54.5,
+      "end": 67.3
+    },
+    {
+      "index": 9,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 67.3,
+      "end": 69.7
+    },
+    {
+      "index": 10,
+      "skill": "place_held_object_in_open_bin",
+      "label": "Place held object in open bin",
+      "start": 69.7,
+      "end": 85.7
+    },
+    {
+      "index": 11,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 85.7,
+      "end": 97.2
+    },
+    {
+      "index": 12,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 97.2,
+      "end": 100.6
+    },
+    {
+      "index": 13,
+      "skill": "place_held_object_in_open_bin",
+      "label": "Place held object in open bin",
+      "start": 100.6,
+      "end": 113.9
+    },
+    {
+      "index": 14,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 113.9,
+      "end": 128.2
+    },
+    {
+      "index": 15,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 128.2,
+      "end": 137.1
+    },
+    {
+      "index": 16,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 137.1,
+      "end": 147.7
+    },
+    {
+      "index": 17,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 147.7,
+      "end": 156.9
+    },
+    {
+      "index": 18,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 156.9,
+      "end": 174.7
+    },
+    {
+      "index": 19,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 174.7,
+      "end": 182.1
+    },
+    {
+      "index": 20,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 182.1,
+      "end": 191.1
+    },
+    {
+      "index": 21,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 191.1,
+      "end": 201.4
+    },
+    {
+      "index": 22,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 201.4,
+      "end": 215.7
+    },
+    {
+      "index": 23,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 215.7,
+      "end": 228.6
+    },
+    {
+      "index": 24,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 228.6,
+      "end": 240.9
+    },
+    {
+      "index": 25,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 240.9,
+      "end": 250.2
+    },
+    {
+      "index": 26,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 250.2,
+      "end": 263.6
+    },
+    {
+      "index": 27,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 263.6,
+      "end": 280.9
+    },
+    {
+      "index": 28,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 280.9,
+      "end": 284.2
+    },
+    {
+      "index": 29,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 284.2,
+      "end": 298.2
+    },
+    {
+      "index": 30,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 298.2,
+      "end": 300.4
+    },
+    {
+      "index": 31,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 300.4,
+      "end": 310.0
+    }
+  ]
+}

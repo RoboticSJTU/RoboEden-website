@@ -1,0 +1,119 @@
+{
+  "run_id": "web-99f27f2b96188d0b",
+  "total_steps": 16,
+  "total_duration": 240.8,
+  "steps": [
+    {
+      "index": 1,
+      "skill": "open_knob_drawer",
+      "label": "Open knob drawer",
+      "start": 0,
+      "end": 13.9
+    },
+    {
+      "index": 2,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 13.9,
+      "end": 26.2
+    },
+    {
+      "index": 3,
+      "skill": "release_above_drawer_rim",
+      "label": "Release above drawer rim",
+      "start": 26.2,
+      "end": 42.3
+    },
+    {
+      "index": 4,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 42.3,
+      "end": 52.5
+    },
+    {
+      "index": 5,
+      "skill": "release_above_drawer_rim",
+      "label": "Release above drawer rim",
+      "start": 52.5,
+      "end": 67.9
+    },
+    {
+      "index": 6,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 67.9,
+      "end": 79.1
+    },
+    {
+      "index": 7,
+      "skill": "stack_on_annular_support",
+      "label": "Stack on annular support",
+      "start": 79.1,
+      "end": 108.1
+    },
+    {
+      "index": 8,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 108.1,
+      "end": 123.3
+    },
+    {
+      "index": 9,
+      "skill": "place_in_open_drawer",
+      "label": "Place in open drawer",
+      "start": 123.3,
+      "end": 134.9
+    },
+    {
+      "index": 10,
+      "skill": "close_knob_drawer",
+      "label": "Close knob drawer",
+      "start": 134.9,
+      "end": 154.2
+    },
+    {
+      "index": 11,
+      "skill": "slide_align_on_surface",
+      "label": "Slide align on surface",
+      "start": 154.2,
+      "end": 167.6
+    },
+    {
+      "index": 12,
+      "skill": "slide_align_on_surface",
+      "label": "Slide align on surface",
+      "start": 167.6,
+      "end": 177.0
+    },
+    {
+      "index": 13,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 177.0,
+      "end": 195.1
+    },
+    {
+      "index": 14,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place on horizontal surface",
+      "start": 195.1,
+      "end": 202.6
+    },
+    {
+      "index": 15,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 202.6,
+      "end": 218.2
+    },
+    {
+      "index": 16,
+      "skill": "hang_headband_on_crossbar",
+      "label": "Hang headband on crossbar",
+      "start": 218.2,
+      "end": 240.8
+    }
+  ]
+}

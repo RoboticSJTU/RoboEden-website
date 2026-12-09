@@ -1,0 +1,133 @@
+{
+  "run_id": "web-ede411bb019bba03",
+  "total_steps": 18,
+  "total_duration": 227.5,
+  "steps": [
+    {
+      "index": 1,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 0,
+      "end": 10.9
+    },
+    {
+      "index": 2,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place on horizontal surface",
+      "start": 10.9,
+      "end": 20.7
+    },
+    {
+      "index": 3,
+      "skill": "open_knob_drawer",
+      "label": "Open knob drawer",
+      "start": 20.7,
+      "end": 38.3
+    },
+    {
+      "index": 4,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 38.3,
+      "end": 46.5
+    },
+    {
+      "index": 5,
+      "skill": "place_in_open_drawer",
+      "label": "Place in open drawer",
+      "start": 46.5,
+      "end": 54.0
+    },
+    {
+      "index": 6,
+      "skill": "close_knob_drawer",
+      "label": "Close knob drawer",
+      "start": 54.0,
+      "end": 71.9
+    },
+    {
+      "index": 7,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 71.9,
+      "end": 90.1
+    },
+    {
+      "index": 8,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place on horizontal surface",
+      "start": 90.1,
+      "end": 98.5
+    },
+    {
+      "index": 9,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 98.5,
+      "end": 112.2
+    },
+    {
+      "index": 10,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place on horizontal surface",
+      "start": 112.2,
+      "end": 120.7
+    },
+    {
+      "index": 11,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 120.7,
+      "end": 133.8
+    },
+    {
+      "index": 12,
+      "skill": "stack_on_annular_support",
+      "label": "Stack on annular support",
+      "start": 133.8,
+      "end": 150.0
+    },
+    {
+      "index": 13,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 150.0,
+      "end": 165.2
+    },
+    {
+      "index": 14,
+      "skill": "stack_on_annular_support",
+      "label": "Stack on annular support",
+      "start": 165.2,
+      "end": 183.4
+    },
+    {
+      "index": 15,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp with vertical lift",
+      "start": 183.4,
+      "end": 198.4
+    },
+    {
+      "index": 16,
+      "skill": "view_localized_target",
+      "label": "View localized target",
+      "start": 198.4,
+      "end": 200.5
+    },
+    {
+      "index": 17,
+      "skill": "hang_headband_on_crossbar",
+      "label": "Hang headband on crossbar",
+      "start": 200.5,
+      "end": 216.9
+    },
+    {
+      "index": 18,
+      "skill": "slide_align_on_surface",
+      "label": "Slide align on surface",
+      "start": 216.9,
+      "end": 227.5
+    }
+  ]
+}
