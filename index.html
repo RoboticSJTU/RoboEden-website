@@ -104,10 +104,10 @@
 
             <div class="hg-visual hg-v1">
               <div class="hg-img-card">
-                <video src="assets/hero/ws001-watch-once.mp4" poster="assets/hero/img_00.jpg" aria-label="Recorded wrist-camera tour of the workstation"
+                <video src="assets/method/recon_ws001/obs_video.mp4?v=continuous-camera" aria-label="Workstation Desk observation video"
                        muted loop playsinline controls preload="auto"
                        style="display:block;width:100%;aspect-ratio:16 / 9;object-fit:contain;border-radius:11px;background:#272321">
-                  <a href="assets/hero/ws001-watch-once.mp4">Play video</a>
+                  <a href="assets/method/recon_ws001/obs_video.mp4?v=continuous-camera">Play video</a>
                 </video>
                 <span class="hg-img-cap">Scene video</span>
               </div>
@@ -418,7 +418,7 @@
     arms = <span class="hl-api">mp.solve_ik</span>(
         <span class="hl-logic">contact_to_eef_pose</span>(grasps)
     )
-    opened = <span class="hl-geo">predict_geometry</span>(travel)
+    opened = <span class="hl-geo">predict_articulation</span>(travel)
     ranked = <span class="hl-logic">rank_grasp_candidates</span>(arms)
     <span class="kw">for</span> arm <span class="kw">in</span> ranked:
         app = <span class="hl-api">mp.solve_unconstrained</span>(
@@ -873,9 +873,9 @@
                       <img src="assets/method/skill_policy/03_grasp_pose_sampling.svg" alt="sample_grasp_poses" />
                       <code>sample_grasp_poses</code>
                     </div>
-                    <div class="sp-tool-tile" data-tile="predict_geometry">
-                      <img src="assets/method/skill_policy/04_predicted_open_cloud.svg" alt="predict_geometry" />
-                      <code>predict_geometry</code>
+                    <div class="sp-tool-tile" data-tile="predict_articulation">
+                      <img src="assets/method/skill_policy/04_predicted_open_cloud.svg" alt="predict_articulation" />
+                      <code>predict_articulation</code>
                     </div>
                   </div>
 
@@ -894,7 +894,7 @@
 <span class="cl" data-line="6">  grasps = <span class="hl-geo" data-token="sample_grasp_poses">sample_grasp_poses</span>(...)</span>
 <span class="cl" data-line="7">  eefs   = <span class="hl-logic" data-token="contact_to_eef_pose">contact_to_eef_pose</span>(grasps)</span>
 <span class="cl" data-line="8">  arms   = <span class="hl-api" data-token="mp.solve_ik">mp.solve_ik</span>(eefs, ...)</span>
-<span class="cl" data-line="9">  opened = <span class="hl-geo" data-token="predict_geometry">predict_geometry</span>(extent)</span>
+<span class="cl" data-line="9">  opened = <span class="hl-geo" data-token="predict_articulation">predict_articulation</span>(extent)</span>
 <span class="cl" data-line="10">  <span class="kw">for</span> arm <span class="kw">in</span> <span class="hl-logic" data-token="rank_grasp_candidates">rank_grasp_candidates</span>(arms):</span>
 <span class="cl" data-line="11">    approach = <span class="hl-api" data-token="mp.solve_unconstrained">mp.solve_unconstrained</span>(start, pre)</span>
 <span class="cl" data-line="12">    waypoints = <span class="hl-logic" data-token="contact_to_eef_motion">contact_to_eef_motion</span>(eef, extent)</span>
@@ -1000,7 +1000,7 @@
   <span class="hl-api">mp.collision_test</span>(start_q)
   grasps = <span class="hl-geo">sample_grasp_poses</span>(knob, panel)
   arms   = <span class="hl-api">mp.solve_ik</span>(<span class="hl-logic">contact_to_eef_pose</span>(grasps))
-  opened = <span class="hl-geo">predict_geometry</span>(travel)
+  opened = <span class="hl-geo">predict_articulation</span>(travel)
   <span class="kw">for</span> arm <span class="kw">in</span> <span class="hl-logic">rank_grasp_candidates</span>(arms):
     app  = <span class="hl-api">mp.solve_unconstrained</span>(start_q, arm)
     pull = <span class="hl-api">mp.solve_constrained</span>(<span class="hl-logic">contact_to_eef_motion</span>(travel))

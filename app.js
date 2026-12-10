@@ -1164,7 +1164,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const SP_ARROW_GROUPS = {
     4: {
       side: "left",
-      tokens: ["fit_panel_normal", "isolate_handle", "sample_grasp_poses", "predict_geometry"],
+      tokens: ["fit_panel_normal", "isolate_handle", "sample_grasp_poses", "predict_articulation"],
     },
     5: {
       side: "right",
@@ -1379,7 +1379,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <span class="hl-api">mp.collision_test</span>(start_q)
   grasps = <span class="hl-geo">sample_grasp_poses</span>(knob, panel)
   arms   = <span class="hl-api">mp.solve_ik</span>(<span class="hl-logic">contact_to_eef_pose</span>(grasps))
-  opened = <span class="hl-geo">predict_geometry</span>(travel)
+  opened = <span class="hl-geo">predict_articulation</span>(travel)
   <span class="kw">for</span> arm <span class="kw">in</span> <span class="hl-logic">rank_grasp_candidates</span>(arms):
     app  = <span class="hl-api">mp.solve_unconstrained</span>(start_q, arm)
     pull = <span class="hl-api">mp.solve_constrained</span>(<span class="hl-logic">contact_to_eef_motion</span>(travel))
