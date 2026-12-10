@@ -570,6 +570,28 @@ body {
   margin-block: auto;
 }
 
+.hg-graph-card .hg-card-head.hg-practice-head {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.hg-practice-replay {
+  padding: 2px 7px;
+  border: 1px solid #b6d6d1;
+  border-radius: 999px;
+  background: white;
+  color: #0f766e;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hg-practice-replay { display: none; }
+}
+
 .hg-practice-edge {
   stroke: #0f766e;
 }

@@ -84,29 +84,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if ("IntersectionObserver" in window) {
     const practiceGraph = document.querySelector(".hg-practice-graph");
-    let graphReplayTimer;
+    const practiceReplay = document.querySelector(".hg-practice-replay");
     const heroAnimationObserver = new IntersectionObserver((entries, observer) => {
       for (const {target, intersectionRatio} of entries) {
-        if (target === practiceGraph && intersectionRatio < 0.6) {
-          clearTimeout(graphReplayTimer);
-          target.classList.remove("is-animating");
-        } else if (intersectionRatio >= 0.6) {
+        if (intersectionRatio >= 0.6) {
           target.classList.add("is-animating");
-          if (target !== practiceGraph) observer.unobserve(target);
+          observer.unobserve(target);
         }
       }
     }, { threshold: 0.6 });
     document.querySelectorAll(".hg-practice-figure, .hg-practice-graph")
       .forEach(figure => heroAnimationObserver.observe(figure));
 
-    practiceGraph?.querySelector(".hg-practice-edge:last-of-type")
-      ?.addEventListener("animationend", () => {
-        graphReplayTimer = setTimeout(() => {
-          practiceGraph.classList.remove("is-animating");
-          practiceGraph.getBoundingClientRect();
-          practiceGraph.classList.add("is-animating");
-        }, 5000);
+    if (practiceGraph && practiceReplay) {
+      practiceReplay.hidden = false;
+      practiceReplay.addEventListener("click", () => {
+        heroAnimationObserver.unobserve(practiceGraph);
+        practiceGraph.classList.remove("is-animating");
+        practiceGraph.getBoundingClientRect();
+        practiceGraph.classList.add("is-animating");
       });
+    }
   }
 
   const policyPreview = document.querySelector(".hg-policy-code");
@@ -115,7 +113,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let frameId;
     let lastFrame;
     let position = 0;
-    let bottomTime = 0;
+    let returning = false;
+    let completed = false;
 
     function scrollPolicy(now) {
       const elapsed = lastFrame === undefined ? 0 : Math.min(now - lastFrame, 50);
@@ -124,16 +123,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (reducedMotion.matches || policyPreview.matches(":hover, :focus-within")) {
         position = policyPreview.scrollTop;
-        bottomTime = 0;
       } else if (bottom > 0) {
-        if (position >= bottom) {
-          bottomTime += elapsed;
-          if (bottomTime >= 5000) {
-            position = 0;
-            bottomTime = 0;
+        if (returning) {
+          position = Math.max(0, position - elapsed * 0.022);
+          if (position === 0) {
+            policyPreview.scrollTop = 0;
+            completed = true;
+            policyObserver.disconnect();
+            return;
           }
         } else {
           position = Math.min(bottom, position + elapsed * 0.022);
+          if (position === bottom) returning = true;
         }
         policyPreview.scrollTop = position;
       }
@@ -141,9 +142,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const policyObserver = new IntersectionObserver(([entry]) => {
+      if (completed) return;
       cancelAnimationFrame(frameId);
       lastFrame = undefined;
-      bottomTime = 0;
       position = policyPreview.scrollTop;
       if (entry.isIntersecting) frameId = requestAnimationFrame(scrollPolicy);
     });

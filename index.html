@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Kalam&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=performance-scope" />
+  <link rel="stylesheet" href="styles.css?v=practice-replay" />
 </head>
 <body>
   <header class="nav">
@@ -16,7 +16,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#top">Overview</a>
         <div class="nav-dropdown">
-          <a href="#demos" class="nav-drop-trigger">Evaluation Tasks <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <a href="#demos" class="nav-drop-trigger">Videos <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-drop-panel">
             <div class="nav-drop-menu">
               <a href="#demos" data-nav-demo="ws001"><span class="nav-sub-num">1.</span>Workstation Desk</a>
@@ -281,8 +281,9 @@
               <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
 
               <div class="hg-card hg-graph-card">
-                <div class="hg-card-head">
+                <div class="hg-card-head hg-practice-head">
                   <span class="hg-card-title">Self-tasked practice</span>
+                  <button class="hg-practice-replay" type="button" aria-label="Replay self-tasked practice animation" hidden>Replay</button>
                 </div>
                 <svg class="hg-graph-svg hg-practice-graph" viewBox="0 0 240 122" fill="none" role="img" aria-label="Two rounds of practice verify the four task paths while reusing their shared edges.">
                   <line class="hg-practice-edge" style="--practice-delay: 0ms" x1="22" y1="60" x2="78" y2="46" stroke-width="2.2" stroke-linecap="round"/>
@@ -1198,6 +1199,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=library-execution-clean"></script>
+  <script src="app.js?v=scene-loop"></script>
 </body>
 </html>
