@@ -1,7 +1,6 @@
 {
   "run_id": "web-1aa1f306a5696b50",
   "total_steps": 19,
-  "total_duration": 206.35,
   "steps": [
     {
       "index": 1,
@@ -193,5 +192,8 @@
       "external_boxes": 1,
       "wrist_boxes": 0
     }
-  ]
+  ],
+  "total_duration": 206.35,
+  "scene": "cd001",
+  "variant": "original"
 }

@@ -223,5 +223,7 @@
       "external_boxes": 2,
       "wrist_boxes": 1
     }
-  ]
+  ],
+  "scene": "ws001",
+  "variant": "shapes"
 }

@@ -1,7 +1,6 @@
 {
   "run_id": "web-7346c11d5b22be66",
   "total_steps": 16,
-  "total_duration": 170.5,
   "steps": [
     {
       "index": 1,
@@ -16,7 +15,7 @@
     {
       "index": 2,
       "skill": "place_on_horizontal_surface",
-      "label": "Place object",
+      "label": "Place on horizontal surface",
       "start": 13.15,
       "end": 20.7,
       "duration": 7.55,
@@ -96,7 +95,7 @@
     {
       "index": 10,
       "skill": "place_on_horizontal_surface",
-      "label": "Place object",
+      "label": "Place on horizontal surface",
       "start": 95.35,
       "end": 104.25,
       "duration": 8.9,
@@ -136,7 +135,7 @@
     {
       "index": 14,
       "skill": "place_on_horizontal_surface",
-      "label": "Place object",
+      "label": "Place on horizontal surface",
       "start": 136.9,
       "end": 149.0,
       "duration": 12.1,
@@ -155,7 +154,7 @@
     },
     {
       "index": 16,
-      "skill": "repair_trial:nest_held_bowl@b9ee6ca16049b4961cedecfb47cba5f45b689087967bda2af9579616048f1167",
+      "skill": "nest_held_bowl",
       "label": "Nest held bowl",
       "start": 161.15,
       "end": 170.5,
@@ -163,5 +162,8 @@
       "external_boxes": 0,
       "wrist_boxes": 1
     }
-  ]
+  ],
+  "total_duration": 170.5,
+  "scene": "ts001",
+  "variant": "original"
 }

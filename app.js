@@ -2,82 +2,94 @@ document.addEventListener("DOMContentLoaded", () => {
   const SCENES = {
     "ws001": [
       {
-        "title": "Clear the writing area",
-        "video": "assets/demos/ws001_demo.mp4?take=a1f6e82c",
-        "timeline": "assets/demos/ws001_timeline.json?take=a1f6e82c",
-        "prompt": "Clear the front of the desk—hang the headphones on the stand, drop the tape rolls and eraser into the mug, tuck the mouse inside the drawer, and straighten the keyboard by the monitor."
-      },
-      {
         "title": "Set up a left-handed workspace",
-        "video": "assets/demos/ws001/set-up-left-hand-workspace.mp4?v=blender-multiview",
-        "timeline": "assets/demos/ws001/set-up-left-hand-workspace.json?v=blender-multiview",
-        "prompt": "Place the mouse on the desk to the left of the keyboard for left-handed use. Put the eraser in the drawer and leave it closed. Stack all three tape rolls together on the desk in front of the drawer, put the mug on top of the drawer unit, hang the headphones on the stand, and straighten the keyboard."
+        "video": "assets/demos/ws001/set-up-left-hand-workspace.mp4?v=variants-cdf80bdb86a5",
+        "timeline": "assets/demos/ws001/set-up-left-hand-workspace.json?v=variants-cdf80bdb86a5",
+        "prompt": "Place the mouse on the desk to the left of the keyboard for left-handed use. Put the eraser in the drawer and leave it closed. Stack all three tape rolls together on the desk in front of the drawer, put the mug on top of the drawer unit, hang the headphones on the stand, and straighten the keyboard.",
+        "variant": "Original"
       },
       {
         "title": "Set up a right-handed workspace",
-        "video": "assets/demos/ws001/set-up-right-hand-workspace.mp4?v=blender-multiview",
-        "timeline": "assets/demos/ws001/set-up-right-hand-workspace.json?v=blender-multiview",
-        "prompt": "Put all the tape rolls and the eraser in the drawer and leave it closed. Hang the headphones on the stand, straighten the keyboard, and place the mouse on the desk to the right of the keyboard for right-handed use."
+        "video": "assets/demos/ws001/set-up-right-hand-workspace.mp4?v=variants-34770eabbdc2",
+        "timeline": "assets/demos/ws001/set-up-right-hand-workspace.json?v=variants-34770eabbdc2",
+        "prompt": "Put all the tape rolls and the eraser in the drawer and leave it closed. Hang the headphones on the stand, straighten the keyboard, and place the mouse on the desk to the right of the keyboard for right-handed use.",
+        "variant": "Relayout"
+      },
+      {
+        "title": "Clear the writing area",
+        "video": "assets/demos/ws001_demo.mp4?v=variants-023de0fb05b0",
+        "timeline": "assets/demos/ws001_timeline.json?v=variants-023de0fb05b0",
+        "prompt": "Clear the front of the desk—hang the headphones on the stand, drop the tape rolls and eraser into the mug, tuck the mouse inside the drawer, and straighten the keyboard by the monitor.",
+        "variant": "Shapes"
       }
     ],
     "cd001": [
       {
-        "title": "Clear the tabletop",
-        "video": "assets/demos/cd001_demo.mp4",
-        "timeline": "assets/demos/cd001_timeline.json",
-        "prompt": "Tidy up the tabletop—store the wine bottle inside the cabinet, move the spice jar onto the top, hang the smartwatch on the rack, and put the remaining small items away in the drawers."
+        "title": "Sort items into drawers",
+        "video": "assets/demos/cd001/sort-into-drawers.mp4?v=variants-77a92fc37b87",
+        "timeline": "assets/demos/cd001/sort-into-drawers.json?v=variants-77a92fc37b87",
+        "prompt": "Put all the tape rolls and the eraser in the lower magenta drawer and all the toys in the upper purple drawer. Leave both drawers closed.",
+        "variant": "Original"
       },
       {
         "title": "Hang and sort items",
-        "video": "assets/demos/cd001/hang-and-sort.mp4?v=blender-multiview",
-        "timeline": "assets/demos/cd001/hang-and-sort.json?v=blender-multiview",
-        "prompt": "Hang both watches on the rack. Put the eraser in the lower magenta drawer and close it. Put all the toys in the upper purple drawer and close it. Stack all three tape rolls together on the tabletop in front of the drawer unit."
+        "video": "assets/demos/cd001/hang-and-sort.mp4?v=variants-67fb275ea4c1",
+        "timeline": "assets/demos/cd001/hang-and-sort.json?v=variants-67fb275ea4c1",
+        "prompt": "Hang both watches on the rack. Put the eraser in the lower magenta drawer and close it. Put all the toys in the upper purple drawer and close it. Stack all three tape rolls together on the tabletop in front of the drawer unit.",
+        "variant": "Relayout"
       },
       {
-        "title": "Sort items into drawers",
-        "video": "assets/demos/cd001/sort-into-drawers.mp4?v=blender-multiview",
-        "timeline": "assets/demos/cd001/sort-into-drawers.json?v=blender-multiview",
-        "prompt": "Put all the tape rolls and the eraser in the lower magenta drawer and all the toys in the upper purple drawer. Leave both drawers closed."
+        "title": "Clear the tabletop",
+        "video": "assets/demos/cd001_demo.mp4?v=variants-626d4437b722",
+        "timeline": "assets/demos/cd001_timeline.json?v=variants-626d4437b722",
+        "prompt": "Tidy up the tabletop—store the wine bottle inside the cabinet, move the spice jar onto the top, hang the smartwatch on the rack, and put the remaining small items away in the drawers.",
+        "variant": "Shapes"
       }
     ],
     "ts001": [
       {
         "title": "Arrange a row of stacks",
-        "video": "assets/demos/ts001_demo.mp4",
-        "timeline": "assets/demos/ts001_timeline.json",
-        "prompt": "Tidy up the dishes by stacking containers of the same type together and lining the stacks up in a single neat row."
+        "video": "assets/demos/ts001_demo.mp4?v=variants-ca2d7b9985be",
+        "timeline": "assets/demos/ts001_timeline.json?v=variants-ca2d7b9985be",
+        "prompt": "Tidy up the dishes by stacking containers of the same type together and lining the stacks up in a single neat row.",
+        "variant": "Original"
       },
       {
         "title": "Put toys in the basket",
-        "video": "assets/demos/ts001/basket-toys.mp4?v=blender-multiview",
-        "timeline": "assets/demos/ts001/basket-toys.json?v=blender-multiview",
-        "prompt": "Put all the toys in the basket."
+        "video": "assets/demos/ts001/basket-toys.mp4?v=variants-eeb08e1c2797",
+        "timeline": "assets/demos/ts001/basket-toys.json?v=variants-eeb08e1c2797",
+        "prompt": "Put all the toys in the basket.",
+        "variant": "Relayout"
       },
       {
         "title": "Sort toys by type",
-        "video": "assets/demos/ts001/sort-toy-types.mp4?v=blender-multiview",
-        "timeline": "assets/demos/ts001/sort-toy-types.json?v=blender-multiview",
-        "prompt": "Sort all the toys into containers by toy type, using the same style of container for toys of the same type. Count the basket as a container style."
+        "video": "assets/demos/ts001/sort-toy-types.mp4?v=variants-448306e81e42",
+        "timeline": "assets/demos/ts001/sort-toy-types.json?v=variants-448306e81e42",
+        "prompt": "Sort all the toys into containers by toy type, using the same style of container for toys of the same type. Count the basket as a container style.",
+        "variant": "Shapes"
       }
     ],
     "dw001": [
       {
         "title": "Start the fryer and store dishes",
-        "video": "assets/demos/dw001_demo.mp4",
-        "timeline": "assets/demos/dw001_timeline.json",
-        "prompt": "Bake the egg tarts and clear the counter—load both tarts into the air fryer and turn the timer knob, stand the plates upright on the upper dish rack, and tuck all the bowls into the lower tray."
-      },
-      {
-        "title": "Serve tarts in bowls",
-        "video": "assets/demos/dw001/serve-tarts-in-bowls.mp4?v=blender-multiview",
-        "timeline": "assets/demos/dw001/serve-tarts-in-bowls.json?v=blender-multiview",
-        "prompt": "Pull out the lower tray of the dish rack, move the bowl from the tray to the countertop in front of the air fryer, and slide the tray back in. Arrange all three plates on the countertop without overlapping, place one bowl on each plate, and put the two egg tarts in different bowls."
+        "video": "assets/demos/dw001_demo.mp4?v=variants-0a1ac27906b9",
+        "timeline": "assets/demos/dw001_timeline.json?v=variants-0a1ac27906b9",
+        "prompt": "Bake the egg tarts and clear the counter—load both tarts into the air fryer and turn the timer knob, stand the plates upright on the upper dish rack, and tuck all the bowls into the lower tray.",
+        "variant": "Original"
       },
       {
         "title": "Stack dishes and serve tarts",
-        "video": "assets/demos/dw001/stack-dishes-and-serve-tarts.mp4?v=blender-multiview",
-        "timeline": "assets/demos/dw001/stack-dishes-and-serve-tarts.json?v=blender-multiview",
-        "prompt": "Stack all three bowls in front of the air fryer, and slide the lower tray of the dish rack back in after taking out its bowl. Stack all three plates in front of the dish rack. Put one egg tart in a bowl and the other on a plate."
+        "video": "assets/demos/dw001/stack-dishes-and-serve-tarts.mp4?v=variants-138baa12e046",
+        "timeline": "assets/demos/dw001/stack-dishes-and-serve-tarts.json?v=variants-138baa12e046",
+        "prompt": "Stack all three bowls in front of the air fryer, and slide the lower tray of the dish rack back in after taking out its bowl. Stack all three plates in front of the dish rack. Put one egg tart in a bowl and the other on a plate.",
+        "variant": "Relayout"
+      },
+      {
+        "title": "Serve tarts in bowls",
+        "video": "assets/demos/dw001/serve-tarts-in-bowls.mp4?v=variants-69f8415796d8",
+        "timeline": "assets/demos/dw001/serve-tarts-in-bowls.json?v=variants-69f8415796d8",
+        "prompt": "Pull out the lower tray of the dish rack, move the bowl from the tray to the countertop in front of the air fryer, and slide the tray back in. Arrange all three plates on the countertop without overlapping, place one bowl on each plate, and put the two egg tarts in different bowls.",
+        "variant": "Shapes"
       }
     ]
   };
@@ -269,7 +281,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "demo-task";
-      button.textContent = `“${task.title}”`;
+      button.textContent = task.title;
       button.setAttribute("aria-pressed", "false");
       button.addEventListener("click", () => loadDemo(task, button));
       taskPicker.append(button);
