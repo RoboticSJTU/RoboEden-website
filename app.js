@@ -82,6 +82,74 @@ document.addEventListener("DOMContentLoaded", () => {
     ]
   };
 
+  if ("IntersectionObserver" in window) {
+    const practiceGraph = document.querySelector(".hg-practice-graph");
+    let graphReplayTimer;
+    const heroAnimationObserver = new IntersectionObserver((entries, observer) => {
+      for (const {target, intersectionRatio} of entries) {
+        if (target === practiceGraph && intersectionRatio < 0.6) {
+          clearTimeout(graphReplayTimer);
+          target.classList.remove("is-animating");
+        } else if (intersectionRatio >= 0.6) {
+          target.classList.add("is-animating");
+          if (target !== practiceGraph) observer.unobserve(target);
+        }
+      }
+    }, { threshold: 0.6 });
+    document.querySelectorAll(".hg-practice-figure, .hg-practice-graph")
+      .forEach(figure => heroAnimationObserver.observe(figure));
+
+    practiceGraph?.querySelector(".hg-practice-edge:last-of-type")
+      ?.addEventListener("animationend", () => {
+        graphReplayTimer = setTimeout(() => {
+          practiceGraph.classList.remove("is-animating");
+          practiceGraph.getBoundingClientRect();
+          practiceGraph.classList.add("is-animating");
+        }, 5000);
+      });
+  }
+
+  const policyPreview = document.querySelector(".hg-policy-code");
+  if (policyPreview && "IntersectionObserver" in window) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frameId;
+    let lastFrame;
+    let position = 0;
+    let bottomTime = 0;
+
+    function scrollPolicy(now) {
+      const elapsed = lastFrame === undefined ? 0 : Math.min(now - lastFrame, 50);
+      lastFrame = now;
+      const bottom = policyPreview.scrollHeight - policyPreview.clientHeight;
+
+      if (reducedMotion.matches || policyPreview.matches(":hover, :focus-within")) {
+        position = policyPreview.scrollTop;
+        bottomTime = 0;
+      } else if (bottom > 0) {
+        if (position >= bottom) {
+          bottomTime += elapsed;
+          if (bottomTime >= 5000) {
+            position = 0;
+            bottomTime = 0;
+          }
+        } else {
+          position = Math.min(bottom, position + elapsed * 0.022);
+        }
+        policyPreview.scrollTop = position;
+      }
+      frameId = requestAnimationFrame(scrollPolicy);
+    }
+
+    const policyObserver = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frameId);
+      lastFrame = undefined;
+      bottomTime = 0;
+      position = policyPreview.scrollTop;
+      if (entry.isIntersecting) frameId = requestAnimationFrame(scrollPolicy);
+    });
+    policyObserver.observe(policyPreview);
+  }
+
   // Nearby clips get metadata immediately, even if another clip is preloading.
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
@@ -200,7 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "demo-task";
-      button.textContent = task.title;
+      button.textContent = `“${task.title}”`;
       button.setAttribute("aria-pressed", "false");
       button.addEventListener("click", () => loadDemo(task, button));
       taskPicker.append(button);
@@ -213,7 +281,7 @@ document.addEventListener("DOMContentLoaded", () => {
       button.setAttribute("aria-pressed", String(button === selectedButton));
     }
     const request = ++demoRequest;
-    promptEl.textContent = `Task: “${cfg.prompt}”`;
+    promptEl.textContent = `“${cfg.prompt}”`;
     videoEl.setAttribute("aria-label", cfg.title);
     activeSteps = [];
     timelineEl.replaceChildren();
@@ -460,10 +528,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const tpsPause = document.getElementById("tps-pause");
 
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const TASK_COLORS = [
-    "#0f766e", "#2563eb", "#6d5b97", "#0284c7", "#0d9488",
-    "#4f46e5", "#7c3aed", "#059669", "#0369a1", "#475569",
-  ];
+  const proposalHighlightColor = "#273444";
+  const graphPathColor = "#475569";
 
   let tpsData = null;
   let tpsAnimRaf = null;
@@ -513,7 +579,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const b = fullNodeMap.get(ie.target);
       const line = svgEl("line", {
         x1: a.x, y1: a.y, x2: b.x, y2: b.y,
-        stroke: "#cbd5e1", "stroke-width": "1.4", "stroke-dasharray": "4 3",
+        stroke: graphPathColor, "stroke-width": "1.4", "stroke-dasharray": "4 3",
       });
       gImpl.appendChild(line);
       return line;
@@ -522,8 +588,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Build every sequence's nodes & edges so they can physically glide & merge into full_pos -> min_pos!
     morphItems = [];
+    const seenEdges = new Set();
+    const seenNodes = new Set();
     data.sequences.forEach((seq, sIdx) => {
-      const color = TASK_COLORS[sIdx % TASK_COLORS.length];
+      const color = seq.featured ? proposalHighlightColor : graphPathColor;
 
       // Featured task instructions placed larger directly ABOVE their left-aligned sequence
       if (seq.featured) {
@@ -535,7 +603,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const t = svgEl("text", {
           x: 52, y: seq.y - 16,
           fill: "#111111", "font-size": "15.5", "font-weight": "500",
-          "font-family": "var(--font-sans)",
+          class: "task-quote",
         });
         t.textContent = shortIns;
         seqLabelGroup.appendChild(t);
@@ -557,7 +625,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const p1 = seqNodePts[i + 1];
         const f0 = fullNodeMap.get(ed.source);
         const f1 = fullNodeMap.get(ed.target);
-        const inMin = minEdgeSet.has(`${ed.source}-${ed.target}`);
+        const edgeKey = `${ed.source}-${ed.target}`;
+        const inMin = minEdgeSet.has(edgeKey);
+        const duplicate = seenEdges.has(edgeKey);
+        seenEdges.add(edgeKey);
 
         const line = svgEl("line", {
           x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y,
@@ -578,7 +649,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         morphItems.push({
-          kind: "edge", el: line, inMin, color, featured: seq.featured,
+          kind: "edge", el: line, inMin, color, featured: seq.featured, duplicate,
           p1: [p0.x, p0.y, p1.x, p1.y],
           p2: [f0.x, f0.y, f1.x, f1.y],
           p3: [f0.mx, f0.my, f1.mx, f1.my],
@@ -593,8 +664,13 @@ document.addEventListener("DOMContentLoaded", () => {
           fill: idx === 0 ? "#111111" : color,
         });
         gNodes.appendChild(c);
+        const duplicate = seenNodes.has(pt.node_id);
+        seenNodes.add(pt.node_id);
         morphItems.push({
-          kind: "node", el: c, inMin: fn.in_min, isRoot: pt.node_id === 0,
+          kind: "node", el: c, inMin: fn.in_min, featured: seq.featured, duplicate,
+          proposalRadius: idx === 0 ? 4.5 : seq.featured ? 3.8 : 2.8,
+          mergedRadius: pt.node_id === 0 ? 4.5 : 2.8,
+          color: idx === 0 ? "#111111" : color,
           p1: [pt.x, pt.y],
           p2: [fn.x, fn.y],
           p3: [fn.mx, fn.my],
@@ -643,9 +719,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const endpoint = fullNodeMap.get(sequence.nodes.at(-1).node_id);
       if (!endpoint.in_min || intermediateNodes.has(endpoint.id)) continue;
       const group = svgEl("g", {class: "tps-task-label"});
-      const label = svgEl("text", {fill: idlePathColor, stroke: "white", "stroke-width": 3,
-        "paint-order": "stroke", "font-size": graphLabelSize, "font-weight": 600});
-      label.textContent = name;
+      const label = svgEl("text", {class: "task-quote", fill: idlePathColor, stroke: "white",
+        "stroke-width": 3, "paint-order": "stroke", "font-size": graphLabelSize, "font-weight": 600});
+      label.textContent = `“${name}”`;
       group.append(label);
       pathNames.append(group);
       terminalLabels.set(sequence.name, label);
@@ -668,8 +744,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const key = (p) => (p === 1 ? "p1" : p === 2 ? "p2" : "p3");
     const kA = key(fromPhase);
     const kB = key(toPhase);
+    const proposalPhase = (ease < 0.5 ? fromPhase : toPhase) === 1;
+    const mix = (a, b) => a + (b - a) * ease;
+    const phaseOpacity = (item, phase) => {
+      if (phase === 1) return item.kind === "edge" ? (item.featured ? 0.95 : 0.7) : 1;
+      if (item.duplicate || (phase >= 3 && !item.inMin)) return 0;
+      return item.kind === "edge" ? 0.85 : 1;
+    };
 
     morphItems.forEach((it) => {
+      const color = proposalPhase ? it.color : graphPathColor;
+      it.el.setAttribute(it.kind === "edge" ? "stroke" : "fill", color);
       if (it.kind === "edge") {
         const [ax1, ay1, ax2, ay2] = it[kA];
         const [bx1, by1, bx2, by2] = it[kB];
@@ -678,18 +763,17 @@ document.addEventListener("DOMContentLoaded", () => {
         it.el.setAttribute("x2", (ax2 + (bx2 - ax2) * ease).toFixed(1));
         it.el.setAttribute("y2", (ay2 + (by2 - ay2) * ease).toFixed(1));
 
-        const opA = fromPhase >= 3 && !it.inMin ? 0 : fromPhase === 1 ? (it.featured ? 0.95 : 0.7) : 0.85;
-        const opB = toPhase >= 3 && !it.inMin ? 0 : toPhase === 1 ? (it.featured ? 0.95 : 0.7) : 0.85;
-        it.el.setAttribute("opacity", (opA + (opB - opA) * ease).toFixed(2));
+        const edgeWidth = phase => phase === 1 && it.featured ? 2.2 : 1.5;
+        it.el.setAttribute("stroke-width", mix(edgeWidth(fromPhase), edgeWidth(toPhase)));
       } else {
         const [ax, ay] = it[kA];
         const [bx, by] = it[kB];
-        it.el.setAttribute("cx", (ax + (bx - ax) * ease).toFixed(1));
-        it.el.setAttribute("cy", (ay + (by - ay) * ease).toFixed(1));
-        const opA = fromPhase >= 3 && !it.inMin ? 0 : 1;
-        const opB = toPhase >= 3 && !it.inMin ? 0 : 1;
-        it.el.setAttribute("opacity", (opA + (opB - opA) * ease).toFixed(2));
+        it.el.setAttribute("cx", mix(ax, bx).toFixed(1));
+        it.el.setAttribute("cy", mix(ay, by).toFixed(1));
+        const radius = phase => phase === 1 ? it.proposalRadius : it.mergedRadius;
+        it.el.setAttribute("r", mix(radius(fromPhase), radius(toPhase)));
       }
+      it.el.setAttribute("opacity", mix(phaseOpacity(it, fromPhase), phaseOpacity(it, toPhase)).toFixed(2));
     });
 
     if (seqLabelGroup) {
@@ -728,6 +812,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Pick the nearest free box on either side of the anchor in the 1000 × 460 viewBox.
+  function graphLabelsOverlap(a, b) {
+    return a.x + a.width + 4 > b.x && b.x + b.width + 4 > a.x &&
+      a.y + a.height + 3 > b.y && b.y + b.height + 3 > a.y;
+  }
+
   function placeGraphLabel(ax, ay, width, height, occupied) {
     const clamp = (n, max) => Math.max(4, Math.min(max - 4, n));
     const xs = [ax + 10, ax - width - 10].map(x => clamp(x, 1000 - width));
@@ -735,12 +824,53 @@ document.addEventListener("DOMContentLoaded", () => {
       for (const dy of offset ? [-offset, offset] : [0]) {
         const y = clamp(ay - height / 2 + dy, 460 - height);
         for (const x of xs) {
-          if (occupied.every(b => x + width + 4 <= b.x || b.x + b.width + 4 <= x ||
-              y + height + 3 <= b.y || b.y + b.height + 3 <= y)) return {x, y, width, height};
+          const box = {x, y, width, height};
+          if (!occupied.some(other => graphLabelsOverlap(box, other))) return box;
         }
       }
     }
     return {x: xs[0], y: clamp(ay, 460 - height), width, height};
+  }
+
+  function placeActionLabel(note, bounds, occupied, graphPoints) {
+    const sin = Math.sin(note.tilt);
+    const cos = Math.cos(note.tilt);
+    const width = Math.abs(cos) * bounds.width + Math.abs(sin) * bounds.height;
+    const height = Math.abs(sin) * bounds.width + Math.abs(cos) * bounds.height;
+    const gap = 7 + bounds.height / 2;
+    let best;
+
+    for (const side of [1, -1]) {
+      const preferredX = note.anchorX - side * sin * gap;
+      const preferredY = note.anchorY + side * cos * gap;
+      for (const offset of [0, 8, 16, 24, 36]) {
+        for (const slide of [0, -12, 12, -24, 24, -36, 36]) {
+          const x = Math.max(4, Math.min(996 - width,
+            preferredX - side * sin * offset + cos * slide - width / 2));
+          const y = Math.max(4, Math.min(456 - height,
+            preferredY + side * cos * offset + sin * slide - height / 2));
+          const centerX = x + width / 2;
+          const centerY = y + height / 2;
+          const box = {x, y, width, height};
+          const dx = centerX - preferredX;
+          const dy = centerY - preferredY;
+          const displacement = Math.hypot(dx, dy);
+          const awayFromEdge = Math.abs(-dx * sin + dy * cos);
+          const overlaps = occupied.filter(other => graphLabelsOverlap(box, other)).length;
+          const nearbyMarks = graphPoints.filter(point => {
+            const markX = point.x - centerX;
+            const markY = point.y - centerY;
+            return Math.abs(markX * cos + markY * sin) < bounds.width / 2 + 6 &&
+              Math.abs(-markX * sin + markY * cos) < bounds.height / 2 + 6;
+          }).length;
+          const score = overlaps * 100 + nearbyMarks * 8 + displacement + awayFromEdge;
+          if (!best || score < best.score) {
+            best = {box, centerX, centerY, side, gap, sin, cos, displacement, score};
+          }
+        }
+      }
+    }
+    return best;
   }
 
   function applyLiveSnapshot(snap) {
@@ -788,7 +918,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const verifiedTasks = new Set(tpsData.accepted_task_order.slice(0, snap.accepted_count));
     for (const [name, label] of terminalLabels) {
       const active = snap.active_tasks.includes(name) || snap.l5_tasks.includes(name);
-      label.setAttribute("fill", active || verifiedTasks.has(name) ? "black" : idlePathColor);
+      label.setAttribute("fill", active || verifiedTasks.has(name) ? "#14544b" : idlePathColor);
     }
 
     taskLabels.replaceChildren();
@@ -798,11 +928,18 @@ document.addEventListener("DOMContentLoaded", () => {
     snap.active_edges.forEach(([source, target, instruction], index) => {
       const line = liveEdgeEls.get(`${source}-${target}`);
       if (!line || !instruction) return;
-      const center = (a, b) => (Number(line.getAttribute(a)) + Number(line.getAttribute(b))) / 2;
-      annotations.push({ name: instruction, color: "#92400e",
-        number: index + 1, anchorX: center("x1", "x2"), anchorY: center("y1", "y2") });
+      const x1 = Number(line.getAttribute("x1"));
+      const y1 = Number(line.getAttribute("y1"));
+      const x2 = Number(line.getAttribute("x2"));
+      const y2 = Number(line.getAttribute("y2"));
+      const direction = x2 < x1 ? -1 : 1;
+      const tilt = Math.atan2(direction * (y2 - y1), direction * (x2 - x1));
+      const name = tpsData.short_action_labels?.[instruction] ?? instruction;
+      annotations.push({ name, instruction, tilt, color: "#92400e",
+        number: index + 1, anchorX: (x1 + x2) / 2, anchorY: (y1 + y2) / 2 });
       const entry = document.createElement("li");
-      entry.textContent = instruction;
+      entry.textContent = name;
+      if (name !== instruction) entry.title = instruction;
       mobileActions.append(entry);
     });
     annotations.sort((a, b) => a.anchorY - b.anchorY);
@@ -817,9 +954,19 @@ document.addEventListener("DOMContentLoaded", () => {
       note.lines = lines;
     }
     const occupied = pathLabelBounds.slice();
+    const graphPoints = Array.from(liveEdgeEls.values()).flatMap(line => {
+      const x1 = Number(line.getAttribute("x1"));
+      const y1 = Number(line.getAttribute("y1"));
+      const x2 = Number(line.getAttribute("x2"));
+      const y2 = Number(line.getAttribute("y2"));
+      return [0, 0.25, 0.5, 0.75, 1].map(t => ({
+        x: x1 + (x2 - x1) * t,
+        y: y1 + (y2 - y1) * t,
+      }));
+    });
     for (const note of annotations) {
       const { anchorX, anchorY, color } = note;
-      const label = svgEl("text", { fill: "black", stroke: "white", "stroke-width": 3,
+      const label = svgEl("text", { fill: color, stroke: "white", "stroke-width": 3,
         "paint-order": "stroke", "font-size": graphLabelSize, "font-weight": 600 });
       for (const [i, text] of note.lines.entries()) {
         const row = svgEl("tspan", { x: 0, y: i * (graphLabelSize + 3) });
@@ -827,15 +974,26 @@ document.addEventListener("DOMContentLoaded", () => {
         label.append(row);
       }
       const group = svgEl("g", {class: "tps-action-label"});
+      if (note.name !== note.instruction) {
+        const title = svgEl("title");
+        title.textContent = note.instruction;
+        group.append(title);
+      }
       group.append(label);
       taskLabels.append(group);
       const bounds = label.getBBox();
-      const box = placeGraphLabel(anchorX, anchorY, bounds.width, bounds.height, occupied);
+      const {box, centerX, centerY, side, gap, sin, cos, displacement} =
+        placeActionLabel(note, bounds, occupied, graphPoints);
       occupied.push(box);
-      label.setAttribute("transform", `translate(${box.x} ${box.y - bounds.y})`);
-      group.prepend(svgEl("line", {x1: anchorX, y1: anchorY,
-        x2: Math.max(box.x, Math.min(box.x + box.width, anchorX)), y2: box.y + box.height / 2,
-        stroke: color, "stroke-width": 2}));
+      const degrees = note.tilt * 180 / Math.PI;
+      label.setAttribute("transform",
+        `translate(${centerX} ${centerY}) rotate(${degrees}) ` +
+        `translate(${-bounds.x - bounds.width / 2} ${-bounds.y - bounds.height / 2})`);
+      if (displacement > 52) {
+        group.prepend(svgEl("line", {x1: anchorX, y1: anchorY,
+          x2: centerX + side * sin * gap, y2: centerY - side * cos * gap,
+          stroke: color, "stroke-width": 1}));
+      }
       const pin = svgEl("g", {class: "tps-action-pin", transform: `translate(${anchorX} ${anchorY})`});
       const number = svgEl("text", {y: 7, fill: "white", "text-anchor": "middle", "font-size": 21});
       number.textContent = note.number;
@@ -918,7 +1076,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (tpsPhaseTimer) { clearTimeout(tpsPhaseTimer); tpsPhaseTimer = null; }
     if (tpsLiveTimer) { clearTimeout(tpsLiveTimer); tpsLiveTimer = null; }
     if (tpsAnimRaf) { cancelAnimationFrame(tpsAnimRaf); tpsAnimRaf = null; }
-    fetch(`assets/method/${sceneKey}_task_graph.json?v=verified-paths`)
+    fetch(`assets/method/${sceneKey}_task_graph.json?v=short-actions`)
       .then((r) => r.json())
       .then((data) => {
         tpsData = data;
@@ -1070,10 +1228,17 @@ document.addEventListener("DOMContentLoaded", () => {
   function setSpPhase(phase, autoAdvance = false) {
     if (!spStage) return;
     clearSpTimers();
+    const feedbackTransition = phase === 8 && spStage.dataset.phase === "7"
+      && window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+    spStage.classList.toggle("is-feedback-transition", feedbackTransition);
     spStage.dataset.phase = String(phase);
     spBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.spPhase) === phase));
 
-    if (phase !== 7 && spExecVideo) unwatchVideo(spExecVideo);
+    if (spExecVideo) {
+      spExecVideo.onended = null;
+      spExecVideo.onerror = null;
+      if (phase !== 7) unwatchVideo(spExecVideo);
+    }
     if (phase < 7 && spExecVideo) {
       spExecVideo.pause();
       spExecVideo.currentTime = 0;
@@ -1105,14 +1270,18 @@ document.addEventListener("DOMContentLoaded", () => {
       showCodeLines(spLines.length);
       drawSpArrows(0);
       resetTrajOverlay();
-      if (spExecVideo) {
+      if (spExecVideo && phase === 7) {
         spExecVideo.pause();
         spExecVideo.currentTime = 0;
       }
       // Draw real EEF trajectory phases (Approach -> Pull -> Retract) in Planned Trajectory, then play Execution
       const stepMs = 520;
       if (phase === 8) {
-        drawSpArrows(8);
+        if (feedbackTransition) {
+          spTimers.push(setTimeout(() => drawSpArrows(8), 350));
+        } else {
+          drawSpArrows(8);
+        }
         return;
       }
       spTrajPaths.forEach((p, idx) => {
@@ -1127,8 +1296,29 @@ document.addEventListener("DOMContentLoaded", () => {
           }, 220 + idx * stepMs)
         );
       });
+      const executionRate = 1.5;
+      if (autoAdvance) {
+        const finishExecution = () => setSpPhase(8);
+        const trajectoryMs = 220 + spTrajPaths.length * stepMs;
+        let finishTimer;
+        const scheduleFinish = (delay) => {
+          clearTimeout(finishTimer);
+          finishTimer = setTimeout(finishExecution, delay);
+          spTimers.push(finishTimer);
+        };
+
+        if (spExecVideo && !spExecVideo.error) {
+          // The viewport player can suspend or skip playback without emitting "ended".
+          const duration = Number.isFinite(spExecVideo.duration) ? spExecVideo.duration : 14.7;
+          scheduleFinish(Math.max(trajectoryMs, duration * 1000 / executionRate + 3000));
+          spExecVideo.onended = finishExecution;
+          spExecVideo.onerror = () => scheduleFinish(trajectoryMs);
+        } else {
+          scheduleFinish(trajectoryMs);
+        }
+      }
       if (spExecVideo) {
-        spExecVideo.playbackRate = 1.5;
+        spExecVideo.playbackRate = executionRate;
         watchVideo(spExecVideo);
       }
     }
@@ -1189,7 +1379,6 @@ document.addEventListener("DOMContentLoaded", () => {
             { d: "M 78 50.6 C 89 41, 82 22, 52 8.0", color: "#6d5b97", label: "Retract", dot: [78, 50.6], endDot: [52, 8.0] },
           ],
           execVideo: "assets/method/skill_policy/open_drawer_exec_cam1.mp4",
-          execCap: "Reconstructed workstation · Approach, pull & automatic return",
         },
         { id: "close_sliding_drawer", ready: false },
         { id: "grasp_with_vertical_lift", ready: false },
@@ -1205,7 +1394,7 @@ document.addEventListener("DOMContentLoaded", () => {
           title: "Hanging Headphones on Rail",
           ready: true,
           slots: [
-            { k: "1. When to use", v: "Hanging a held open arch (e.g., headphones) onto a horizontal stand rail." },
+            { k: "1. Application condition", v: "Hanging a held open arch (e.g., headphones) onto a horizontal stand rail." },
             { k: "2. Perception cues", v: "Use <code>thin_band=True</code> at the crown center while boxing the full arch; box the straight, robot-nearest rail segment." },
             { k: "3. Active perception", v: "If the gripper occludes the rail segment, invoke <code>view_localized_target</code> to shift viewpoint while maintaining the grasp." },
             { k: "4. Verification", v: "Inspect the entire arch and rail after release; capture a fresh view if contact is occluded before declaring success." },
@@ -1233,7 +1422,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const libTrajSvg = document.getElementById("lib-traj-svg");
   const libTrajLegend = document.getElementById("lib-traj-legend");
   const libExecVideo = document.getElementById("lib-exec-video");
-  const libExecCap = document.getElementById("lib-exec-cap");
 
   const libExpPills = document.getElementById("lib-exp-pills");
   const libExpContent = document.getElementById("lib-exp-content");
@@ -1337,7 +1525,6 @@ document.addEventListener("DOMContentLoaded", () => {
       libExecVideo.currentTime = 0;
       watchVideo(libExecVideo);
     }
-    libExecCap.textContent = skill.execCap || "";
   }
 
   function renderLibExp(exp) {
@@ -1438,7 +1625,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
   if (libSkillPills) {
-    fetch("assets/method/library_data.json?v=experience-categories")
+    fetch("assets/method/library_data.json?v=application-condition")
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (json && typeof json === "object") {

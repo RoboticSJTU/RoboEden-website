@@ -6,8 +6,8 @@
   <title>RoboEden</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=blender-multiview" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Kalam&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=performance-scope" />
 </head>
 <body>
   <header class="nav">
@@ -16,7 +16,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#top">Overview</a>
         <div class="nav-dropdown">
-          <a href="#demos" class="nav-drop-trigger">Long-horizon tasks <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <a href="#demos" class="nav-drop-trigger">Evaluation Tasks <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-drop-panel">
             <div class="nav-drop-menu">
               <a href="#demos" data-nav-demo="ws001"><span class="nav-sub-num">1.</span>Workstation Desk</a>
@@ -106,10 +106,55 @@
               <div class="hg-img-card">
                 <video src="assets/hero/ws001-watch-once.mp4" poster="assets/hero/img_00.jpg" aria-label="Recorded wrist-camera tour of the workstation"
                        muted loop playsinline controls preload="auto"
-                       style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:contain;border-radius:11px;background:#272321">
+                       style="display:block;width:100%;aspect-ratio:16 / 9;object-fit:contain;border-radius:11px;background:#272321">
                   <a href="assets/hero/ws001-watch-once.mp4">Play video</a>
                 </video>
                 <span class="hg-img-cap">Scene video</span>
+              </div>
+              <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
+              <div class="hg-rigid-preview">
+                <div class="rigid-grid">
+                <div class="rigid-item">
+                  <img class="rigid-col" src="assets/method/recon_ws001/rigid_monitor_col.png" alt="" />
+                  <img class="rigid-vis" src="assets/method/recon_ws001/rigid_monitor_vis.png" alt="Monitor" />
+                </div>
+                <div class="rigid-item">
+                  <img class="rigid-col" src="assets/method/recon_ws001/rigid_headphone_stand_col.png" alt="" />
+                  <img class="rigid-vis" src="assets/method/recon_ws001/rigid_headphone_stand_vis.png" alt="Headphone stand" />
+                </div>
+                <div class="rigid-item">
+                  <img class="rigid-col" src="assets/method/recon_ws001/rigid_headphones_col.png" alt="" />
+                  <img class="rigid-vis" src="assets/method/recon_ws001/rigid_headphones_vis.png" alt="Headphones" />
+                </div>
+                <div class="rigid-item">
+                  <img class="rigid-col" src="assets/method/recon_ws001/rigid_keyboard_col.png" alt="" />
+                  <img class="rigid-vis" src="assets/method/recon_ws001/rigid_keyboard_vis.png" alt="Keyboard" />
+                </div>
+                <div class="rigid-item">
+                  <img class="rigid-col" src="assets/method/recon_ws001/rigid_mouse_col.png" alt="" />
+                  <img class="rigid-vis" src="assets/method/recon_ws001/rigid_mouse_vis.png" alt="Mouse" />
+                </div>
+                <div class="rigid-item">
+                  <img class="rigid-col" src="assets/method/recon_ws001/rigid_mug_col.png" alt="" />
+                  <img class="rigid-vis" src="assets/method/recon_ws001/rigid_mug_vis.png" alt="Mug" />
+                </div>
+                <div class="rigid-item">
+                  <img class="rigid-col" src="assets/method/recon_ws001/rigid_blue_tape_col.png" alt="" />
+                  <img class="rigid-vis" src="assets/method/recon_ws001/rigid_blue_tape_vis.png" alt="Blue tape" />
+                </div>
+                <div class="rigid-item">
+                  <img class="rigid-col" src="assets/method/recon_ws001/rigid_orange_tape_col.png" alt="" />
+                  <img class="rigid-vis" src="assets/method/recon_ws001/rigid_orange_tape_vis.png" alt="Orange tape" />
+                </div>
+                <div class="rigid-item">
+                  <img class="rigid-col" src="assets/method/recon_ws001/rigid_black_tape_col.png" alt="" />
+                  <img class="rigid-vis" src="assets/method/recon_ws001/rigid_black_tape_vis.png" alt="Black tape" />
+                </div>
+                <div class="rigid-item">
+                  <img class="rigid-col" src="assets/method/recon_ws001/rigid_eraser_col.png" alt="" />
+                  <img class="rigid-vis" src="assets/method/recon_ws001/rigid_eraser_vis.png" alt="Eraser" />
+                </div>
+                </div>
               </div>
               <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
               <div class="hg-img-card hg-img-twin">
@@ -190,7 +235,7 @@
               <!-- After Minimization -->
               <div class="hg-card hg-graph-card">
                 <div class="hg-card-head">
-                  <span class="hg-card-title hg-title-geo">Minimal graph</span>
+                  <span class="hg-card-title hg-title-geo">Minimal multi-task graph</span>
                   <span class="hg-card-meta">(maximum edge sharing)</span>
                 </div>
                 <svg class="hg-graph-svg" viewBox="0 0 240 122" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -233,6 +278,41 @@
                   <text x="219" y="105" fill="#525252" font-size="9.5" font-family="Inter, sans-serif">G&#8345;</text>
                 </svg>
               </div>
+              <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
+
+              <div class="hg-card hg-graph-card">
+                <div class="hg-card-head">
+                  <span class="hg-card-title">Self-tasked practice</span>
+                </div>
+                <svg class="hg-graph-svg hg-practice-graph" viewBox="0 0 240 122" fill="none" role="img" aria-label="Two rounds of practice verify the four task paths while reusing their shared edges.">
+                  <line class="hg-practice-edge" style="--practice-delay: 0ms" x1="22" y1="60" x2="78" y2="46" stroke-width="2.2" stroke-linecap="round"/>
+                  <line class="hg-practice-edge" style="--practice-delay: 520ms" x1="78" y1="46" x2="146" y2="18" stroke-width="1.7" stroke-linecap="round"/>
+                  <line class="hg-practice-edge" style="--practice-delay: 1040ms" x1="146" y1="18" x2="206" y2="18" stroke-width="1.7" stroke-linecap="round"/>
+                  <line class="hg-practice-edge" style="--practice-delay: 1680ms" x1="78" y1="46" x2="146" y2="46" stroke-width="1.7" stroke-linecap="round"/>
+                  <line class="hg-practice-edge" style="--practice-delay: 2200ms" x1="146" y1="46" x2="206" y2="46" stroke-width="1.7" stroke-linecap="round"/>
+                  <line class="hg-practice-edge" style="--practice-delay: 0ms" x1="22" y1="60" x2="78" y2="74" stroke-width="2.2" stroke-linecap="round"/>
+                  <line class="hg-practice-edge" style="--practice-delay: 520ms" x1="78" y1="74" x2="146" y2="74" stroke-width="1.7" stroke-linecap="round"/>
+                  <line class="hg-practice-edge" style="--practice-delay: 1040ms" x1="146" y1="74" x2="206" y2="74" stroke-width="1.7" stroke-linecap="round"/>
+                  <line class="hg-practice-edge" style="--practice-delay: 1680ms" x1="78" y1="74" x2="146" y2="102" stroke-width="1.7" stroke-linecap="round"/>
+                  <line class="hg-practice-edge" style="--practice-delay: 2200ms" x1="146" y1="102" x2="206" y2="102" stroke-width="1.7" stroke-linecap="round"/>
+                  <circle cx="22" cy="60" r="4.5" fill="#111111"/>
+                  <circle class="hg-practice-node" style="--practice-delay: 0ms" cx="78" cy="46" r="4.2"/>
+                  <circle class="hg-practice-node" style="--practice-delay: 0ms" cx="78" cy="74" r="4.2"/>
+                  <circle class="hg-practice-node" style="--practice-delay: 520ms" cx="146" cy="18" r="3.6"/>
+                  <circle class="hg-practice-node" style="--practice-delay: 1680ms" cx="146" cy="46" r="3.6"/>
+                  <circle class="hg-practice-node" style="--practice-delay: 520ms" cx="146" cy="74" r="3.6"/>
+                  <circle class="hg-practice-node" style="--practice-delay: 1680ms" cx="146" cy="102" r="3.6"/>
+                  <circle class="hg-practice-node" style="--practice-delay: 1040ms" cx="206" cy="18" r="4.3"/>
+                  <circle class="hg-practice-node" style="--practice-delay: 2200ms" cx="206" cy="46" r="4.3"/>
+                  <circle class="hg-practice-node" style="--practice-delay: 1040ms" cx="206" cy="74" r="4.3"/>
+                  <circle class="hg-practice-node" style="--practice-delay: 2200ms" cx="206" cy="102" r="4.3"/>
+                  <text x="22" y="78" text-anchor="middle" fill="#64748B" font-size="9.5" font-family="Inter, sans-serif">s&#8320;</text>
+                  <text x="219" y="21" fill="#525252" font-size="9.5" font-family="Inter, sans-serif">G&#8321;</text>
+                  <text x="219" y="49" fill="#525252" font-size="9.5" font-family="Inter, sans-serif">G&#8322;</text>
+                  <text x="219" y="77" fill="#525252" font-size="9.5" font-family="Inter, sans-serif">G&#8323;</text>
+                  <text x="219" y="105" fill="#525252" font-size="9.5" font-family="Inter, sans-serif">G&#8345;</text>
+                </svg>
+              </div>
             </div>
           </div>
 
@@ -242,21 +322,91 @@
           <div class="hg-col hg-col-3">
             <div class="hg-head">
               <span class="hg-step">3.</span>
-              <h2 class="hg-title">Self Practice</h2>
+              <h2 class="hg-title">Skill Learning</h2>
             </div>
 
             <div class="hg-visual hg-v3" id="overview-self-practice">
               <div class="hg-group-box">
                 <div class="hg-card">
                   <div class="hg-card-head"><span class="hg-card-title hg-title-vlm">Multi-agent coding team</span></div>
-                  <img class="hg-practice-figure" src="assets/hero/self-practice.svg?v=team-only" width="320" height="175" alt="Team Lead coordinates the System Developer, Task Planner Developer, Skill Development Team, and Evidence Reviewer." />
+                  <svg class="hg-practice-figure" viewBox="0 0 320 189" width="320" height="189" role="img" aria-labelledby="practice-team-title">
+                    <title id="practice-team-title">Team Lead communicates in both directions with the System Developer, Task Planner Developer, Skill Developers, and Evidence Reviewer.</title>
+                    <defs>
+                      <symbol id="practice-gpt-logo" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" />
+                      </symbol>
+                      <rect id="practice-agent-frame" width="142" height="42" rx="9" />
+                      <path id="practice-arrow-tip" d="M -5 -4 L 0 0 L -5 4" />
+                    </defs>
+                    <g class="hg-agent-links" aria-hidden="true">
+                      <g style="--agent-delay: 220ms">
+                        <path class="hg-agent-link" pathLength="1" d="M 143 48 C 143 61, 82 51, 82 68" />
+                        <use class="hg-agent-tip" href="#practice-arrow-tip" transform="translate(143 48) rotate(-90)" />
+                        <use class="hg-agent-tip" href="#practice-arrow-tip" transform="translate(82 68) rotate(90)" />
+                      </g>
+                      <g style="--agent-delay: 360ms">
+                        <path class="hg-agent-link" pathLength="1" d="M 177 48 C 177 61, 238 51, 238 68" />
+                        <use class="hg-agent-tip" href="#practice-arrow-tip" transform="translate(177 48) rotate(-90)" />
+                        <use class="hg-agent-tip" href="#practice-arrow-tip" transform="translate(238 68) rotate(90)" />
+                      </g>
+                      <g style="--agent-delay: 500ms">
+                        <path class="hg-agent-link" pathLength="1" d="M 156 48 C 156 74, 156 99, 156 117 Q 156 127, 145 127 H 96 Q 82 127, 82 139" />
+                        <use class="hg-agent-tip" href="#practice-arrow-tip" transform="translate(156 48) rotate(-90)" />
+                        <use class="hg-agent-tip" href="#practice-arrow-tip" transform="translate(82 139) rotate(90)" />
+                      </g>
+                      <g style="--agent-delay: 640ms">
+                        <path class="hg-agent-link" pathLength="1" d="M 164 48 C 164 74, 164 99, 164 117 Q 164 127, 175 127 H 224 Q 238 127, 238 139" />
+                        <use class="hg-agent-tip" href="#practice-arrow-tip" transform="translate(164 48) rotate(-90)" />
+                        <use class="hg-agent-tip" href="#practice-arrow-tip" transform="translate(238 139) rotate(90)" />
+                      </g>
+                    </g>
+                    <g transform="translate(89 4)">
+                      <g class="hg-agent hg-agent-lead" style="--agent-delay: 0ms">
+                        <use class="hg-agent-frame" href="#practice-agent-frame" />
+                        <circle class="hg-agent-badge" cx="20" cy="21" r="12" />
+                        <use class="hg-agent-logo" href="#practice-gpt-logo" x="12" y="13" width="16" height="16" />
+                        <text x="88" text-anchor="middle" y="21" dominant-baseline="central">Team Lead</text>
+                      </g>
+                    </g>
+                    <g transform="translate(11 72)">
+                      <g class="hg-agent" style="--agent-delay: 470ms">
+                        <use class="hg-agent-frame" href="#practice-agent-frame" />
+                        <circle class="hg-agent-badge" cx="20" cy="21" r="12" />
+                        <use class="hg-agent-logo" href="#practice-gpt-logo" x="12" y="13" width="16" height="16" />
+                        <text x="88" text-anchor="middle" y="17"><tspan x="88">System</tspan><tspan x="88" dy="15">Developer</tspan></text>
+                      </g>
+                    </g>
+                    <g transform="translate(167 72)">
+                      <g class="hg-agent" style="--agent-delay: 610ms">
+                        <use class="hg-agent-frame" href="#practice-agent-frame" />
+                        <circle class="hg-agent-badge" cx="20" cy="21" r="12" />
+                        <use class="hg-agent-logo" href="#practice-gpt-logo" x="12" y="13" width="16" height="16" />
+                        <text x="88" text-anchor="middle" y="17"><tspan x="88">Task Planner</tspan><tspan x="88" dy="15">Developer</tspan></text>
+                      </g>
+                    </g>
+                    <g transform="translate(11 143)">
+                      <g class="hg-agent" style="--agent-delay: 750ms">
+                        <use class="hg-agent-frame" href="#practice-agent-frame" />
+                        <circle class="hg-agent-badge" cx="20" cy="21" r="12" />
+                        <use class="hg-agent-logo" href="#practice-gpt-logo" x="12" y="13" width="16" height="16" />
+                        <text x="88" text-anchor="middle" y="21" dominant-baseline="central">Skill Developers</text>
+                      </g>
+                    </g>
+                    <g transform="translate(167 143)">
+                      <g class="hg-agent" style="--agent-delay: 890ms">
+                        <use class="hg-agent-frame" href="#practice-agent-frame" />
+                        <circle class="hg-agent-badge" cx="20" cy="21" r="12" />
+                        <use class="hg-agent-logo" href="#practice-gpt-logo" x="12" y="13" width="16" height="16" />
+                        <text x="88" text-anchor="middle" y="17"><tspan x="88">Evidence</tspan><tspan x="88" dy="15">Reviewer</tspan></text>
+                      </g>
+                    </g>
+                  </svg>
                 </div>
                 <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
                 <div class="hg-card">
                   <div class="hg-card-head"><span class="hg-card-title hg-title-geo" id="overview-skill-policy">Skill policy</span></div>
-                  <pre class="hg-code hg-policy-code" tabindex="0" role="region" aria-labelledby="overview-skill-policy"><code><span class="kw">def</span> open_sliding_drawer(
-    handle, front, top
-):
+                  <div class="hg-policy-layout">
+                    <pre class="hg-code hg-policy-code" tabindex="0" role="region" aria-labelledby="overview-skill-policy"><code><span class="kw">def</span> open_sliding_drawer(handle, front, top):
     view = <span class="hl-logic">select_view</span>(handle, front)
     panel = <span class="hl-geo">fit_panel_normal</span>(front)
     knob = <span class="hl-geo">isolate_handle</span>(handle, panel)
@@ -280,6 +430,17 @@
             app, pull, retract
         )
         <span class="kw">return</span> robot.execute(traj)</code></pre>
+                    <div class="hg-policy-tools">
+                      <figure class="hg-policy-tool hg-policy-tool-geometry">
+                        <img src="assets/method/skill_policy/03_grasp_pose_sampling.svg" alt="Grasp candidates sampled around the drawer handle" />
+                        <figcaption>Geometric analysis</figcaption>
+                      </figure>
+                      <figure class="hg-policy-tool hg-policy-tool-motion">
+                        <img src="assets/method/skill_policy/07_unconstrained_robot_motion.svg" alt="Robot arm poses along an unconstrained trajectory" />
+                        <figcaption>Motion planning</figcaption>
+                      </figure>
+                    </div>
+                  </div>
                 </div>
               </div>
               <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
@@ -291,7 +452,7 @@
                   </div>
                   <div class="hg-out-item">
                     <strong>Experience</strong>
-                    <span>Trial lessons</span>
+                    <span>Lessons &amp; hints</span>
                   </div>
                 </div>
               </div>
@@ -308,19 +469,27 @@
             </div>
 
             <div class="hg-visual hg-v4">
-              <div class="hg-prompt"><strong>Unseen tasks</strong><br><span style="white-space: nowrap">e.g., “Tidy up the desk”</span></div>
+              <div class="hg-prompt"><strong>Unseen tasks</strong><br><span style="white-space: nowrap">e.g., <span class="task-quote">“Tidy up the desk”</span></span></div>
               <div class="hg-img-card">
                 <img src="assets/hero/img_12.jpg" alt="Unseen cluttered desk variant before execution" />
-                <span class="hg-img-cap">Varied scene visual, layout, geometry</span>
+                <span class="hg-img-cap">Varied scene visual, geometry, layout</span>
               </div>
-              <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
+              <div class="hg-deploy-flow">
+                <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
+                <div class="hg-deploy-pair" role="group" aria-label="Task planning and skill library exchange information">
+                  <div class="hg-out-item"><strong>Task planning</strong></div>
+                  <span class="hg-deploy-exchange" aria-hidden="true">&harr;</span>
+                  <div class="hg-out-item"><strong>Skill library</strong></div>
+                </div>
+                <div class="hg-down-arrow" aria-hidden="true">&darr;</div>
+              </div>
               <div class="hg-img-card">
                 <video src="assets/hero/ws001-after.mp4" poster="assets/hero/img_18.jpg" aria-label="After: the workstation robot tidies the desk, from start to finish"
                        muted loop playsinline controls preload="auto"
                        style="display:block;width:100%;aspect-ratio:16 / 10.5;object-fit:contain;border-radius:11px;background:#272321">
                   <a href="assets/hero/ws001-after.mp4">Play video</a>
                 </video>
-                <span class="hg-img-cap hg-cap-done">18-step plan + skill execution</span>
+                <span class="hg-img-cap hg-cap-done">18-step plan + skill reuse</span>
               </div>
             </div>
           </div>
@@ -333,7 +502,7 @@
           <div class="metric">
             <div class="metric-num">98.6%</div>
             <div class="metric-name">Success on all unseen tasks&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better" title="Higher is better">&uarr;</span></div>
-            <div class="metric-note">up to 24 actions</div>
+            <div class="metric-note">Long-horizon tasks, up to 24 actions</div>
           </div>
           <div class="metric">
             <div class="metric-num">96.6%</div>
@@ -352,42 +521,50 @@
     <section id="demos" class="section demos-section">
       <div class="stage-wrap">
         <div class="section-head">
-          <h2 class="section-title">Planning and execution on unseen long-horizon tasks</h2>
+          <h2 class="section-title">Planning and execution on <strong>unseen</strong> long-horizon tasks</h2>
         </div>
 
-        <!-- 4 Clean Scene Tabs -->
-        <div class="demo-controls">
-          <p class="demo-scenes-label" id="demo-scenes-label">Scenes</p>
-          <div class="scene-tabs" role="tablist" aria-labelledby="demo-scenes-label">
-            <button type="button" class="scene-tab active" data-scene="ws001" role="tab" aria-selected="true">Workstation Desk</button>
-            <button type="button" class="scene-tab" data-scene="cd001" role="tab" aria-selected="false">Cabinet &amp; Drawers</button>
-            <button type="button" class="scene-tab" data-scene="ts001" role="tab" aria-selected="false">Cluttered Tabletop</button>
-            <button type="button" class="scene-tab" data-scene="dw001" role="tab" aria-selected="false">Kitchen Counter</button>
-          </div>
-        </div>
-
-        <div class="demo-task-controls">
-          <span class="demo-scenes-label" id="demo-tasks-label">Examples of Unseen Tasks</span>
-          <div id="demo-task-picker" role="group" aria-labelledby="demo-tasks-label"></div>
-        </div>
-
-        <div class="demo-featured">
-          <div class="video-frame video-frame-composite" id="demo-video-stage">
-            <video id="demo-video" muted controls playsinline preload="none" src="assets/demos/ws001_demo.mp4?take=a1f6e82c"></video>
-          </div>
-
-          <div class="demo-meta-bar">
-            <div class="demo-prompt" id="featured-prompt">
-              Task: &ldquo;Clear the front of the desk&mdash;hang the headphones on the stand, drop the tape rolls and eraser into the mug, tuck the mouse inside the drawer, and straighten the keyboard by the monitor.&rdquo;
-            </div>
-            <div class="speed-group" aria-label="Playback speed">
-              <button type="button" class="speed-btn active" data-speed="1">1&times;</button>
-              <button type="button" class="speed-btn" data-speed="2">2&times;</button>
+        <div class="demo-scene-panel">
+          <div class="demo-controls">
+            <p class="demo-scenes-label" id="demo-scenes-label">Scenes</p>
+            <div class="scene-tabs" role="tablist" aria-labelledby="demo-scenes-label">
+              <button type="button" class="scene-tab active" data-scene="ws001" role="tab" aria-selected="true">Workstation Desk</button>
+              <button type="button" class="scene-tab" data-scene="cd001" role="tab" aria-selected="false">Cabinet &amp; Drawers</button>
+              <button type="button" class="scene-tab" data-scene="ts001" role="tab" aria-selected="false">Cluttered Tabletop</button>
+              <button type="button" class="scene-tab" data-scene="dw001" role="tab" aria-selected="false">Kitchen Counter</button>
             </div>
           </div>
 
-          <!-- Clickable Executed-Action Timeline -->
-          <div class="skill-strip" id="demo-timeline" aria-label="Executed actions timeline"></div>
+          <div class="demo-task-controls">
+            <span class="demo-scenes-label" id="demo-tasks-label">Example tasks</span>
+            <div id="demo-task-picker" role="group" aria-labelledby="demo-tasks-label"></div>
+          </div>
+
+          <div class="demo-featured">
+            <div class="video-frame video-frame-composite" id="demo-video-stage">
+              <video id="demo-video" muted controls playsinline preload="none" src="assets/demos/ws001_demo.mp4?take=a1f6e82c"></video>
+            </div>
+
+            <div class="demo-meta-bar">
+              <div class="demo-prompt">
+                <span class="demo-scenes-label">Instruction:</span> <span class="task-quote" id="featured-prompt">&ldquo;Clear the front of the desk&mdash;hang the headphones on the stand, drop the tape rolls and eraser into the mug, tuck the mouse inside the drawer, and straighten the keyboard by the monitor.&rdquo;</span>
+              </div>
+              <div class="speed-group" aria-label="Playback speed">
+                <button type="button" class="speed-btn active" data-speed="1">1&times;</button>
+                <button type="button" class="speed-btn" data-speed="2">2&times;</button>
+                <button type="button" class="speed-btn" data-speed="4">4&times;</button>
+              </div>
+            </div>
+
+            <!-- Clickable Executed-Action Timeline -->
+            <div class="demo-plan">
+              <p>
+                <span class="demo-scenes-label" id="demo-plan-label">Planned actions</span>
+                <span class="demo-plan-note" id="demo-plan-note">Each action reuses a learned skill. The video shows real-time execution of the chained skills.</span>
+              </p>
+              <div class="skill-strip" id="demo-timeline" role="group" aria-labelledby="demo-plan-label" aria-describedby="demo-plan-note"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -508,7 +685,7 @@
             <div class="recon-steps" role="tablist" aria-label="Reconstruction animation phase">
               <button type="button" class="recon-step-btn active" data-phase="1">1. Observe</button>
               <button type="button" class="recon-step-btn" data-phase="2">2. Visual meshes</button>
-              <button type="button" class="recon-step-btn" data-phase="3">3. Collider &amp; Articulation</button>
+              <button type="button" class="recon-step-btn" data-phase="3">3. Colliders &amp; Articulation</button>
               <button type="button" class="recon-step-btn" data-phase="4">4. Assemble Scene</button>
             </div>
             <button type="button" class="recon-replay-btn" id="recon-replay">Replay</button>
@@ -534,9 +711,9 @@
             <div class="tps-stage-top">
               <div class="tps-status-text" id="tps-status">16 proposed tasks &middot; 84 action edges</div>
               <div class="tps-legend" id="tps-legend">
-                <span class="leg-item"><i class="leg-dot leg-done"></i>Verified task</span>
                 <span class="leg-item"><i class="leg-dot leg-active"></i>Skill learning on selected edge</span>
-                <span class="leg-item"><i class="leg-dot leg-l5"></i>Verifying task</span>
+                <span class="leg-item"><i class="leg-dot leg-done"></i>Verified edge</span>
+                <span class="leg-item"><i class="leg-dot leg-l5"></i>Verified task</span>
               </div>
             </div>
 
@@ -558,10 +735,10 @@
 
           <div class="recon-controls">
             <div class="recon-steps" role="tablist" aria-label="Task graph animation phase">
-              <button type="button" class="tps-step-btn active" data-tps-phase="1">1. Propose tasks</button>
+              <button type="button" class="tps-step-btn active" data-tps-phase="1">1. Propose long-horizon tasks</button>
               <button type="button" class="tps-step-btn" data-tps-phase="2">2. Multi-task graph</button>
-              <button type="button" class="tps-step-btn" data-tps-phase="3">3. Minimal graph</button>
-              <button type="button" class="tps-step-btn" data-tps-phase="4">4. Self practice in parallel</button>
+              <button type="button" class="tps-step-btn" data-tps-phase="3">3. Minimal multi-task graph</button>
+              <button type="button" class="tps-step-btn" data-tps-phase="4">4. Progressive self-practice (batched)</button>
             </div>
             <div class="recon-right-controls">
               <div class="speed-group" aria-label="Development replay speed">
@@ -578,7 +755,7 @@
         <div class="method-block method-block-spaced" id="method-policy">
           <div class="method-subhead">
             <span class="method-num">3.</span>
-            <h3 class="method-subtitle">Learn reusable skills</h3>
+            <h3 class="method-subtitle">Learn reusable skills via self-practice</h3>
           </div>
 
           <div class="sp-stage" id="sp-stage" data-phase="1">
@@ -596,8 +773,8 @@
               <!-- Left column: task inputs and execution results -->
               <div class="sp-col sp-col-input">
                 <div class="sp-card sp-task-card">
-                  <div class="sp-task-label">Task to practice:</div>
-                  <div class="sp-task-quote">&ldquo;Tidy the desk.&rdquo;</div>
+                  <div class="sp-task-label">Current task to practice:</div>
+                  <div class="sp-task-quote task-quote">&ldquo;Tidy up the desk.&rdquo;</div>
                   <div class="sp-task-label">Plan</div>
                   <ol class="sp-seq-list">
                     <li class="active"><span>1.</span>Open drawer</li>
@@ -857,7 +1034,7 @@
                   <div class="lib-media-frame">
                     <video id="lib-exec-video" poster="assets/method/library/ws001/open_sliding_drawer_f0.png" src="assets/method/library/ws001/open_sliding_drawer.mp4" muted playsinline controls preload="none"></video>
                   </div>
-                  <div class="lib-exec-cap" id="lib-exec-cap"></div>
+                  <p class="lib-exec-note">Verification in the digital replica,<br>or evaluation in the target scene</p>
                 </div>
               </div>
               <div class="lib-stub hidden" id="lib-skill-stub"></div>
@@ -865,7 +1042,7 @@
 
             <!-- Part B: Experience Library -->
             <div class="lib-panel lib-panel-exp">
-              <p class="lib-description"><span class="lib-panel-title">Experience Library:</span> Records lessons from practice to guide future skill learning and online planning.</p>
+              <p class="lib-description"><span class="lib-panel-title">Experience Library:</span><br>Lessons learned during practice that can guide future skill learning and online planning.</p>
               <div class="lib-pills" id="lib-exp-pills" role="tablist" aria-label="Experience selector"></div>
               <div class="lib-exp-grid" id="lib-exp-content"></div>
               <div class="lib-stub hidden" id="lib-exp-stub"></div>
@@ -880,6 +1057,7 @@
       <div class="stage-wrap">
         <div class="section-head">
           <h2 class="section-title">Performance Comparison</h2>
+          <p class="section-lead">Across 4 scenes and 36 unseen tasks, split into short-, medium-, and long-horizon subsets</p>
         </div>
 
         <div class="bl-stage" id="bl-stage">
@@ -900,7 +1078,6 @@
               </span>
               <span class="bl-leg-item bl-leg-ours"><i style="background:#0f766e"></i>RoboEden-full (w/ self-practice in the digital replica)</span>
             </div>
-            <div class="bl-note">Mean &plusmn; SE across 4 scenes &middot; Thinking time &amp; tokens on successful trials</div>
           </div>
 
           <div class="bl-charts-grid" id="bl-charts-grid">
@@ -914,7 +1091,7 @@
             </div>
             <div class="bl-chart-card">
               <svg class="bl-svg" id="bl-svg-tokens" viewBox="0 0 380 250" aria-label="Weighted tokens by horizon"></svg>
-              <div class="bl-chart-title">(c) Weighted tokens (k) &darr;</div>
+              <div class="bl-chart-title">(c) Token consumption (k) &darr;</div>
             </div>
           </div>
 
@@ -940,7 +1117,7 @@
                 <div class="bl-cap-row">
                   <strong><i class="bl-cap-dot" style="background:#c5bdd4"></i>uni-robot-agent</strong>
                 </div>
-                <small>Wrong terminal state (mouse flipped).</small>
+                <small>An unstable grasp flipped the mouse. Recovery failed.</small>
               </figcaption>
             </figure>
             <figure class="bl-film-card">
@@ -949,7 +1126,7 @@
                 <div class="bl-cap-row">
                   <strong><i class="bl-cap-dot" style="background:#88abc2"></i>RoboEden-online</strong>
                 </div>
-                <small>Exhausted the interaction budget during learning.</small>
+                <small>Exhausted the online interaction budget during learning.</small>
               </figcaption>
             </figure>
             <figure class="bl-film-card bl-film-card-ours">
@@ -958,7 +1135,7 @@
                 <div class="bl-cap-row">
                   <strong><i class="bl-cap-dot" style="background:#0f766e"></i>RoboEden-full</strong>
                 </div>
-                <small>Accomplished the task goal with a 17-step plan.</small>
+                <small>Ready to go with learned skills. Succeeded in 17 steps.</small>
               </figcaption>
             </figure>
           </div>
@@ -971,7 +1148,7 @@
       <div class="stage-wrap">
         <div class="section-head">
           <h2 class="section-title" id="real-world-title">Zero-shot transfer to the real world</h2>
-          <p>We directly deploy the offline skill and experience libraries from the <a class="scene-reference" href="#demo-scenes-label" data-nav-demo="cd001">“Cabinet &amp; Drawers”</a> scene to a workspace with similar furniture.</p>
+          <p>We directly deploy the learned skills and experience from the <a class="scene-reference" href="#demo-scenes-label" data-nav-demo="cd001">“Cabinet &amp; Drawers”</a> scene to a similar real-world workspace.</p>
         </div>
         <div class="rw-stage">
           <div class="real-world-grid">
@@ -979,7 +1156,7 @@
               <video muted controls playsinline preload="none" poster="assets/real-world/drawers.jpg" src="assets/real-world/drawers-5x.mp4?cut=motion" aria-label="Real robot placing blocks in separate drawers"></video>
               <figcaption>
                 <span class="real-world-ref">Unseen Task</span>
-                <p class="demo-prompt">&ldquo;Put one block in each drawer and close both drawers.&rdquo;</p>
+                <p class="demo-prompt task-quote">&ldquo;Put one block in each drawer and close both drawers.&rdquo;</p>
               </figcaption>
             </figure>
           </div>
@@ -1021,6 +1198,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=blender-multiview-500ms"></script>
+  <script src="app.js?v=library-execution-clean"></script>
 </body>
 </html>

@@ -565,7 +565,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Hanging a held open arch (e.g., headphones) onto a horizontal stand rail."
           },
           {
@@ -588,7 +588,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Opening a sliding desk drawer, depositing items inside, and grasping shallow objects like tape rolls or erasers."
           },
           {
@@ -615,7 +615,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Straightening an elongated tabletop object (e.g., keyboard) parallel to an upright monitor."
           },
           {
@@ -638,7 +638,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Grasping a shallow mouse resting on a drawer housing and placing it oriented in the right-hand work area."
           },
           {
@@ -1514,7 +1514,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Grasping a rigid closed loop (e.g., smartwatch or ring) by its solid face, housing, or rim."
           },
           {
@@ -1541,7 +1541,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Transitioning from grasp and automatic return into a downstream hook-insertion or placement skill."
           },
           {
@@ -1560,7 +1560,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Hanging a held rigid loop onto a multi-hook rack via <code>hang_rigid_loop</code>."
           },
           {
@@ -1583,7 +1583,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Hanging a loop whose pose shifted or rotated in the gripper after automatic return."
           },
           {
@@ -1606,7 +1606,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Grasping a flat, shallow ring or small object resting on a raised support or tabletop."
           },
           {
@@ -1633,7 +1633,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Opening compact or roofed cabinet drawers with <code>pull_drawer</code> before loading items."
           },
           {
@@ -1656,7 +1656,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Preparing observations and hints for <code>place_in_open_drawer</code>."
           },
           {
@@ -1679,7 +1679,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Closing an open sliding drawer flush with its cabinet frame via <code>close_drawer</code>."
           },
           {
@@ -1702,7 +1702,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Placing a long or asymmetric held payload into a partially roofed drawer."
           },
           {
@@ -1725,7 +1725,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Operating in cluttered tabletop or cabinet zones with unrelated items nearby."
           },
           {
@@ -1748,7 +1748,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Verifying a drawer deposit when the drawer's front panel hides the placed object after withdrawal."
           },
           {
@@ -1771,7 +1771,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Releasing a flat ring cleanly onto an open drawer floor."
           },
           {
@@ -1794,7 +1794,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Picking up a compact toy with two exposed opposing sides from a tabletop or support."
           },
           {
@@ -1821,7 +1821,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Closing an open upper drawer that hides the aligned lower drawer face from the fixed camera."
           },
           {
@@ -1848,7 +1848,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Selecting a release zone in an upper drawer partially shadowed by a cabinet roof."
           },
           {
@@ -1871,7 +1871,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Constructing front-plane hints in a low wrist view for <code>close_drawer</code>."
           },
           {
@@ -1890,7 +1890,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Retrieving an object from an open cabinet shelf with limited overhead clearance via <code>grasp_from_open_shelf</code>."
           },
           {
@@ -1913,7 +1913,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Setting down an upright container (e.g., spice jar) that automatic return rotated sideways."
           },
           {
@@ -1936,7 +1936,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Opening or closing a lateral sliding cabinet door with <code>slide_cabinet_door</code>."
           },
           {
@@ -1955,7 +1955,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Placing a held object inside an open cabinet bay via <code>place_in_open_shelf</code>."
           },
           {
@@ -1982,7 +1982,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Initial grasp of an upright slender bottle standing on an open tabletop."
           },
           {
@@ -2001,7 +2001,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Correcting a shelf-placed object whose end still protrudes past the cabinet opening."
           },
           {
@@ -2024,7 +2024,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Storing a tall upright wine bottle horizontally inside a low-height enclosed cabinet bay."
           },
           {
@@ -2422,7 +2422,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Nesting one open round cup or bowl onto a matching lower container via <code>stack_matching_container</code>."
           },
           {
@@ -2445,7 +2445,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Arranging stacked and single upright containers into a neat tabletop row."
           },
           {
@@ -2468,7 +2468,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Executing long-horizon multi-object cleanup tasks with several independent sub-goals."
           },
           {
@@ -2988,7 +2988,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Picking an overlapping plate off a kitchen counter without disturbing the plate underneath."
           },
           {
@@ -3011,7 +3011,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Specifying divider and saddle landmarks for <code>insert_plate_into_slot</code>."
           },
           {
@@ -3030,7 +3030,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Selecting camera views and target slots when multiple upper rack slots are empty."
           },
           {
@@ -3053,7 +3053,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Inserting a plate into a rack slot with distinct front and rear saddle rails, even when a neighbor hides a front bend."
           },
           {
@@ -3072,7 +3072,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Handling planning failures when an empty slot sits directly adjacent to an already-seated plate."
           },
           {
@@ -3095,7 +3095,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Operating a short pull-out appliance basket with <code>slide_drawer</code>."
           },
           {
@@ -3118,7 +3118,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Loading multiple items (e.g., egg tarts) into an open fryer basket whose fascia hides the near floor."
           },
           {
@@ -3145,7 +3145,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Rotating a front-facing timer knob on a closed appliance via <code>turn_dial</code>."
           },
           {
@@ -3168,7 +3168,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Pulling out the sliding lower bowl tray of an open-frame dish rack with <code>slide_drawer</code>."
           },
           {
@@ -3191,7 +3191,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Grasping counter bowls, packing them onto the open lower tray, and pushing the tray closed safely."
           },
           {
@@ -3218,7 +3218,7 @@
         "ready": true,
         "slots": [
           {
-            "k": "1. When to use",
+            "k": "1. Application condition",
             "v": "Extending a shallow wooden-crossbar sliding tray when the initial pull leaves cramped loading floor."
           },
           {
