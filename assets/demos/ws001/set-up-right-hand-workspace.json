@@ -1,119 +1,167 @@
 {
   "run_id": "web-99f27f2b96188d0b",
   "total_steps": 16,
-  "total_duration": 240.8,
+  "total_duration": 242.15,
   "steps": [
     {
       "index": 1,
       "skill": "open_knob_drawer",
       "label": "Open knob drawer",
-      "start": 0,
-      "end": 13.9
+      "start": 0.0,
+      "end": 13.95,
+      "duration": 13.95,
+      "external_boxes": 0,
+      "wrist_boxes": 2
     },
     {
       "index": 2,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 13.9,
-      "end": 26.2
+      "start": 13.95,
+      "end": 26.4,
+      "duration": 12.45,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 3,
       "skill": "release_above_drawer_rim",
       "label": "Release above drawer rim",
-      "start": 26.2,
-      "end": 42.3
+      "start": 26.4,
+      "end": 42.55,
+      "duration": 16.15,
+      "external_boxes": 2,
+      "wrist_boxes": 0
     },
     {
       "index": 4,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 42.3,
-      "end": 52.5
+      "start": 42.55,
+      "end": 52.85,
+      "duration": 10.3,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 5,
       "skill": "release_above_drawer_rim",
       "label": "Release above drawer rim",
-      "start": 52.5,
-      "end": 67.9
+      "start": 52.85,
+      "end": 68.4,
+      "duration": 15.55,
+      "external_boxes": 2,
+      "wrist_boxes": 0
     },
     {
       "index": 6,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 67.9,
-      "end": 79.1
+      "start": 68.4,
+      "end": 79.7,
+      "duration": 11.3,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 7,
       "skill": "stack_on_annular_support",
       "label": "Stack on annular support",
-      "start": 79.1,
-      "end": 108.1
+      "start": 79.7,
+      "end": 108.75,
+      "duration": 29.05,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 8,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 108.1,
-      "end": 123.3
+      "start": 108.75,
+      "end": 124.1,
+      "duration": 15.35,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 9,
       "skill": "place_in_open_drawer",
       "label": "Place in open drawer",
-      "start": 123.3,
-      "end": 134.9
+      "start": 124.1,
+      "end": 135.75,
+      "duration": 11.65,
+      "external_boxes": 2,
+      "wrist_boxes": 0
     },
     {
       "index": 10,
       "skill": "close_knob_drawer",
       "label": "Close knob drawer",
-      "start": 134.9,
-      "end": 154.2
+      "start": 135.75,
+      "end": 155.15,
+      "duration": 19.4,
+      "external_boxes": 2,
+      "wrist_boxes": 0
     },
     {
       "index": 11,
       "skill": "slide_align_on_surface",
       "label": "Slide align on surface",
-      "start": 154.2,
-      "end": 167.6
+      "start": 155.15,
+      "end": 168.7,
+      "duration": 13.55,
+      "external_boxes": 1,
+      "wrist_boxes": 2
     },
     {
       "index": 12,
       "skill": "slide_align_on_surface",
       "label": "Slide align on surface",
-      "start": 167.6,
-      "end": 177.0
+      "start": 168.7,
+      "end": 178.2,
+      "duration": 9.5,
+      "external_boxes": 1,
+      "wrist_boxes": 2
     },
     {
       "index": 13,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 177.0,
-      "end": 195.1
+      "start": 178.2,
+      "end": 196.35,
+      "duration": 18.15,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 14,
       "skill": "place_on_horizontal_surface",
       "label": "Place on horizontal surface",
-      "start": 195.1,
-      "end": 202.6
+      "start": 196.35,
+      "end": 204.0,
+      "duration": 7.65,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 15,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 202.6,
-      "end": 218.2
+      "start": 204.0,
+      "end": 219.65,
+      "duration": 15.65,
+      "external_boxes": 0,
+      "wrist_boxes": 2
     },
     {
       "index": 16,
       "skill": "hang_headband_on_crossbar",
       "label": "Hang headband on crossbar",
-      "start": 218.2,
-      "end": 240.8
+      "start": 219.65,
+      "end": 242.15,
+      "duration": 22.5,
+      "external_boxes": 2,
+      "wrist_boxes": 0
     }
   ]
 }

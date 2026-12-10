@@ -1,224 +1,317 @@
 {
   "run_id": "web-655c70af4d4d390b",
   "total_steps": 31,
-  "total_duration": 310.0,
+  "total_duration": 312.5,
   "steps": [
     {
       "index": 1,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 0,
-      "end": 12.8
+      "start": 0.0,
+      "end": 12.9,
+      "duration": 12.9,
+      "external_boxes": 1,
+      "wrist_boxes": 2
     },
     {
       "index": 2,
       "skill": "view_localized_target",
       "label": "View localized target",
-      "start": 12.8,
-      "end": 15.8
+      "start": 12.9,
+      "end": 15.9,
+      "duration": 3.0,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 3,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 15.8,
-      "end": 24.7
+      "start": 15.9,
+      "end": 24.95,
+      "duration": 9.05,
+      "external_boxes": 1,
+      "wrist_boxes": 1
     },
     {
       "index": 4,
       "skill": "view_localized_target",
       "label": "View localized target",
-      "start": 24.7,
-      "end": 32.6
+      "start": 24.95,
+      "end": 32.85,
+      "duration": 7.9,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 5,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 32.6,
-      "end": 44.8
+      "start": 32.85,
+      "end": 45.15,
+      "duration": 12.3,
+      "external_boxes": 2,
+      "wrist_boxes": 0
     },
     {
       "index": 6,
       "skill": "view_localized_target",
       "label": "View localized target",
-      "start": 44.8,
-      "end": 46.6
+      "start": 45.15,
+      "end": 47.0,
+      "duration": 1.85,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 7,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 46.6,
-      "end": 54.5
+      "start": 47.0,
+      "end": 55.0,
+      "duration": 8.0,
+      "external_boxes": 1,
+      "wrist_boxes": 1
     },
     {
       "index": 8,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 54.5,
-      "end": 67.3
+      "start": 55.0,
+      "end": 67.9,
+      "duration": 12.9,
+      "external_boxes": 1,
+      "wrist_boxes": 2
     },
     {
       "index": 9,
       "skill": "view_localized_target",
       "label": "View localized target",
-      "start": 67.3,
-      "end": 69.7
+      "start": 67.9,
+      "end": 70.35,
+      "duration": 2.45,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 10,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 69.7,
-      "end": 85.7
+      "start": 70.35,
+      "end": 86.5,
+      "duration": 16.15,
+      "external_boxes": 1,
+      "wrist_boxes": 1
     },
     {
       "index": 11,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 85.7,
-      "end": 97.2
+      "start": 86.5,
+      "end": 98.05,
+      "duration": 11.55,
+      "external_boxes": 2,
+      "wrist_boxes": 0
     },
     {
       "index": 12,
       "skill": "view_localized_target",
       "label": "View localized target",
-      "start": 97.2,
-      "end": 100.6
+      "start": 98.05,
+      "end": 101.55,
+      "duration": 3.5,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 13,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 100.6,
-      "end": 113.9
+      "start": 101.55,
+      "end": 114.9,
+      "duration": 13.35,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 14,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 113.9,
-      "end": 128.2
+      "start": 114.9,
+      "end": 129.35,
+      "duration": 14.45,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 15,
       "skill": "place_in_open_container",
       "label": "Place in open container",
-      "start": 128.2,
-      "end": 137.1
+      "start": 129.35,
+      "end": 138.35,
+      "duration": 9.0,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 16,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 137.1,
-      "end": 147.7
+      "start": 138.35,
+      "end": 149.0,
+      "duration": 10.65,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 17,
       "skill": "place_in_open_container",
       "label": "Place in open container",
-      "start": 147.7,
-      "end": 156.9
+      "start": 149.0,
+      "end": 158.3,
+      "duration": 9.3,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 18,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 156.9,
-      "end": 174.7
+      "start": 158.3,
+      "end": 176.25,
+      "duration": 17.95,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 19,
       "skill": "place_in_open_container",
       "label": "Place in open container",
-      "start": 174.7,
-      "end": 182.1
+      "start": 176.25,
+      "end": 183.7,
+      "duration": 7.45,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 20,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 182.1,
-      "end": 191.1
+      "start": 183.7,
+      "end": 192.85,
+      "duration": 9.15,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 21,
       "skill": "place_in_open_container",
       "label": "Place in open container",
-      "start": 191.1,
-      "end": 201.4
+      "start": 192.85,
+      "end": 203.2,
+      "duration": 10.35,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 22,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 201.4,
-      "end": 215.7
+      "start": 203.2,
+      "end": 217.65,
+      "duration": 14.45,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 23,
       "skill": "place_in_open_container",
       "label": "Place in open container",
-      "start": 215.7,
-      "end": 228.6
+      "start": 217.65,
+      "end": 230.65,
+      "duration": 13.0,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 24,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 228.6,
-      "end": 240.9
+      "start": 230.65,
+      "end": 243.05,
+      "duration": 12.4,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 25,
       "skill": "place_in_open_container",
       "label": "Place in open container",
-      "start": 240.9,
-      "end": 250.2
+      "start": 243.05,
+      "end": 252.45,
+      "duration": 9.4,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 26,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 250.2,
-      "end": 263.6
+      "start": 252.45,
+      "end": 265.9,
+      "duration": 13.45,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 27,
       "skill": "place_in_open_container",
       "label": "Place in open container",
-      "start": 263.6,
-      "end": 280.9
+      "start": 265.9,
+      "end": 283.35,
+      "duration": 17.45,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 28,
       "skill": "view_localized_target",
       "label": "View localized target",
-      "start": 280.9,
-      "end": 284.2
+      "start": 283.35,
+      "end": 286.7,
+      "duration": 3.35,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 29,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 284.2,
-      "end": 298.2
+      "start": 286.7,
+      "end": 300.8,
+      "duration": 14.1,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 30,
       "skill": "view_localized_target",
       "label": "View localized target",
-      "start": 298.2,
-      "end": 300.4
+      "start": 300.8,
+      "end": 303.05,
+      "duration": 2.25,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 31,
       "skill": "place_in_open_container",
       "label": "Place in open container",
-      "start": 300.4,
-      "end": 310.0
+      "start": 303.05,
+      "end": 312.5,
+      "duration": 9.45,
+      "external_boxes": 1,
+      "wrist_boxes": 1
     }
   ]
 }

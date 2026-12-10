@@ -1,154 +1,217 @@
 {
   "run_id": "web-dd537edaabd7d184",
   "total_steps": 21,
-  "total_duration": 258.8,
+  "total_duration": 260.55,
   "steps": [
     {
       "index": 1,
       "skill": "pull_drawer_open",
       "label": "Pull drawer open",
-      "start": 0,
-      "end": 16.5
+      "start": 0.0,
+      "end": 16.6,
+      "duration": 16.6,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 2,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 16.5,
-      "end": 30.4
+      "start": 16.6,
+      "end": 30.55,
+      "duration": 13.95,
+      "external_boxes": 1,
+      "wrist_boxes": 1
     },
     {
       "index": 3,
       "skill": "place_in_open_drawer",
       "label": "Place in open drawer",
-      "start": 30.4,
-      "end": 39.6
+      "start": 30.55,
+      "end": 39.85,
+      "duration": 9.3,
+      "external_boxes": 0,
+      "wrist_boxes": 2
     },
     {
       "index": 4,
       "skill": "push_drawer_closed",
       "label": "Push drawer closed",
-      "start": 39.6,
-      "end": 60.2
+      "start": 39.85,
+      "end": 60.55,
+      "duration": 20.7,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 5,
       "skill": "pull_drawer_open",
       "label": "Pull drawer open",
-      "start": 60.2,
-      "end": 74.2
+      "start": 60.55,
+      "end": 74.65,
+      "duration": 14.1,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 6,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 74.2,
-      "end": 88.2
+      "start": 74.65,
+      "end": 88.75,
+      "duration": 14.1,
+      "external_boxes": 1,
+      "wrist_boxes": 1
     },
     {
       "index": 7,
       "skill": "place_in_open_drawer",
       "label": "Place in open drawer",
-      "start": 88.2,
-      "end": 95.8
+      "start": 88.75,
+      "end": 96.5,
+      "duration": 7.75,
+      "external_boxes": 2,
+      "wrist_boxes": 0
     },
     {
       "index": 8,
       "skill": "view_localized_target",
       "label": "View localized target",
-      "start": 95.8,
-      "end": 98.5
+      "start": 96.5,
+      "end": 99.2,
+      "duration": 2.7,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 9,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 98.5,
-      "end": 113.2
+      "start": 99.2,
+      "end": 114.05,
+      "duration": 14.85,
+      "external_boxes": 0,
+      "wrist_boxes": 2
     },
     {
       "index": 10,
       "skill": "place_in_open_drawer",
       "label": "Place in open drawer",
-      "start": 113.2,
-      "end": 123.6
+      "start": 114.05,
+      "end": 124.5,
+      "duration": 10.45,
+      "external_boxes": 2,
+      "wrist_boxes": 0
     },
     {
       "index": 11,
       "skill": "push_drawer_closed",
       "label": "Push drawer closed",
-      "start": 123.6,
-      "end": 137.8
+      "start": 124.5,
+      "end": 138.85,
+      "duration": 14.35,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 12,
       "skill": "grasp_loop_rim",
       "label": "Grasp loop rim",
-      "start": 137.8,
-      "end": 156.4
+      "start": 138.85,
+      "end": 157.55,
+      "duration": 18.7,
+      "external_boxes": 1,
+      "wrist_boxes": 1
     },
     {
       "index": 13,
       "skill": "stack_round_object",
       "label": "Stack round object",
-      "start": 156.4,
-      "end": 169.4
+      "start": 157.55,
+      "end": 170.6,
+      "duration": 13.05,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 14,
       "skill": "view_localized_target",
       "label": "View localized target",
-      "start": 169.4,
-      "end": 174.6
+      "start": 170.6,
+      "end": 175.9,
+      "duration": 5.3,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 15,
       "skill": "grasp_loop_rim",
       "label": "Grasp loop rim",
-      "start": 174.6,
-      "end": 202.1
+      "start": 175.9,
+      "end": 203.5,
+      "duration": 27.6,
+      "external_boxes": 1,
+      "wrist_boxes": 1
     },
     {
       "index": 16,
       "skill": "stack_round_object",
       "label": "Stack round object",
-      "start": 202.1,
-      "end": 210.7
+      "start": 203.5,
+      "end": 212.2,
+      "duration": 8.7,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 17,
       "skill": "grasp_loop_by_band",
       "label": "Grasp loop by band",
-      "start": 210.7,
-      "end": 225.6
+      "start": 212.2,
+      "end": 227.15,
+      "duration": 14.95,
+      "external_boxes": 1,
+      "wrist_boxes": 2
     },
     {
       "index": 18,
       "skill": "hang_loop_on_hook",
       "label": "Hang loop on hook",
-      "start": 225.6,
-      "end": 235.3
+      "start": 227.15,
+      "end": 236.95,
+      "duration": 9.8,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 19,
       "skill": "view_localized_target",
       "label": "View localized target",
-      "start": 235.3,
-      "end": 238.7
+      "start": 236.95,
+      "end": 240.45,
+      "duration": 3.5,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 20,
       "skill": "grasp_loop_by_band",
       "label": "Grasp loop by band",
-      "start": 238.7,
-      "end": 248.4
+      "start": 240.45,
+      "end": 250.2,
+      "duration": 9.75,
+      "external_boxes": 1,
+      "wrist_boxes": 2
     },
     {
       "index": 21,
       "skill": "hang_loop_on_hook",
       "label": "Hang loop on hook",
-      "start": 248.4,
-      "end": 258.8
+      "start": 250.2,
+      "end": 260.55,
+      "duration": 10.35,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     }
   ]
 }

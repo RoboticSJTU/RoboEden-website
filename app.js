@@ -9,17 +9,15 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         "title": "Set up a left-handed workspace",
-        "video": "assets/demos/ws001/set-up-left-hand-workspace.mp4",
-        "timeline": "assets/demos/ws001/set-up-left-hand-workspace.json",
-        "prompt": "Place the mouse on the desk to the left of the keyboard for left-handed use. Put the eraser in the drawer and leave it closed. Stack all three tape rolls together on the desk in front of the drawer, put the mug on top of the drawer unit, hang the headphones on the stand, and straighten the keyboard.",
-        "recording": true
+        "video": "assets/demos/ws001/set-up-left-hand-workspace.mp4?v=blender-multiview",
+        "timeline": "assets/demos/ws001/set-up-left-hand-workspace.json?v=blender-multiview",
+        "prompt": "Place the mouse on the desk to the left of the keyboard for left-handed use. Put the eraser in the drawer and leave it closed. Stack all three tape rolls together on the desk in front of the drawer, put the mug on top of the drawer unit, hang the headphones on the stand, and straighten the keyboard."
       },
       {
         "title": "Set up a right-handed workspace",
-        "video": "assets/demos/ws001/set-up-right-hand-workspace.mp4",
-        "timeline": "assets/demos/ws001/set-up-right-hand-workspace.json",
-        "prompt": "Put all the tape rolls and the eraser in the drawer and leave it closed. Hang the headphones on the stand, straighten the keyboard, and place the mouse on the desk to the right of the keyboard for right-handed use.",
-        "recording": true
+        "video": "assets/demos/ws001/set-up-right-hand-workspace.mp4?v=blender-multiview",
+        "timeline": "assets/demos/ws001/set-up-right-hand-workspace.json?v=blender-multiview",
+        "prompt": "Put all the tape rolls and the eraser in the drawer and leave it closed. Hang the headphones on the stand, straighten the keyboard, and place the mouse on the desk to the right of the keyboard for right-handed use."
       }
     ],
     "cd001": [
@@ -31,17 +29,15 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         "title": "Hang and sort items",
-        "video": "assets/demos/cd001/hang-and-sort.mp4",
-        "timeline": "assets/demos/cd001/hang-and-sort.json",
-        "prompt": "Hang both watches on the rack. Put the eraser in the lower magenta drawer and close it. Put all the toys in the upper purple drawer and close it. Stack all three tape rolls together on the tabletop in front of the drawer unit.",
-        "recording": true
+        "video": "assets/demos/cd001/hang-and-sort.mp4?v=blender-multiview",
+        "timeline": "assets/demos/cd001/hang-and-sort.json?v=blender-multiview",
+        "prompt": "Hang both watches on the rack. Put the eraser in the lower magenta drawer and close it. Put all the toys in the upper purple drawer and close it. Stack all three tape rolls together on the tabletop in front of the drawer unit."
       },
       {
         "title": "Sort items into drawers",
-        "video": "assets/demos/cd001/sort-into-drawers.mp4",
-        "timeline": "assets/demos/cd001/sort-into-drawers.json",
-        "prompt": "Put all the tape rolls and the eraser in the lower magenta drawer and all the toys in the upper purple drawer. Leave both drawers closed.",
-        "recording": true
+        "video": "assets/demos/cd001/sort-into-drawers.mp4?v=blender-multiview",
+        "timeline": "assets/demos/cd001/sort-into-drawers.json?v=blender-multiview",
+        "prompt": "Put all the tape rolls and the eraser in the lower magenta drawer and all the toys in the upper purple drawer. Leave both drawers closed."
       }
     ],
     "ts001": [
@@ -53,17 +49,15 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         "title": "Put toys in the basket",
-        "video": "assets/demos/ts001/basket-toys.mp4",
-        "timeline": "assets/demos/ts001/basket-toys.json",
-        "prompt": "Put all the toys in the basket.",
-        "recording": true
+        "video": "assets/demos/ts001/basket-toys.mp4?v=blender-multiview",
+        "timeline": "assets/demos/ts001/basket-toys.json?v=blender-multiview",
+        "prompt": "Put all the toys in the basket."
       },
       {
         "title": "Sort toys by type",
-        "video": "assets/demos/ts001/sort-toy-types.mp4",
-        "timeline": "assets/demos/ts001/sort-toy-types.json",
-        "prompt": "Sort all the toys into containers by toy type, using the same style of container for toys of the same type. Count the basket as a container style.",
-        "recording": true
+        "video": "assets/demos/ts001/sort-toy-types.mp4?v=blender-multiview",
+        "timeline": "assets/demos/ts001/sort-toy-types.json?v=blender-multiview",
+        "prompt": "Sort all the toys into containers by toy type, using the same style of container for toys of the same type. Count the basket as a container style."
       }
     ],
     "dw001": [
@@ -75,17 +69,15 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         "title": "Serve tarts in bowls",
-        "video": "assets/demos/dw001/serve-tarts-in-bowls.mp4",
-        "timeline": "assets/demos/dw001/serve-tarts-in-bowls.json",
-        "prompt": "Pull out the lower tray of the dish rack, move the bowl from the tray to the countertop in front of the air fryer, and slide the tray back in. Arrange all three plates on the countertop without overlapping, place one bowl on each plate, and put the two egg tarts in different bowls.",
-        "recording": true
+        "video": "assets/demos/dw001/serve-tarts-in-bowls.mp4?v=blender-multiview",
+        "timeline": "assets/demos/dw001/serve-tarts-in-bowls.json?v=blender-multiview",
+        "prompt": "Pull out the lower tray of the dish rack, move the bowl from the tray to the countertop in front of the air fryer, and slide the tray back in. Arrange all three plates on the countertop without overlapping, place one bowl on each plate, and put the two egg tarts in different bowls."
       },
       {
         "title": "Stack dishes and serve tarts",
-        "video": "assets/demos/dw001/stack-dishes-and-serve-tarts.mp4",
-        "timeline": "assets/demos/dw001/stack-dishes-and-serve-tarts.json",
-        "prompt": "Stack all three bowls in front of the air fryer, and slide the lower tray of the dish rack back in after taking out its bowl. Stack all three plates in front of the dish rack. Put one egg tart in a bowl and the other on a plate.",
-        "recording": true
+        "video": "assets/demos/dw001/stack-dishes-and-serve-tarts.mp4?v=blender-multiview",
+        "timeline": "assets/demos/dw001/stack-dishes-and-serve-tarts.json?v=blender-multiview",
+        "prompt": "Stack all three bowls in front of the air fryer, and slide the lower tray of the dish rack back in after taking out its bowl. Stack all three plates in front of the dish rack. Put one egg tart in a bowl and the other on a plate."
       }
     ]
   };
@@ -145,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
         viewportTimers.set(video, setTimeout(() => {
           viewportTimers.delete(video);
           if (!document.hidden && video.isConnected) video.play().catch(() => {});
-        }, 1000));
+        }, 500));
       }
     }
   }, {threshold: 0.01});
@@ -223,7 +215,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const request = ++demoRequest;
     promptEl.textContent = `Task: “${cfg.prompt}”`;
     videoEl.setAttribute("aria-label", cfg.title);
-    videoEl.parentElement.classList.toggle("video-frame-recording", Boolean(cfg.recording));
     activeSteps = [];
     timelineEl.replaceChildren();
     if (videoEl.getAttribute("src") !== cfg.video) {

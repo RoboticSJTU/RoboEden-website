@@ -987,12 +987,6 @@ body {
   background: #111111;
 }
 
-.video-frame-recording {
-  display: block;
-  aspect-ratio: 16 / 9;
-  max-height: 62vh;
-}
-
 .video-frame-composite video {
   width: 100%;
   height: 100%;

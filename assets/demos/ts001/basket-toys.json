@@ -1,182 +1,257 @@
 {
   "run_id": "web-9d32c2c251670afd",
   "total_steps": 25,
-  "total_duration": 289.7,
+  "total_duration": 291.95,
   "steps": [
     {
       "index": 1,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 0,
-      "end": 14.2
+      "start": 0.0,
+      "end": 14.3,
+      "duration": 14.3,
+      "external_boxes": 2,
+      "wrist_boxes": 1
     },
     {
       "index": 2,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 14.2,
-      "end": 29.4
+      "start": 14.3,
+      "end": 29.6,
+      "duration": 15.3,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 3,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 29.4,
-      "end": 44.7
+      "start": 29.6,
+      "end": 45.0,
+      "duration": 15.4,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 4,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 44.7,
-      "end": 56.2
+      "start": 45.0,
+      "end": 56.6,
+      "duration": 11.6,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 5,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 56.2,
-      "end": 70.3
+      "start": 56.6,
+      "end": 70.8,
+      "duration": 14.2,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 6,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 70.3,
-      "end": 78.1
+      "start": 70.8,
+      "end": 78.7,
+      "duration": 7.9,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 7,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 78.1,
-      "end": 92.3
+      "start": 78.7,
+      "end": 93.0,
+      "duration": 14.3,
+      "external_boxes": 2,
+      "wrist_boxes": 1
     },
     {
       "index": 8,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 92.3,
-      "end": 104.9
+      "start": 93.0,
+      "end": 105.7,
+      "duration": 12.7,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 9,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 104.9,
-      "end": 113.9
+      "start": 105.7,
+      "end": 114.8,
+      "duration": 9.1,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 10,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 113.9,
-      "end": 128.6
+      "start": 114.8,
+      "end": 129.6,
+      "duration": 14.8,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 11,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 128.6,
-      "end": 138.1
+      "start": 129.6,
+      "end": 139.15,
+      "duration": 9.55,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 12,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 138.1,
-      "end": 152.2
+      "start": 139.15,
+      "end": 153.35,
+      "duration": 14.2,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 13,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 152.2,
-      "end": 164.9
+      "start": 153.35,
+      "end": 166.2,
+      "duration": 12.85,
+      "external_boxes": 2,
+      "wrist_boxes": 1
     },
     {
       "index": 14,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 164.9,
-      "end": 178.6
+      "start": 166.2,
+      "end": 180.0,
+      "duration": 13.8,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 15,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 178.6,
-      "end": 188.4
+      "start": 180.0,
+      "end": 189.85,
+      "duration": 9.85,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 16,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 188.4,
-      "end": 197.5
+      "start": 189.85,
+      "end": 199.1,
+      "duration": 9.25,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 17,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 197.5,
-      "end": 208.7
+      "start": 199.1,
+      "end": 210.4,
+      "duration": 11.3,
+      "external_boxes": 2,
+      "wrist_boxes": 0
     },
     {
       "index": 18,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 208.7,
-      "end": 216.8
+      "start": 210.4,
+      "end": 218.6,
+      "duration": 8.2,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 19,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 216.8,
-      "end": 228.6
+      "start": 218.6,
+      "end": 230.5,
+      "duration": 11.9,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 20,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 228.6,
-      "end": 238.4
+      "start": 230.5,
+      "end": 240.35,
+      "duration": 9.85,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 21,
       "skill": "view_localized_target",
       "label": "View localized target",
-      "start": 238.4,
-      "end": 240.6
+      "start": 240.35,
+      "end": 242.65,
+      "duration": 2.3,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 22,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 240.6,
-      "end": 258.3
+      "start": 242.65,
+      "end": 260.4,
+      "duration": 17.75,
+      "external_boxes": 0,
+      "wrist_boxes": 1
     },
     {
       "index": 23,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 258.3,
-      "end": 266.7
+      "start": 260.4,
+      "end": 268.95,
+      "duration": 8.55,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 24,
       "skill": "grasp_with_vertical_lift",
       "label": "Grasp with vertical lift",
-      "start": 266.7,
-      "end": 280.1
+      "start": 268.95,
+      "end": 282.4,
+      "duration": 13.45,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     },
     {
       "index": 25,
       "skill": "place_held_object_in_open_bin",
       "label": "Place held object in open bin",
-      "start": 280.1,
-      "end": 289.7
+      "start": 282.4,
+      "end": 291.95,
+      "duration": 9.55,
+      "external_boxes": 1,
+      "wrist_boxes": 0
     }
   ]
 }
