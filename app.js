@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const defaultVideoRate = 4;
+
   const SCENES = {
     "ws001": [
       {
@@ -260,7 +262,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const timelineEl = document.getElementById("demo-timeline");
 
   let activeSteps = [];
-  let playbackRate = 1;
+  let playbackRate = defaultVideoRate;
+  videoEl.defaultPlaybackRate = playbackRate;
 
   function highlightStep(timeSec) {
     if (!activeSteps.length) return;
@@ -352,7 +355,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("#demos [data-speed]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      playbackRate = Number(btn.dataset.speed) || 1;
+      playbackRate = Number(btn.dataset.speed) || defaultVideoRate;
+      videoEl.defaultPlaybackRate = playbackRate;
       videoEl.playbackRate = playbackRate;
       document.querySelectorAll("#demos [data-speed]").forEach((b) => b.classList.toggle("active", b === btn));
     });
@@ -1686,7 +1690,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const players = Array.from(example.querySelectorAll("video"));
     const control = example.querySelector(".bl-group-play");
     const rates = Array.from(example.querySelectorAll("[data-bl-rate]"));
-    let rate = 1;
+    let rate = defaultVideoRate;
+    players.forEach(v => {
+      v.defaultPlaybackRate = rate;
+      v.playbackRate = rate;
+    });
     let started = false;
     const update = () => {
       const playing = players.some(v => !v.paused && !v.ended);
