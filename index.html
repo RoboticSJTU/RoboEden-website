@@ -7,52 +7,52 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Kalam&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=two-line-test-scene-note" />
+  <link rel="stylesheet" href="styles.css?v=navigation-anchors" />
 </head>
 <body>
   <header class="nav">
     <div class="nav-inner">
-      <a href="#top" class="brand">RoboEden</a>
+      <a href="#overview" class="brand">RoboEden</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#top">Overview</a>
+        <a href="#overview">Overview</a>
         <div class="nav-dropdown">
-          <a href="#demos" class="nav-drop-trigger">Videos <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <a href="#videos" class="nav-drop-trigger">Videos <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-drop-panel">
             <div class="nav-drop-menu">
-              <a href="#demos" data-nav-demo="ws001"><span class="nav-sub-num">1.</span>Workstation Desk</a>
-              <a href="#demos" data-nav-demo="cd001"><span class="nav-sub-num">2.</span>Cabinet &amp; Drawers</a>
-              <a href="#demos" data-nav-demo="ts001"><span class="nav-sub-num">3.</span>Cluttered Tabletop</a>
-              <a href="#demos" data-nav-demo="dw001"><span class="nav-sub-num">4.</span>Kitchen Counter</a>
+              <a href="#workstation-desk"><span class="nav-sub-num">1.</span>Workstation Desk</a>
+              <a href="#cabinet-and-drawers"><span class="nav-sub-num">2.</span>Cabinet &amp; Drawers</a>
+              <a href="#cluttered-tabletop"><span class="nav-sub-num">3.</span>Cluttered Tabletop</a>
+              <a href="#kitchen-counter"><span class="nav-sub-num">4.</span>Kitchen Counter</a>
             </div>
           </div>
         </div>
         <div class="nav-dropdown">
-          <a href="#method" class="nav-drop-trigger">How does the system learn? <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <a href="#how-does-the-system-learn" class="nav-drop-trigger">How does the system learn? <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-drop-panel">
             <div class="nav-drop-menu">
-              <a href="#method-recon"><span class="nav-sub-num">1.</span>Reconstruct the scene from video</a>
-              <a href="#method-graph"><span class="nav-sub-num">2.</span>Imagine tasks and schedule practice</a>
-              <a href="#method-policy"><span class="nav-sub-num">3.</span>Learn reusable skills</a>
-              <a href="#library"><span class="nav-sub-num">4.</span>Consolidate experience and commit skills</a>
+              <a href="#reconstruct-the-scene-from-video"><span class="nav-sub-num">1.</span>Reconstruct the scene from video</a>
+              <a href="#imagine-tasks-and-schedule-practice"><span class="nav-sub-num">2.</span>Imagine tasks and schedule practice</a>
+              <a href="#learn-reusable-skills"><span class="nav-sub-num">3.</span>Learn reusable skills</a>
+              <a href="#consolidate-experience-and-commit-skills"><span class="nav-sub-num">4.</span>Consolidate experience and commit skills</a>
             </div>
           </div>
         </div>
         <div class="nav-dropdown">
-          <a href="#baselines" id="nav-baselines" class="nav-drop-trigger">Performance comparison <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <a href="#performance-comparison" id="nav-baselines" class="nav-drop-trigger">Performance comparison <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-drop-panel">
             <div class="nav-drop-menu">
-              <a href="#baselines" data-nav-baselines><span class="nav-sub-num">1.</span>Quantitative comparison</a>
-              <a href="#baseline-example"><span class="nav-sub-num">2.</span>Qualitative comparison</a>
+              <a href="#quantitative-comparison" data-nav-baselines><span class="nav-sub-num">1.</span>Quantitative comparison</a>
+              <a href="#qualitative-comparison"><span class="nav-sub-num">2.</span>Qualitative comparison</a>
             </div>
           </div>
         </div>
-        <a href="#real-world">Real-world transfer</a>
+        <a href="#real-world-transfer">Real-world transfer</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="overview">
     <section class="hero">
       <div class="container">
         <h1 class="hero-title">
@@ -88,7 +88,7 @@
         <div class="actions">
           <a href="https://arxiv.org/abs/2612.08837" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Paper</a>
           <a href="https://github.com/RoboticSJTU/RoboEden" target="_blank" rel="noopener noreferrer" class="btn">Code</a>
-          <a href="#demos" class="btn">Video</a>
+          <a href="#videos" class="btn">Video</a>
         </div>
       </div>
 
@@ -519,7 +519,7 @@
     </section>
 
     <!-- MODULE 2: FLAGSHIP DEMOS -->
-    <section id="demos" class="section demos-section">
+    <section id="videos" class="section demos-section">
       <div class="stage-wrap">
         <div class="section-head">
           <h2 class="section-title">Planning and execution on <strong>unseen</strong> long-horizon tasks</h2>
@@ -530,10 +530,10 @@
           <div class="demo-controls">
             <p class="demo-scenes-label" id="demo-scenes-label">Scenes</p>
             <div class="scene-tabs" role="tablist" aria-labelledby="demo-scenes-label">
-              <button type="button" class="scene-tab active" data-scene="ws001" role="tab" aria-selected="true">Workstation Desk</button>
-              <button type="button" class="scene-tab" data-scene="cd001" role="tab" aria-selected="false">Cabinet &amp; Drawers</button>
-              <button type="button" class="scene-tab" data-scene="ts001" role="tab" aria-selected="false">Cluttered Tabletop</button>
-              <button type="button" class="scene-tab" data-scene="dw001" role="tab" aria-selected="false">Kitchen Counter</button>
+              <button type="button" class="scene-tab active" id="workstation-desk" data-scene="ws001" role="tab" aria-selected="true">Workstation Desk</button>
+              <button type="button" class="scene-tab" id="cabinet-and-drawers" data-scene="cd001" role="tab" aria-selected="false">Cabinet &amp; Drawers</button>
+              <button type="button" class="scene-tab" id="cluttered-tabletop" data-scene="ts001" role="tab" aria-selected="false">Cluttered Tabletop</button>
+              <button type="button" class="scene-tab" id="kitchen-counter" data-scene="dw001" role="tab" aria-selected="false">Kitchen Counter</button>
             </div>
           </div>
 
@@ -571,14 +571,14 @@
     </section>
 
     <!-- MODULE 3: METHODOLOGY -->
-    <section id="method" class="section method-section">
+    <section id="how-does-the-system-learn" class="section method-section">
       <div class="stage-wrap">
         <div class="section-head">
           <h2 class="section-title">How does the system learn?</h2>
         </div>
 
         <!-- Sub-module 1: Scene Reconstruction (4-Scene Switchable Animation) -->
-        <div class="method-block" id="method-recon">
+        <div class="method-block" id="reconstruct-the-scene-from-video">
           <div class="method-subhead-row">
             <div class="method-subhead">
               <span class="method-num">1.</span>
@@ -694,7 +694,7 @@
         </div>
 
         <!-- Sub-module 2: Task Proposer & Scheduler (4-Scene Switchable 4-Phase Morph Animation) -->
-        <div class="method-block method-block-spaced" id="method-graph">
+        <div class="method-block method-block-spaced" id="imagine-tasks-and-schedule-practice">
           <div class="method-subhead-row">
             <div class="method-subhead">
               <span class="method-num">2.</span>
@@ -753,7 +753,7 @@
         </div>
 
         <!-- Sub-module 3: Closed-Loop Skill Learning (7-Beat Unified Single-Canvas Stage) -->
-        <div class="method-block method-block-spaced" id="method-policy">
+        <div class="method-block method-block-spaced" id="learn-reusable-skills">
           <div class="method-subhead">
             <span class="method-num">3.</span>
             <h3 class="method-subtitle">Learn reusable skills via self-practice</h3>
@@ -966,7 +966,7 @@
         </div>
 
         <!-- Sub-module 4: Skill & Experience Library (Scene-Switchable Explorer) -->
-        <div class="method-block method-block-spaced" id="library">
+        <div class="method-block method-block-spaced" id="consolidate-experience-and-commit-skills">
           <div class="method-subhead-row">
             <div class="method-subhead">
               <span class="method-num">4.</span>
@@ -1054,14 +1054,14 @@
     </section>
 
     <!-- MODULE 4: PERFORMANCE COMPARISON -->
-    <section id="baselines" class="section baselines-section">
+    <section id="performance-comparison" class="section baselines-section">
       <div class="stage-wrap">
         <div class="section-head">
           <h2 class="section-title">Performance Comparison</h2>
           <p class="section-lead">Across 4 scenes and 36 unseen tasks, split into short-, medium-, and long-horizon subsets</p>
         </div>
 
-        <div class="bl-stage" id="bl-stage">
+        <div class="bl-stage" id="quantitative-comparison">
           <div class="bl-top-bar">
             <div class="bl-legend" aria-label="Method legend">
               <span class="bl-leg-item">
@@ -1099,9 +1099,9 @@
           <div class="bl-tooltip" id="bl-tooltip" aria-hidden="true"></div>
         </div>
 
-        <div class="bl-example" id="baseline-example" aria-labelledby="baseline-example-title">
+        <div class="bl-example" id="qualitative-comparison" aria-labelledby="baseline-example-title">
           <div class="bl-example-heading">
-            <h3 id="baseline-example-title">Qualitative comparison on the <a class="scene-reference" href="#demo-scenes-label" data-nav-demo="ws001">“Workstation Desk”</a> scene.</h3>
+            <h3 id="baseline-example-title">Qualitative comparison on the <a class="scene-reference" href="#workstation-desk">“Workstation Desk”</a> scene.</h3>
             <div class="bl-controls" hidden>
               <button type="button" class="bl-group-play">Play all</button>
               <div class="bl-rates" role="group" aria-label="Comparison playback speed">
@@ -1145,11 +1145,11 @@
     </section>
 
     <!-- MODULE 5: ZERO-SHOT REAL-WORLD TRANSFER -->
-    <section id="real-world" class="section" aria-labelledby="real-world-title">
+    <section id="real-world-transfer" class="section" aria-labelledby="real-world-title">
       <div class="stage-wrap">
         <div class="section-head">
           <h2 class="section-title" id="real-world-title">Zero-shot transfer to the real world</h2>
-          <p>We directly deploy the learned skills and experience from the <a class="scene-reference" href="#demo-scenes-label" data-nav-demo="cd001">“Cabinet &amp; Drawers”</a> scene to a similar real-world workspace.</p>
+          <p>We directly deploy the learned skills and experience from the <a class="scene-reference" href="#cabinet-and-drawers">“Cabinet &amp; Drawers”</a> scene to a similar real-world workspace.</p>
         </div>
         <div class="rw-stage">
           <div class="real-world-grid">
@@ -1199,6 +1199,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=default-video-4x"></script>
+  <script src="app.js?v=scroll-section-anchors"></script>
 </body>
 </html>

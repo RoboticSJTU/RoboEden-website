@@ -1,5 +1,47 @@
 document.addEventListener("DOMContentLoaded", () => {
   const defaultVideoRate = 4;
+  const legacySections = {
+    "#top": "#overview",
+    "#demos": "#videos",
+    "#method": "#how-does-the-system-learn",
+    "#method-recon": "#reconstruct-the-scene-from-video",
+    "#method-graph": "#imagine-tasks-and-schedule-practice",
+    "#method-policy": "#learn-reusable-skills",
+    "#library": "#consolidate-experience-and-commit-skills",
+    "#baselines": "#performance-comparison",
+    "#bl-stage": "#quantitative-comparison",
+    "#baseline-example": "#qualitative-comparison",
+    "#real-world": "#real-world-transfer"
+  };
+  function redirectLegacySection() {
+    const section = legacySections[location.hash];
+    if (!section) return;
+    history.replaceState(history.state, "", section);
+    requestAnimationFrame(() => document.getElementById(section.slice(1))?.scrollIntoView());
+  }
+  redirectLegacySection();
+  window.addEventListener("hashchange", redirectLegacySection);
+
+  const main = document.getElementById("overview");
+  const nav = document.querySelector(".nav");
+  const mainSections = Array.from(main.querySelectorAll(":scope > section"));
+  let sectionScrollTimer;
+  window.addEventListener("scroll", () => {
+    clearTimeout(sectionScrollTimer);
+    sectionScrollTimer = setTimeout(() => {
+      const readingLine = Math.max(76, nav.getBoundingClientRect().bottom) + 1;
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atBottom
+        ? mainSections.at(-1)
+        : mainSections.findLast((section) => section.getBoundingClientRect().top <= readingLine) || mainSections[0];
+      const linkedTarget = document.getElementById(location.hash.slice(1));
+      const anchor = `#${current.id || main.id}`;
+      // Preserve an explicit deep link while its parent section is in view.
+      if (location.hash !== anchor && !current.contains(linkedTarget)) {
+        history.replaceState(history.state, "", anchor);
+      }
+    }, 150);
+  }, { passive: true });
 
   const SCENES = {
     "ws001": [
@@ -353,27 +395,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
   videoEl.addEventListener("timeupdate", () => highlightStep(videoEl.currentTime));
 
-  document.querySelectorAll("#demos [data-speed]").forEach((btn) => {
+  document.querySelectorAll("#videos [data-speed]").forEach((btn) => {
     btn.addEventListener("click", () => {
       playbackRate = Number(btn.dataset.speed) || defaultVideoRate;
       videoEl.defaultPlaybackRate = playbackRate;
       videoEl.playbackRate = playbackRate;
-      document.querySelectorAll("#demos [data-speed]").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll("#videos [data-speed]").forEach((b) => b.classList.toggle("active", b === btn));
     });
   });
 
-  document.querySelectorAll("#demos [data-scene]").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      document.querySelectorAll("#demos [data-scene]").forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-      loadScene(tab.dataset.scene);
-    });
-  });
+  const demoTabs = Array.from(document.querySelectorAll("#videos [data-scene]"));
+  const sceneTabForHash = () => demoTabs.find((tab) => `#${tab.id}` === location.hash);
 
-  loadScene("ws001", false);
+  function selectDemoTab(tab, preload) {
+    demoTabs.forEach((item) => {
+      const active = item === tab;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-selected", String(active));
+    });
+    loadScene(tab.dataset.scene, preload);
+  }
+
+  demoTabs.forEach((tab) => tab.addEventListener("click", () => {
+    if (sceneTabForHash()) history.replaceState(history.state, "", `#${tab.id}`);
+    selectDemoTab(tab);
+  }));
+  window.addEventListener("hashchange", () => {
+    const tab = sceneTabForHash();
+    if (tab && !tab.classList.contains("active")) selectDemoTab(tab);
+  });
+  selectDemoTab(sceneTabForHash() || demoTabs[0], false);
 
   // Module 3: Methodology -> Scene Reconstruction 4-scene + 4-beat choreographer
   const reconStage = document.getElementById("recon-stage");
@@ -1449,7 +1500,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let curLibScene = "ws001";
   let selectedLibSkill = null;
-  let libraryPlaybackRequested = location.hash === "#library";
+  let libraryPlaybackRequested = location.hash === "#consolidate-experience-and-commit-skills";
 
   function renderLibUsage(skill) {
     // The initial HTML includes the workstation drawer example for offline use.
@@ -1629,7 +1680,7 @@ document.addEventListener("DOMContentLoaded", () => {
       selectLibScene(tab.dataset.libScene, true);
     });
   });
-  document.querySelectorAll('a[href="#library"]').forEach(link => {
+  document.querySelectorAll('a[href="#consolidate-experience-and-commit-skills"]').forEach(link => {
     link.addEventListener("click", () => {
       libraryPlaybackRequested = true;
       const skill = LIB_DATA[curLibScene]?.skills.find(sk => sk.id === selectedLibSkill);
@@ -1637,13 +1688,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Navbar Demos dropdown quick-switch
-  document.querySelectorAll("[data-nav-demo]").forEach((link) => {
-    link.addEventListener("click", () => {
-      const targetTab = document.querySelector(`.scene-tab[data-scene="${link.dataset.navDemo}"]`);
-      if (targetTab) targetTab.click();
-    });
-  });
   if (libSkillPills) {
     fetch("assets/method/library_data.json?v=application-condition")
       .then((r) => (r.ok ? r.json() : null))
@@ -1657,9 +1701,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Module 4: Comparison with Baselines (Fig. 5 Editorial SVG Bar Charts + Synchronized Rise)
-  const blStage = document.getElementById("bl-stage");
+  const blStage = document.getElementById("quantitative-comparison");
   // Keep native scrubbing available without covering the footage when idle.
-  const hoverPlayers = [...document.querySelectorAll("#lib-exec-video, #baseline-example video, #real-world video")];
+  const hoverPlayers = [...document.querySelectorAll("#lib-exec-video, #qualitative-comparison video, #real-world-transfer video")];
   hoverPlayers.forEach(video => {
     let hovered = video.matches(":hover") && matchMedia("(hover: hover)").matches;
     let tapped = false;
@@ -1685,7 +1729,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("fullscreenchange", updateControls);
     updateControls();
   });
-  const example = document.getElementById("baseline-example");
+  const example = document.getElementById("qualitative-comparison");
   if (example) {
     const players = Array.from(example.querySelectorAll("video"));
     const control = example.querySelector(".bl-group-play");

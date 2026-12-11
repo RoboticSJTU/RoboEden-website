@@ -163,7 +163,9 @@ body {
 }
 
 .method-block,
-.section {
+.section,
+#quantitative-comparison,
+#videos .scene-tab {
   scroll-margin-top: 76px;
 }
 
@@ -1050,11 +1052,11 @@ body {
   margin: 0 auto 28px;
 }
 
-#real-world .section-head {
+#real-world-transfer .section-head {
   max-width: none;
 }
 
-#real-world .section-head p {
+#real-world-transfer .section-head p {
   font-size: clamp(14px, 1.35vw, 16px);
 }
 
@@ -3430,18 +3432,18 @@ body {
   color: var(--ink-secondary);
 }
 
-#baselines .bl-leg-ours {
+#performance-comparison .bl-leg-ours {
   color: var(--accent);
   font-size: 14px;
   font-weight: 700;
 }
 
-#baselines .bl-ours-bar {
+#performance-comparison .bl-ours-bar {
   stroke: #0b655e;
   stroke-width: 0.9;
 }
 
-#baselines .bl-ours-value {
+#performance-comparison .bl-ours-value {
   fill: #0b605a;
   font-size: 13px;
   font-weight: 700;
