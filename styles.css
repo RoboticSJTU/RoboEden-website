@@ -1219,6 +1219,15 @@ body {
   gap: 8px;
 }
 
+.demo-scene-note {
+  max-width: 110ch;
+  margin-inline: auto;
+  text-wrap: balance;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
 .demo-task-controls {
   gap: 8px 16px;
   padding: 14px 12px 12px;
