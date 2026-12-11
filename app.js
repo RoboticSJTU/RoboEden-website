@@ -1342,7 +1342,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   spBtns.forEach((btn) => {
-    btn.addEventListener("click", () => setSpPhase(Number(btn.dataset.spPhase), false));
+    btn.addEventListener("click", () => {
+      const phase = Number(btn.dataset.spPhase);
+      setSpPhase(phase, phase === 7);
+    });
   });
   if (spReplay) {
     spReplay.addEventListener("click", () => setSpPhase(1, true));
