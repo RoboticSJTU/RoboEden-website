@@ -22,26 +22,42 @@ document.addEventListener("DOMContentLoaded", () => {
   redirectLegacySection();
   window.addEventListener("hashchange", redirectLegacySection);
 
+  const main = document.getElementById("overview");
   const initialAnchor = location.hash;
   const initialNavigation = new AbortController();
-  if (initialAnchor) {
-    const cancelAlignment = () => initialNavigation.abort();
+  const initialTarget = document.getElementById(initialAnchor.slice(1));
+  if (initialTarget) {
+    let alignmentTimer;
+    let pageLoaded = false;
+    const align = () => {
+      if (location.hash === initialAnchor) {
+        initialTarget.scrollIntoView({ behavior: "instant" });
+      }
+      if (pageLoaded) {
+        clearTimeout(alignmentTimer);
+        alignmentTimer = setTimeout(() => initialNavigation.abort(), 1500);
+      }
+    };
+    const observer = new ResizeObserver(align);
+    observer.observe(main);
+    initialNavigation.signal.addEventListener("abort", () => {
+      clearTimeout(alignmentTimer);
+      observer.disconnect();
+    }, { once: true });
     const options = { passive: true, signal: initialNavigation.signal };
     for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"]) {
-      window.addEventListener(event, cancelAlignment, options);
+      window.addEventListener(event, () => initialNavigation.abort(), options);
     }
     window.addEventListener("load", async () => {
       await document.fonts?.ready;
-      if (!initialNavigation.signal.aborted && location.hash === initialAnchor) {
-        document.getElementById(initialAnchor.slice(1))?.scrollIntoView({ behavior: "instant" });
-      }
-      cancelAlignment();
+      if (initialNavigation.signal.aborted) return;
+      pageLoaded = true;
+      align();
     }, { once: true, signal: initialNavigation.signal });
   } else {
     initialNavigation.abort();
   }
 
-  const main = document.getElementById("overview");
   const nav = document.querySelector(".nav");
   const mainSections = Array.from(main.querySelectorAll(":scope > section"));
   let sectionScrollTimer;
