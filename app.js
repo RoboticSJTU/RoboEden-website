@@ -22,6 +22,22 @@ document.addEventListener("DOMContentLoaded", () => {
   redirectLegacySection();
   window.addEventListener("hashchange", redirectLegacySection);
 
+  const initialAnchor = location.hash;
+  if (initialAnchor) {
+    const initialNavigation = new AbortController();
+    const cancelAlignment = () => initialNavigation.abort();
+    const options = { passive: true, signal: initialNavigation.signal };
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"]) {
+      window.addEventListener(event, cancelAlignment, options);
+    }
+    window.addEventListener("load", () => {
+      cancelAlignment();
+      if (location.hash === initialAnchor) {
+        document.getElementById(initialAnchor.slice(1))?.scrollIntoView({ behavior: "instant" });
+      }
+    }, { once: true, signal: initialNavigation.signal });
+  }
+
   const main = document.getElementById("overview");
   const nav = document.querySelector(".nav");
   const mainSections = Array.from(main.querySelectorAll(":scope > section"));
