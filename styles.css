@@ -1220,9 +1220,7 @@ body {
 }
 
 .demo-scene-note {
-  max-width: 110ch;
   margin-inline: auto;
-  text-wrap: balance;
   color: var(--ink-secondary);
   font-size: 13px;
   line-height: 1.4;
@@ -1372,14 +1370,6 @@ body {
   gap: 8px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
-}
-
-.demo-plan-note {
-  display: block;
-  line-height: 1.35;
-  color: var(--ink-muted);
-  font-size: 13px;
-  font-weight: 400;
 }
 
 .skill-strip {

@@ -1592,11 +1592,12 @@ document.addEventListener("DOMContentLoaded", () => {
     renderLibSkill(selected || null, play);
 
     libExpPills.innerHTML = "";
-    let activeExpId = null;
+    const firstExperience = data.experiences[0];
+    let activeExpId = firstExperience?.id ?? null;
     data.experiences.forEach((ex) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "lib-pill" + (ex.ready ? "" : " is-stub");
+      btn.className = "lib-pill" + (ex === firstExperience ? " active" : "") + (ex.ready ? "" : " is-stub");
       btn.innerHTML = `<span>${ex.title}</span><span class="lib-exp-caret" aria-hidden="true">&#9662;</span>`;
       btn.addEventListener("click", () => {
         if (activeExpId === ex.id) {
@@ -1612,8 +1613,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       libExpPills.appendChild(btn);
     });
-    // Initially collapsed — show only entry titles until clicked
-    renderLibExp(null);
+    renderLibExp(firstExperience);
   }
 
   libSceneTabs.forEach((tab) => {
