@@ -2,6 +2,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const SCENES = {
     "ws001": [
       {
+        "title": "Clear the writing area",
+        "video": "assets/demos/ws001_demo.mp4?v=variants-023de0fb05b0",
+        "timeline": "assets/demos/ws001_timeline.json?v=variants-023de0fb05b0",
+        "prompt": "Clear the front of the desk—hang the headphones on the stand, drop the tape rolls and eraser into the mug, tuck the mouse inside the drawer, and straighten the keyboard by the monitor.",
+        "variant": "Shapes"
+      },
+      {
         "title": "Set up a left-handed workspace",
         "video": "assets/demos/ws001/set-up-left-hand-workspace.mp4?v=variants-cdf80bdb86a5",
         "timeline": "assets/demos/ws001/set-up-left-hand-workspace.json?v=variants-cdf80bdb86a5",
@@ -14,16 +21,16 @@ document.addEventListener("DOMContentLoaded", () => {
         "timeline": "assets/demos/ws001/set-up-right-hand-workspace.json?v=variants-34770eabbdc2",
         "prompt": "Put all the tape rolls and the eraser in the drawer and leave it closed. Hang the headphones on the stand, straighten the keyboard, and place the mouse on the desk to the right of the keyboard for right-handed use.",
         "variant": "Relayout"
-      },
-      {
-        "title": "Clear the writing area",
-        "video": "assets/demos/ws001_demo.mp4?v=variants-023de0fb05b0",
-        "timeline": "assets/demos/ws001_timeline.json?v=variants-023de0fb05b0",
-        "prompt": "Clear the front of the desk—hang the headphones on the stand, drop the tape rolls and eraser into the mug, tuck the mouse inside the drawer, and straighten the keyboard by the monitor.",
-        "variant": "Shapes"
       }
     ],
     "cd001": [
+      {
+        "title": "Clear the tabletop",
+        "video": "assets/demos/cd001_demo.mp4?v=variants-626d4437b722",
+        "timeline": "assets/demos/cd001_timeline.json?v=variants-626d4437b722",
+        "prompt": "Tidy up the tabletop—store the wine bottle inside the cabinet, move the spice jar onto the top, hang the smartwatch on the rack, and put the remaining small items away in the drawers.",
+        "variant": "Shapes"
+      },
       {
         "title": "Sort items into drawers",
         "video": "assets/demos/cd001/sort-into-drawers.mp4?v=variants-77a92fc37b87",
@@ -37,13 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
         "timeline": "assets/demos/cd001/hang-and-sort.json?v=variants-67fb275ea4c1",
         "prompt": "Hang both watches on the rack. Put the eraser in the lower magenta drawer and close it. Put all the toys in the upper purple drawer and close it. Stack all three tape rolls together on the tabletop in front of the drawer unit.",
         "variant": "Relayout"
-      },
-      {
-        "title": "Clear the tabletop",
-        "video": "assets/demos/cd001_demo.mp4?v=variants-626d4437b722",
-        "timeline": "assets/demos/cd001_timeline.json?v=variants-626d4437b722",
-        "prompt": "Tidy up the tabletop—store the wine bottle inside the cabinet, move the spice jar onto the top, hang the smartwatch on the rack, and put the remaining small items away in the drawers.",
-        "variant": "Shapes"
       }
     ],
     "ts001": [
