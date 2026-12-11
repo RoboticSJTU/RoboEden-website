@@ -17,25 +17,28 @@ document.addEventListener("DOMContentLoaded", () => {
     const section = legacySections[location.hash];
     if (!section) return;
     history.replaceState(history.state, "", section);
-    requestAnimationFrame(() => document.getElementById(section.slice(1))?.scrollIntoView());
+    requestAnimationFrame(() => document.getElementById(section.slice(1))?.scrollIntoView({ behavior: "instant" }));
   }
   redirectLegacySection();
   window.addEventListener("hashchange", redirectLegacySection);
 
   const initialAnchor = location.hash;
+  const initialNavigation = new AbortController();
   if (initialAnchor) {
-    const initialNavigation = new AbortController();
     const cancelAlignment = () => initialNavigation.abort();
     const options = { passive: true, signal: initialNavigation.signal };
     for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"]) {
       window.addEventListener(event, cancelAlignment, options);
     }
-    window.addEventListener("load", () => {
-      cancelAlignment();
-      if (location.hash === initialAnchor) {
+    window.addEventListener("load", async () => {
+      await document.fonts?.ready;
+      if (!initialNavigation.signal.aborted && location.hash === initialAnchor) {
         document.getElementById(initialAnchor.slice(1))?.scrollIntoView({ behavior: "instant" });
       }
+      cancelAlignment();
     }, { once: true, signal: initialNavigation.signal });
+  } else {
+    initialNavigation.abort();
   }
 
   const main = document.getElementById("overview");
@@ -45,6 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", () => {
     clearTimeout(sectionScrollTimer);
     sectionScrollTimer = setTimeout(() => {
+      if (!initialNavigation.signal.aborted) return;
       const readingLine = Math.max(76, nav.getBoundingClientRect().bottom) + 1;
       const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       const current = atBottom
