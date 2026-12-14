@@ -7,24 +7,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Kalam&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=real-world-two-columns" />
+  <link rel="stylesheet" href="styles.css?v=overview-video-aligned" />
 </head>
 <body>
   <header class="nav">
     <div class="nav-inner">
-      <a href="#overview" class="brand">RoboEden</a>
+      <a href="#top" class="brand">RoboEden</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#overview">Overview</a>
-        <div class="nav-dropdown">
-          <a href="#videos" class="nav-drop-trigger">Videos <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
-          <div class="nav-drop-panel">
-            <div class="nav-drop-menu">
-              <a href="#workstation-desk"><span class="nav-sub-num">1.</span>Workstation Desk</a>
-              <a href="#cabinet-and-drawers"><span class="nav-sub-num">2.</span>Cabinet &amp; Drawers</a>
-              <a href="#cluttered-tabletop"><span class="nav-sub-num">3.</span>Cluttered Tabletop</a>
-              <a href="#kitchen-counter"><span class="nav-sub-num">4.</span>Kitchen Counter</a>
+        <div class="nav-overview" role="group" aria-label="Overview">
+          <div class="nav-dropdown">
+            <a href="#videos" class="nav-drop-trigger">Videos <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+            <div class="nav-drop-panel">
+              <div class="nav-drop-menu">
+                <a href="#workstation-desk"><span class="nav-sub-num">1.</span>Workstation Desk</a>
+                <a href="#cabinet-and-drawers"><span class="nav-sub-num">2.</span>Cabinet &amp; Drawers</a>
+                <a href="#cluttered-tabletop"><span class="nav-sub-num">3.</span>Cluttered Tabletop</a>
+                <a href="#kitchen-counter"><span class="nav-sub-num">4.</span>Kitchen Counter</a>
+              </div>
             </div>
           </div>
+          <a href="#overview">Overview</a>
         </div>
         <div class="nav-dropdown">
           <a href="#how-does-the-system-learn" class="nav-drop-trigger">How does the system learn? <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
@@ -52,7 +54,7 @@
     </div>
   </header>
 
-  <main id="overview">
+  <main id="top">
     <section class="hero">
       <div class="container">
         <h1 class="hero-title">
@@ -90,12 +92,22 @@
         <div class="actions">
           <a href="https://arxiv.org/abs/2612.08837" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Paper</a>
           <a href="https://github.com/RoboticSJTU/RoboEden" target="_blank" rel="noopener noreferrer" class="btn">Code</a>
-          <a href="#videos" class="btn">Video</a>
+          <a href="#overview" class="btn">Video</a>
         </div>
       </div>
 
-      <!-- Editorial 4-Stage Hero Overview Graphic -->
       <div class="stage-wrap">
+        <div id="overview" class="overview-video">
+          <iframe
+            title="RoboEden project overview"
+            src="https://www.youtube.com/embed/nujWONy3n1k?playsinline=1"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+          <a href="https://youtu.be/nujWONy3n1k" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        </div>
+
+        <!-- Editorial 4-Stage Hero Overview Graphic -->
         <figure class="hero-graphic" aria-label="RoboEden four-stage overview">
           <!-- Stage 1: Observe & Replicate -->
           <div class="hg-col hg-col-1">
@@ -1211,6 +1223,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=aligned-section-anchors"></script>
+  <script src="app.js?v=overview-video"></script>
 </body>
 </html>

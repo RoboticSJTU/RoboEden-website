@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const defaultVideoRate = 4;
   const legacySections = {
-    "#top": "#overview",
     "#demos": "#videos",
     "#method": "#how-does-the-system-learn",
     "#method-recon": "#reconstruct-the-scene-from-video",
@@ -22,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   redirectLegacySection();
   window.addEventListener("hashchange", redirectLegacySection);
 
-  const main = document.getElementById("overview");
+  const main = document.querySelector("main");
   const initialAnchor = location.hash;
   const initialNavigation = new AbortController();
   const initialTarget = document.getElementById(initialAnchor.slice(1));
