@@ -1485,6 +1485,93 @@ body {
   }
 }
 
+/* Additional scene videos */
+.more-scenes .stage-wrap {
+  max-width: 1160px;
+}
+
+.scene-row {
+  display: grid;
+  grid-template-columns: 21% minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.scene-row + .scene-row {
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+
+.scene-row h3 {
+  font-size: clamp(17px, 1.8vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.scene-clips {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.scene-clips video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  border-radius: 14px;
+}
+
+.scene-placeholder,
+.scene-updates {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  color: var(--ink-secondary);
+}
+
+.scene-placeholder {
+  background: var(--surface);
+  border-radius: 14px;
+}
+
+.scene-updates {
+  margin-top: 36px;
+}
+
+.scene-placeholder span,
+.scene-updates span {
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  padding-left: 0.12em;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 850px) {
+  .scene-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 620px) {
+  .scene-clips {
+    grid-auto-flow: row;
+    gap: 12px;
+  }
+
+  .scene-placeholder {
+    padding: 4px 0 20px;
+  }
+}
+
 /* Module 3: Methodology -> Scene Reconstruction Stage */
 .method-subhead-row {
   display: flex;
